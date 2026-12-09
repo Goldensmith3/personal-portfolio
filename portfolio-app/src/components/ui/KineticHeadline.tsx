@@ -16,11 +16,11 @@ export function KineticHeadline({ words, className }: KineticHeadlineProps) {
       {words.map((word, idx) => (
         <Fragment key={`${word.text}-${idx}`}>
           <motion.span
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.48,
-              delay: idx * 0.055,
+              delay: 0.06 + idx * 0.05,
               ease: [0.22, 1, 0.36, 1],
             }}
             className={cn(

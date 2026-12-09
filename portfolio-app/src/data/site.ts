@@ -28,7 +28,7 @@ export const siteProfile: SiteProfile = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/golden-smith",
+      href: "https://www.linkedin.com/in/golden-smith-40264224a/",
       kind: "linkedin",
     },
   ],

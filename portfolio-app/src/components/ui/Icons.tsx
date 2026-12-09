@@ -1,3 +1,29 @@
+import {
+  siApachemaven,
+  siCss,
+  siDocker,
+  siElasticsearch,
+  siGit,
+  siGithub,
+  siGsap,
+  siHibernate,
+  siHtml5,
+  siIntellijidea,
+  siJavascript,
+  siMysql,
+  siNextdotjs,
+  siOpenjdk,
+  siPostgresql,
+  siPostman,
+  siReact,
+  siRedis,
+  siSap,
+  siSpring,
+  siSpringboot,
+  siSpringsecurity,
+  siTailwindcss,
+  siTypescript,
+} from "simple-icons";
 import type { TechIconKey } from "@/types/portfolio";
 
 interface IconProps {
@@ -17,7 +43,19 @@ export type UiIconName =
   | "school"
   | "verified"
   | "alternate_email"
-  | "send";
+  | "send"
+  | "menu"
+  | "close"
+  | "arrow_upward"
+  | "expand_more"
+  | "content_copy"
+  | "check"
+  | "chevron_left"
+  | "chevron_right"
+  | "refresh"
+  | "home"
+  | "warning"
+  | "wifi_off";
 
 export function UiIcon({
   name,
@@ -113,13 +151,87 @@ export function UiIcon({
           <path d="M21 3L10 14M21 3l-6 18-4-7-7-4 17-7z" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "menu":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h12" strokeLinecap="round" />
+        </svg>
+      );
+    case "close":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+        </svg>
+      );
+    case "arrow_upward":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M12 19V5M6 11l6-6 6 6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "expand_more":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "content_copy":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" strokeLinecap="round" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+          <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "chevron_left":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "chevron_right":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "refresh":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.34-5.66" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M20 4v5h-5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "home":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "warning":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "wifi_off":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.17-2.66M19 13a10 10 0 0 0-2.08-1.56M12 20h.01" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
   }
 }
 
 export function GitHubIcon({ className = "w-4 h-4 fill-current" }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+      <path d={siGithub.path} />
     </svg>
   );
 }
@@ -128,6 +240,27 @@ export function LinkedInIcon({ className = "w-4 h-4 fill-current" }: IconProps) 
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function BrandPathIcon({
+  path,
+  color,
+  className,
+}: {
+  path: string;
+  color: string;
+  className: string;
+}) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill={color}
+      aria-hidden="true"
+    >
+      <path d={path} />
     </svg>
   );
 }
@@ -141,27 +274,19 @@ export function TechIcon({
 }) {
   switch (iconKey) {
     case "java":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M5 10h10v5a5 5 0 0 1-10 0v-5z" />
-          <path d="M15 11h2.5a2 2 0 0 1 0 4H15" />
-          <path d="M8 6c0-1.2 1.2-1.8 1.2-3M12 6c0-1.2 1.2-1.8 1.2-3" strokeLinecap="round" />
-        </svg>
-      );
+      return <BrandPathIcon path={siOpenjdk.path} color="#38BDF8" className={className} />;
     case "spring-boot":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-          <path d="M9 13c1.5-2.5 4.5-3.5 6-3-1 2.5-2.5 4.5-5 5" strokeLinecap="round" />
-        </svg>
-      );
+      return <BrandPathIcon path={siSpringboot.path} color="#38BDF8" className={className} />;
+    case "spring-mvc":
+      return <BrandPathIcon path={siSpring.path} color="#2563EB" className={className} />;
+    case "spring-jpa":
+      return <BrandPathIcon path={siSpring.path} color="#7C3AED" className={className} />;
     case "spring-security":
-      return (
-        <svg className={`${className} text-secondary`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
-          <path d="M9.5 12l1.8 1.8L15 10" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
+      return <BrandPathIcon path={siSpringsecurity.path} color="#7C3AED" className={className} />;
+    case "hibernate":
+      return <BrandPathIcon path={siHibernate.path} color="#F8FAFC" className={className} />;
+    case "maven":
+      return <BrandPathIcon path={siApachemaven.path} color="#38BDF8" className={className} />;
     case "rest-apis":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -172,49 +297,21 @@ export function TechIcon({
         </svg>
       );
     case "javascript":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
-          <text x="7" y="16" fill="currentColor" stroke="none" fontSize="9" fontFamily="monospace" fontWeight="700">
-            JS
-          </text>
-        </svg>
-      );
+      return <BrandPathIcon path={siJavascript.path} color="#38BDF8" className={className} />;
     case "typescript":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
-          <text x="7" y="16" fill="currentColor" stroke="none" fontSize="9" fontFamily="monospace" fontWeight="700">
-            TS
-          </text>
-        </svg>
-      );
+      return <BrandPathIcon path={siTypescript.path} color="#3178C6" className={className} />;
     case "react":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <circle cx="12" cy="12" r="2" fill="currentColor" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.8" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
-        </svg>
-      );
+      return <BrandPathIcon path={siReact.path} color="#61DAFB" className={className} />;
     case "nextjs":
-      return (
-        <svg className={`${className} text-on-surface`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M9 15.5V8.5l7.5 9.5M15 8.5v4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
+      return <BrandPathIcon path={siNextdotjs.path} color="#F8FAFC" className={className} />;
     case "tailwind":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path
-            d="M6 10c1-2.5 2.8-3.5 5-2.5 1.5.7 2.2 2 3.8 2.2 1.5.2 2.7-.5 3.2-1.7-1 2.5-2.8 3.5-5 2.5-1.5-.7-2.2-2-3.8-2.2-1.5-.2-2.7.5-3.2 1.7zM4 15.5c1-2.5 2.8-3.5 5-2.5 1.5.7 2.2 2 3.8 2.2 1.5.2 2.7-.5 3.2-1.7-1 2.5-2.8 3.5-5 2.5-1.5-.7-2.2-2-3.8-2.2-1.5-.2-2.7.5-3.2 1.7z"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
+      return <BrandPathIcon path={siTailwindcss.path} color="#38BDF8" className={className} />;
+    case "html5":
+      return <BrandPathIcon path={siHtml5.path} color="#38BDF8" className={className} />;
+    case "css3":
+      return <BrandPathIcon path={siCss.path} color="#7C3AED" className={className} />;
+    case "gsap":
+      return <BrandPathIcon path={siGsap.path} color="#38BDF8" className={className} />;
     case "sql-server":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -224,41 +321,27 @@ export function TechIcon({
         </svg>
       );
     case "postgresql":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 4c-4 0-6.5 2.5-6.5 6 0 2.8 1.5 4.5 2 7.5.3 1.5 1.8 2 2.5.5l.8-2.5h2.4l.8 2.5c.7 1.5 2.2 1 2.5-.5.5-3 2-4.7 2-7.5 0-3.5-2.5-6-6.5-6z" />
-          <circle cx="9.5" cy="9.5" r="0.8" fill="currentColor" />
-          <circle cx="14.5" cy="9.5" r="0.8" fill="currentColor" />
-        </svg>
-      );
+      return <BrandPathIcon path={siPostgresql.path} color="#38BDF8" className={className} />;
     case "mysql":
-      return (
-        <svg className={`${className} text-secondary`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M4 15c3-5 7-8 12-7 2 .4 3.5 1.8 4 3.5-2.5 0-4.5 1-6 3-1.5 2-4 3-7 2.5" strokeLinecap="round" />
-          <circle cx="15" cy="10.5" r="0.8" fill="currentColor" />
-        </svg>
-      );
-    case "valkey":
+      return <BrandPathIcon path={siMysql.path} color="#38BDF8" className={className} />;
+    case "sql":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z" />
-          <path d="M9.5 10l2.5 5 2.5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "redis":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 4l8 4-8 4-8-4 8-4z" />
-          <path d="M4 12l8 4 8-4M4 16l8 4 8-4" />
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M3.5 9.5h17M9.5 9.5v10" strokeLinecap="round" />
         </svg>
       );
     case "elasticsearch":
+      return <BrandPathIcon path={siElasticsearch.path} color="#38BDF8" className={className} />;
+    case "valkey":
       return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="M16 16l4 4M8.5 9h5M8.5 12h4" strokeLinecap="round" />
+        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" strokeLinejoin="round" />
+          <path d="M8.5 9l3.5 7 3.5-7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "redis":
+      return <BrandPathIcon path={siRedis.path} color="#7C3AED" className={className} />;
     case "distributed-cache":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -279,8 +362,9 @@ export function TechIcon({
       );
     case "azure":
       return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M5 17h13.5a3.5 3.5 0 0 0 .5-6.95A5.5 5.5 0 0 0 8.2 8.6 4 4 0 0 0 5 17z" />
+        <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M13.2 3L6.4 17.6h4.2l5.1-11.2L13.2 3z" fill="#38BDF8" />
+          <path d="M14.3 9.2l-3.4 8.4h8.6l-2.6-6.2-2.6-2.2z" fill="#2563EB" />
         </svg>
       );
     case "azure-blob":
@@ -290,25 +374,20 @@ export function TechIcon({
           <path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" strokeLinejoin="round" />
         </svg>
       );
-    case "docker":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M4 13h14c-.5 4-3.5 6-7.5 6S4.5 17 4 13z" />
-          <rect x="6.5" y="9.5" width="3" height="2.5" />
-          <rect x="10.5" y="9.5" width="3" height="2.5" />
-          <rect x="10.5" y="6" width="3" height="2.5" />
-          <rect x="14.5" y="9.5" width="3" height="2.5" />
-        </svg>
-      );
-    case "git":
+    case "sap":
+      return <BrandPathIcon path={siSap.path} color="#0FAAFF" className={className} />;
+    case "soap":
       return (
         <svg className={`${className} text-secondary`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="7" cy="6" r="2" />
-          <circle cx="7" cy="18" r="2" />
-          <circle cx="17" cy="12" r="2" />
-          <path d="M7 8v8M9 6.8l6 3.8" />
+          <path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13.5 5l-3 14" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "docker":
+      return <BrandPathIcon path={siDocker.path} color="#38BDF8" className={className} />;
+    case "git":
+      return <BrandPathIcon path={siGit.path} color="#7C3AED" className={className} />;
+    case "github":
+      return <BrandPathIcon path={siGithub.path} color="#F8FAFC" className={className} />;
     case "cicd":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -317,33 +396,14 @@ export function TechIcon({
         </svg>
       );
     case "intellij":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
-          <text x="7.5" y="14.5" fill="currentColor" stroke="none" fontSize="8.5" fontFamily="monospace" fontWeight="700">
-            IJ
-          </text>
-          <path d="M7.5 17.5h5" strokeLinecap="round" />
-        </svg>
-      );
+      return <BrandPathIcon path={siIntellijidea.path} color="#F8FAFC" className={className} />;
     case "vscode":
       return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M16.5 4L20 5.8v12.4L16.5 20 7.5 12l9-8zM4 8.5l4.5 3.5L4 15.5" strokeLinejoin="round" />
+        <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M17.5 3L21 4.7v14.6L17.5 21 8.2 13.7 4.4 16.6 3 15.5V8.5l1.4-1.1 3.8 2.9L17.5 3zm0 3.7L11 12l6.5 5.3V6.7z" fill="#38BDF8" />
         </svg>
       );
     case "postman":
-      return (
-        <svg className={`${className} text-secondary`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="8" />
-          <path d="M9 14l6-6M15 8h-3.5M15 8v3.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "maven":
-      return (
-        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M5 19l4-14 3 7 3-7 4 14" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
+      return <BrandPathIcon path={siPostman.path} color="#38BDF8" className={className} />;
   }
 }

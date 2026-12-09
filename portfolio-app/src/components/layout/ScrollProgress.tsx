@@ -1,32 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const updateScroll = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
-    };
-
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
-    };
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
     <div
       id="scroll-progress"
       aria-hidden="true"
-      className="fixed top-0 left-0 h-0.5 bg-gradient-to-r from-primary-light via-primary to-secondary z-50 transition-[width] duration-75"
-      style={{ width: `${progress}%` }}
-    />
+      className="pointer-events-none fixed top-0 left-0 right-0 h-[3px] z-50 bg-outline-variant/25"
+    >
+      <motion.div
+        style={{ scaleX, transformOrigin: "0% 50%" }}
+        className="h-full w-full bg-gradient-to-r from-primary-light via-primary to-secondary shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+      />
+    </div>
   );
 }

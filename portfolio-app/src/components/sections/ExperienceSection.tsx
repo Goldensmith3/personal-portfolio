@@ -1,44 +1,66 @@
+import {
+  ScrollReveal,
+  ScrollStagger,
+} from "@/components/motion/ScrollChoreography";
 import { ExperienceTimelineAnimated } from "@/components/sections/ExperienceTimelineAnimated";
 import { UiIcon } from "@/components/ui/Icons";
-import { RevealBlock } from "@/components/ui/RevealBlock";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { experienceContent } from "@/data/experience";
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  headingAs?: "h1" | "h2";
+}
+
+export function ExperienceSection({
+  headingAs = "h1",
+}: ExperienceSectionProps) {
   return (
-    <section className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl lg:py-section">
+    <section
+      id="experience"
+      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
+    >
       <SectionHeader
         eyebrow={experienceContent.eyebrow}
         headline={experienceContent.headline}
+        as={headingAs}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left 7 Cols: Vertical Experience Timeline */}
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-          <div className="flex items-center gap-gutter-sm">
-            <UiIcon name="work_history" className="w-6 h-6 text-primary-light" />
-            <h2 className="font-headline text-headline-md text-on-surface">
-              {experienceContent.workTitle}
-            </h2>
-          </div>
+          <ScrollReveal variant="drop">
+            <div className="flex items-center gap-gutter-sm">
+              <UiIcon name="work_history" className="w-6 h-6 text-primary-light" />
+              <h2 className="font-headline text-headline-md text-on-surface">
+                {experienceContent.workTitle}
+              </h2>
+            </div>
+          </ScrollReveal>
 
           <ExperienceTimelineAnimated experiences={experienceContent.experiences} />
         </div>
 
-        {/* Right 5 Cols: Education & Achievements */}
-        <RevealBlock delay={0.08} className="lg:col-span-5 flex flex-col gap-gutter-xl">
+        {/* Right 5 Cols: Education & Achievements (sticky column stays clean without outer transform) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
-            <div className="flex items-center gap-gutter-sm">
-              <UiIcon name="school" className="w-6 h-6 text-primary-light" />
-              <h2 className="font-headline text-headline-md text-on-surface">
-                {experienceContent.educationTitle}
-              </h2>
-            </div>
+            <ScrollReveal variant="drop">
+              <div className="flex items-center gap-gutter-sm">
+                <UiIcon name="school" className="w-6 h-6 text-primary-light" />
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  {experienceContent.educationTitle}
+                </h2>
+              </div>
+            </ScrollReveal>
 
-            <div className="flex flex-col gap-gutter-md">
+            <ScrollStagger
+              variant="drop"
+              stagger={0.1}
+              className="flex flex-col gap-gutter-md"
+            >
               {experienceContent.education.map((edu, idx) => (
                 <article
                   key={edu.id}
+                  data-stagger
                   className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-primary-light transition-colors duration-state-change ease-state-change"
                 >
                   <div className="flex items-center justify-between gap-gutter-sm">
@@ -66,21 +88,28 @@ export function ExperienceSection() {
                   </p>
                 </article>
               ))}
-            </div>
+            </ScrollStagger>
           </div>
 
           <div className="flex flex-col gap-gutter-md">
-            <div className="flex items-center gap-gutter-sm">
-              <UiIcon name="verified" className="w-6 h-6 text-primary-light" />
-              <h2 className="font-headline text-headline-md text-on-surface">
-                {experienceContent.achievementsTitle}
-              </h2>
-            </div>
+            <ScrollReveal variant="drop">
+              <div className="flex items-center gap-gutter-sm">
+                <UiIcon name="verified" className="w-6 h-6 text-primary-light" />
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  {experienceContent.achievementsTitle}
+                </h2>
+              </div>
+            </ScrollReveal>
 
-            <div className="flex flex-col gap-gutter-sm">
+            <ScrollStagger
+              variant="scale"
+              stagger={0.09}
+              className="flex flex-col gap-gutter-sm"
+            >
               {experienceContent.achievements.map((item) => (
                 <div
                   key={item.id}
+                  data-stagger
                   className="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md hover:border-primary-light transition-colors duration-state-change ease-state-change"
                 >
                   <div className="flex flex-col">
@@ -94,9 +123,9 @@ export function ExperienceSection() {
                   <UiIcon name="verified" className="w-5 h-5 text-primary-light shrink-0" />
                 </div>
               ))}
-            </div>
+            </ScrollStagger>
           </div>
-        </RevealBlock>
+        </div>
       </div>
     </section>
   );

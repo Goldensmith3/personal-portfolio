@@ -16,6 +16,6 @@ export const heroContent: HeroContent = {
   primaryCtaLabel: "Explore My Work",
   primaryCtaHref: "/projects",
   secondaryCtaLabel: "Let's Connect",
-  secondaryCtaHref: "/contact",
+  secondaryCtaHref: "#lets-build",
   resumeCtaLabel: "Download Resume",
 };

@@ -20,15 +20,18 @@ export function CaseStudyStory({ children }: { children: ReactNode }) {
     const ctx = gsap.context(() => {
       const blocks = gsap.utils.toArray<HTMLElement>("[data-story-block]");
       blocks.forEach((block) => {
+        if (block.getBoundingClientRect().top < window.innerHeight * 0.96) {
+          return;
+        }
         gsap.from(block, {
-          opacity: 0,
-          y: 18,
-          duration: 0.5,
+          opacity: 0.92,
+          y: -8,
+          duration: 0.24,
           ease: "power2.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: block,
-            start: "top 88%",
+            start: "top 97%",
             once: true,
           },
         });
