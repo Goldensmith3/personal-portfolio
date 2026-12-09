@@ -1,3 +1,5 @@
+import { HeroRoleTicker } from "@/components/sections/HeroRoleTicker";
+import { HeroScrollStage } from "@/components/sections/HeroScrollStage";
 import { HeroPortraitStage } from "@/components/three/HeroPortraitStage";
 import { HeroThreeBackdrop } from "@/components/three/HeroThreeBackdrop";
 import { ActionLink } from "@/components/ui/ActionLink";
@@ -8,14 +10,21 @@ import { heroContent } from "@/data/hero";
 import { siteProfile } from "@/data/site";
 import { hasPublicAsset, isResumeDownloadEnabled } from "@/lib/assets";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  inPageAnchors?: boolean;
+}
+
+export function HeroSection({ inPageAnchors = false }: HeroSectionProps) {
   const hasProfilePhoto = hasPublicAsset(siteProfile.portraitUrl);
   const showResumeDownload = isResumeDownloadEnabled();
+
+  const primaryHref = inPageAnchors ? "#projects" : heroContent.primaryCtaHref;
+  const secondaryHref = inPageAnchors ? "#lets-build" : "/#lets-build";
 
   return (
     <>
       <HeroThreeBackdrop />
-      <section className="relative z-10 w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl lg:py-section">
+      <HeroScrollStage>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           {/* Left Column: Introduction, Headline, CTAs & Social Links */}
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
@@ -43,22 +52,30 @@ export function HeroSection() {
               className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
             />
 
+            <HeroRoleTicker />
+
             <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
               {heroContent.description}
             </p>
 
             <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
               <MagneticWrapper>
-                <ActionLink href={heroContent.primaryCtaHref} variant="primary">
+                <ActionLink href={primaryHref} variant="primary">
                   <span>{heroContent.primaryCtaLabel}</span>
-                  <UiIcon name="arrow_forward" className="w-4 h-4 text-on-primary" />
+                  <UiIcon
+                    name="arrow_forward"
+                    className="w-4 h-4 text-on-primary transition-transform duration-200 ease-out group-hover:translate-x-1"
+                  />
                 </ActionLink>
               </MagneticWrapper>
 
               <MagneticWrapper>
-                <ActionLink href={heroContent.secondaryCtaHref} variant="secondary">
+                <ActionLink href={secondaryHref} variant="secondary">
                   <span>{heroContent.secondaryCtaLabel}</span>
-                  <UiIcon name="mail" className="w-4 h-4 text-primary-light" />
+                  <UiIcon
+                    name="mail"
+                    className="w-4 h-4 text-primary-light transition-transform duration-200 ease-out group-hover:scale-110"
+                  />
                 </ActionLink>
               </MagneticWrapper>
 
@@ -67,10 +84,13 @@ export function HeroSection() {
                   <a
                     href={siteProfile.resumeHref}
                     download={siteProfile.resumeDownloadFilename}
-                    className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-container border border-outline-variant text-on-surface-variant font-body text-label-lg hover:text-primary-light hover:border-primary-light transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+                    className="group inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-container border border-outline-variant text-on-surface-variant font-body text-label-lg transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-surface-elevated hover:text-primary-light hover:border-primary-light hover:shadow-[0_10px_24px_-10px_rgba(56,189,248,0.35)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
                   >
                     <span>{heroContent.resumeCtaLabel}</span>
-                    <UiIcon name="download" className="w-4 h-4 text-primary-light" />
+                    <UiIcon
+                      name="download"
+                      className="w-4 h-4 text-primary-light transition-transform duration-200 ease-out group-hover:translate-y-0.5"
+                    />
                   </a>
                 </MagneticWrapper>
               ) : null}
@@ -86,7 +106,7 @@ export function HeroSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${social.label} Profile`}
-                        className="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface-variant hover:text-primary-light hover:border-primary-light transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+                        className="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface-variant transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-surface-elevated hover:text-primary-light hover:border-primary-light active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
                       >
                         {social.kind === "github" ? <GitHubIcon /> : <LinkedInIcon />}
                         <span className="font-body text-label-lg">{social.label}</span>
@@ -116,7 +136,7 @@ export function HeroSection() {
             fallbackLabel="PORTRAIT UNAVAILABLE"
           />
         </div>
-      </section>
+      </HeroScrollStage>
     </>
   );
 }

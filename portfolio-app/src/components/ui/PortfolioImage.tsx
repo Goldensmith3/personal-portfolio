@@ -39,10 +39,13 @@ export function PortfolioImage({
     );
   }
 
+  const isSvg = typeof src === "string" && src.endsWith(".svg");
+
   return (
     <Image
       src={src}
       alt={alt}
+      unoptimized={isSvg}
       className={className}
       onError={() => setHasError(true)}
       {...rest}

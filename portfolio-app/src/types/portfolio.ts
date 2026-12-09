@@ -97,6 +97,9 @@ export type ProficiencyTier =
 export type TechIconKey =
   | "java"
   | "spring-boot"
+  | "spring-mvc"
+  | "spring-jpa"
+  | "hibernate"
   | "spring-security"
   | "rest-apis"
   | "javascript"
@@ -104,9 +107,13 @@ export type TechIconKey =
   | "react"
   | "nextjs"
   | "tailwind"
+  | "html5"
+  | "css3"
+  | "gsap"
   | "sql-server"
   | "postgresql"
   | "mysql"
+  | "sql"
   | "valkey"
   | "redis"
   | "elasticsearch"
@@ -114,8 +121,11 @@ export type TechIconKey =
   | "data-processing"
   | "azure"
   | "azure-blob"
+  | "sap"
+  | "soap"
   | "docker"
   | "git"
+  | "github"
   | "cicd"
   | "intellij"
   | "vscode"
@@ -130,6 +140,8 @@ export interface TechItem {
   proficiency?: ProficiencyTier;
   iconKey: TechIconKey;
   fullSpan?: boolean;
+  projectSlug?: string;
+  projectLabel?: string;
 }
 
 export interface TechCategory {
@@ -267,6 +279,4 @@ export interface ContactContent {
   description: string;
   emailLabel: string;
   locationLabel: string;
-  submitLabel: string;
-  statusReadyMessage: string;
 }

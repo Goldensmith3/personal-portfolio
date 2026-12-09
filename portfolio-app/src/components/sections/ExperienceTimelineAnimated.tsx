@@ -3,10 +3,31 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
+import { TechIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
-import type { ExperienceItem } from "@/types/portfolio";
+import type { ExperienceItem, TechIconKey } from "@/types/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const MILESTONE_TECH_MAP: Record<string, Array<{ label: string; iconKey: TechIconKey }>> = {
+  "exp-enterprise-price-engine": [
+    { label: "Java", iconKey: "java" },
+    { label: "Spring Boot", iconKey: "spring-boot" },
+    { label: "SQL Server", iconKey: "sql-server" },
+    { label: "Valkey", iconKey: "valkey" },
+    { label: "Elasticsearch", iconKey: "elasticsearch" },
+  ],
+  "exp-kalphoenix": [
+    { label: "Next.js", iconKey: "nextjs" },
+    { label: "React", iconKey: "react" },
+    { label: "TypeScript", iconKey: "typescript" },
+    { label: "Tailwind", iconKey: "tailwind" },
+  ],
+  "exp-feather-softwares": [
+    { label: "Core Java", iconKey: "java" },
+    { label: "Maven", iconKey: "maven" },
+  ],
+};
 
 interface ExperienceTimelineAnimatedProps {
   experiences: ExperienceItem[];
@@ -25,38 +46,79 @@ export function ExperienceTimelineAnimated({
     const container = containerRef.current;
     if (!container) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-timeline-spine]",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: container,
-            start: "top 80%",
-            end: "bottom 75%",
-            scrub: 0.4,
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        desktop: "(min-width: 768px)",
+        mobile: "(max-width: 767px)",
+      },
+      (context) => {
+        const isMobile = Boolean(context.conditions?.mobile);
+
+        gsap.fromTo(
+          "[data-timeline-spine]",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: container,
+              start: "top 80%",
+              end: "bottom 70%",
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+            },
           },
-        },
-      );
+        );
 
-      gsap.from("[data-timeline-card]", {
-        opacity: 0,
-        y: 20,
-        duration: 0.55,
-        stagger: 0.14,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: container,
-          start: "top 82%",
-          once: true,
-        },
-      });
-    }, container);
+        const cards = gsap.utils.toArray<HTMLElement>(
+          "[data-timeline-card]",
+          container,
+        );
+        cards.forEach((card) => {
+          if (card.getBoundingClientRect().top < window.innerHeight * 0.96) return;
+          gsap.from(card, {
+            opacity: 0,
+            y: isMobile ? -12 : -18,
+            scale: 0.985,
+            duration: isMobile ? 0.28 : 0.36,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: card,
+              start: isMobile ? "top 95%" : "top 92%",
+              once: true,
+            },
+          });
+        });
 
-    return () => ctx.revert();
+        const dots = gsap.utils.toArray<HTMLElement>(
+          "[data-timeline-dot]",
+          container,
+        );
+        dots.forEach((dot) => {
+          if (dot.getBoundingClientRect().top < window.innerHeight * 0.96) return;
+          gsap.fromTo(
+            dot,
+            { scale: 0.8, opacity: 0.7 },
+            {
+              scale: 1.12,
+              opacity: 1,
+              duration: 0.24,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: dot,
+                start: "top 92%",
+                once: true,
+              },
+            },
+          );
+        });
+      },
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -80,6 +142,7 @@ export function ExperienceTimelineAnimated({
             className="relative rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:border-primary-light transition-colors duration-state-change ease-state-change"
           >
             <span
+              data-timeline-dot
               className={cn(
                 "absolute -left-[29px] top-gutter-lg w-3 h-3 rounded-full ring-4 ring-background",
                 exp.isCurrent
@@ -117,6 +180,20 @@ export function ExperienceTimelineAnimated({
               <p className="font-body text-body-sm text-on-surface-muted">
                 Technical Contributions: {exp.contributions}
               </p>
+
+              {MILESTONE_TECH_MAP[exp.id] ? (
+                <div className="pt-gutter-xs flex flex-wrap items-center gap-1.5">
+                  {MILESTONE_TECH_MAP[exp.id].map((tech) => (
+                    <span
+                      key={tech.label}
+                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface border border-outline-variant/80 font-mono text-[10px] text-on-surface-variant"
+                    >
+                      <TechIcon iconKey={tech.iconKey} className="w-3 h-3 shrink-0" />
+                      <span>{tech.label}</span>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </li>
         ))}

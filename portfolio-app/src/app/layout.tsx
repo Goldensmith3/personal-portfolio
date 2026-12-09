@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { PortfolioShell } from "@/components/layout/PortfolioShell";
 import { siteProfile } from "@/data/site";
@@ -27,6 +27,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 const defaultTitle = `${siteProfile.fullName} — ${siteProfile.role}`;
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#040714",
+};
+
 export const metadata: Metadata = {
   title: {
     default: defaultTitle,
@@ -54,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-full flex flex-col bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
         <PortfolioShell>{children}</PortfolioShell>

@@ -1,12 +1,38 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ScrollStagger } from "@/components/motion/ScrollChoreography";
+import { useSmoothScroll } from "@/components/motion/SmoothScrollContext";
+import { UiIcon } from "@/components/ui/Icons";
+import { MagneticWrapper } from "@/components/ui/MagneticWrapper";
 import { siteProfile } from "@/data/site";
 
 export function Footer() {
+  const pathname = usePathname();
+  const { scrollTo } = useSmoothScroll();
+
+  const handleLetsBuildClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      scrollTo("#lets-build", { offset: -84 });
+    }
+  };
+
   return (
-    <footer className="border-t border-outline-variant bg-surface/85">
-      <div className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+    <footer className="border-t border-outline-variant bg-surface/85 relative z-10 pb-[env(safe-area-inset-bottom)]">
+      <ScrollStagger
+        variant="drop"
+        stagger={0.08}
+        start="top 94%"
+        className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg"
+      >
+        <div
+          data-stagger
+          className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg"
+        >
           <div className="flex items-center gap-gutter-md">
-            <div className="w-9 h-9 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+            <div className="w-9 h-9 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center electric-glow">
               <span className="font-headline text-label-lg text-on-primary">
                 {siteProfile.monogram}
               </span>
@@ -22,6 +48,14 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-md">
+            <Link
+              href={pathname === "/" ? "#lets-build" : "/#lets-build"}
+              onClick={handleLetsBuildClick}
+              className="font-body text-body-sm text-primary-light hover:text-on-surface transition-colors duration-state-change ease-state-change"
+            >
+              Let&apos;s Build Something
+            </Link>
+
             {siteProfile.email ? (
               <a
                 href={`mailto:${siteProfile.email}`}
@@ -54,10 +88,25 @@ export function Footer() {
                 </span>
               ),
             )}
+
+            <MagneticWrapper maxOffset={4}>
+              <button
+                type="button"
+                onClick={() => scrollTo(0)}
+                aria-label="Scroll back to top"
+                className="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-surface-container border border-outline-variant font-mono text-[11px] uppercase tracking-wider text-primary-light hover:border-primary-light active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+              >
+                <span>Back to Top</span>
+                <UiIcon name="arrow_upward" className="w-3.5 h-3.5" />
+              </button>
+            </MagneticWrapper>
           </div>
         </div>
 
-        <div className="pt-gutter-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div
+          data-stagger
+          className="pt-gutter-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md"
+        >
           <span className="font-body text-body-sm text-on-surface-muted">
             © {siteProfile.copyrightYear} {siteProfile.fullName}. All rights reserved.
           </span>
@@ -65,7 +114,7 @@ export function Footer() {
             {siteProfile.footerTagline}
           </span>
         </div>
-      </div>
+      </ScrollStagger>
     </footer>
   );
 }

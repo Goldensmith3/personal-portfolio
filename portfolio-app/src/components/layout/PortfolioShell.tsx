@@ -1,21 +1,30 @@
 import type { ReactNode } from "react";
-import { CursorSpotlight } from "@/components/layout/CursorSpotlight";
+import { CustomCursor } from "@/components/cursor/CustomCursor";
+import { ConnectionMonitor } from "@/components/errors/ConnectionMonitor";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { SectionRail } from "@/components/layout/SectionRail";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollContext";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { PageTransition } from "@/components/ui/PageTransition";
+import { Preloader } from "@/components/ui/Preloader";
 
 export function PortfolioShell({ children }: { children: ReactNode }) {
   return (
     <MotionProvider>
-      <ScrollProgress />
-      <CursorSpotlight />
-      <div className="relative z-10 min-h-screen flex flex-col futuristic-grid-stage">
-        <Navbar />
-        <PageTransition>{children}</PageTransition>
-        <Footer />
-      </div>
+      <SmoothScrollProvider>
+        <Preloader />
+        <ConnectionMonitor />
+        <ScrollProgress />
+        <CustomCursor />
+        <div className="relative z-10 min-h-screen flex flex-col futuristic-grid-stage overflow-x-clip">
+          <Navbar />
+          <SectionRail />
+          <PageTransition>{children}</PageTransition>
+          <Footer />
+        </div>
+      </SmoothScrollProvider>
     </MotionProvider>
   );
 }

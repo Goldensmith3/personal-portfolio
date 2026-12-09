@@ -13,19 +13,17 @@ interface TiltSurfaceProps {
 export function TiltSurface({
   children,
   className,
-  maxTilt = 6,
+  maxTilt = 8,
 }: TiltSurfaceProps) {
   const ref = useRef<HTMLDivElement>(null);
   const rawRx = useMotionValue(0);
   const rawRy = useMotionValue(0);
-  const rotateX = useSpring(rawRx, { stiffness: 260, damping: 24, mass: 0.6 });
-  const rotateY = useSpring(rawRy, { stiffness: 260, damping: 24, mass: 0.6 });
+  const rotateX = useSpring(rawRx, { stiffness: 220, damping: 22, mass: 0.55 });
+  const rotateY = useSpring(rawRy, { stiffness: 220, damping: 22, mass: 0.55 });
 
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !window.matchMedia("(pointer: fine)").matches
-    ) {
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
@@ -33,11 +31,13 @@ export function TiltSurface({
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
-    rawRx.set(((e.clientY - rect.top) / rect.height - 0.5) * -maxTilt);
-    rawRy.set(((e.clientX - rect.left) / rect.width - 0.5) * maxTilt);
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRx.set(ny * -maxTilt);
+    rawRy.set(nx * maxTilt);
   }
 
-  function handleMouseLeave() {
+  function handlePointerLeave() {
     rawRx.set(0);
     rawRy.set(0);
   }
@@ -45,9 +45,14 @@ export function TiltSurface({
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{
+        transformPerspective: 950,
+        rotateX,
+        rotateY,
+        transformStyle: "preserve-3d",
+      }}
       className={cn(
         "will-change-transform motion-reduce:transform-none",
         className,

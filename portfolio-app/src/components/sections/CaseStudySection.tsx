@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/sections/ArchitectureDiagram";
+import { CaseStudyBackLink } from "@/components/sections/CaseStudyBackLink";
 import { CaseStudyStory } from "@/components/sections/CaseStudyStory";
-import { UiIcon } from "@/components/ui/Icons";
 import { PortfolioImage } from "@/components/ui/PortfolioImage";
 import { cn } from "@/lib/utils";
 import type { ProjectItem } from "@/types/portfolio";
@@ -15,13 +14,7 @@ export function CaseStudySection({ project }: CaseStudySectionProps) {
 
   return (
     <article className="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
-      <Link
-        href="/projects"
-        className="inline-flex items-center gap-gutter-xs self-start font-body text-label-lg text-primary-light hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light rounded-sm"
-      >
-        <UiIcon name="arrow_back" className="w-4 h-4" />
-        <span>Back to Featured Projects</span>
-      </Link>
+      <CaseStudyBackLink projectSlug={project.slug} />
 
       <header className="flex flex-col gap-gutter-md">
         <div className="flex flex-wrap items-center gap-gutter-sm">

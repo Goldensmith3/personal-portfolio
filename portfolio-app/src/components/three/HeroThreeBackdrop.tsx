@@ -2,35 +2,33 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { canRenderInteractive3D } from "@/lib/webgl";
 
 const HeroAmbientCanvas = dynamic(
   () => import("@/components/three/HeroAmbientCanvas"),
   { ssr: false },
 );
 
-function canUseHeavy3D(): boolean {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (window.innerWidth < 768) return false;
-
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      canvas.getContext("webgl2") || canvas.getContext("webgl"),
-    );
-  } catch {
-    return false;
-  }
-}
-
 export function HeroThreeBackdrop() {
   const [enable3D, setEnable3D] = useState(false);
 
   useEffect(() => {
-    const sync = () => setEnable3D(canUseHeavy3D());
+    const sync = () => {
+      const cap = canRenderInteractive3D(768);
+      const nearHero = window.scrollY <= window.innerHeight * 1.8;
+      if (cap && nearHero) {
+        setEnable3D(true);
+      } else if (!cap) {
+        setEnable3D(false);
+      }
+    };
     sync();
     window.addEventListener("resize", sync, { passive: true });
-    return () => window.removeEventListener("resize", sync);
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("scroll", sync);
+    };
   }, []);
 
   if (!enable3D) {
