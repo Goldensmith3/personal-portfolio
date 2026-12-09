@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Case Study — [YOUR FULL NAME]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#040714',
+        'on-background': '#F8FAFC',
+        'surface': '#080E26',
+        'surface-container-low': '#0B1230',
+        'surface-container': '#0F183D',
+        'surface-elevated': '#131E4A',
+        'surface-container-high': '#162254',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'on-surface-muted': '#7B8CA6',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#38BDF8',
+        'on-primary-light': '#040714',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#271400',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'outline': '#475569',
+        'outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-accent': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-accent-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .futuristic-grid-stage {
+      background-image:
+        radial-gradient(600px circle at 75% 15%, rgba(37, 99, 235, 0.16), transparent 60%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: auto, 44px 44px, 44px 44px;
+    }
+    .flow-packet { stroke-dasharray: 8 12; animation: packetFlow 2.4s linear infinite; }
+    .arch-node { transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out; }
+    .arch-node:hover, .arch-node.is-active { transform: translateY(-2px); border-color: #38BDF8; box-shadow: 0 0 24px -8px rgba(56, 189, 248, 0.45); }
+    .route-exit { opacity: 0; transform: translateY(6px); transition: opacity 180ms ease-out, transform 180ms ease-out; }
+    @keyframes packetFlow { to { stroke-dashoffset: -40; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-packet { animation: none !important; }
+      .arch-node { transition: none !important; transform: none !important; }
+      #cursor-spotlight { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-0.5 bg-gradient-to-r from-primary-light via-primary to-secondary z-50" style="width: 0%;" aria-hidden="true"></div>
+  <div id="cursor-spotlight" class="pointer-events-none fixed inset-0 z-10 hidden md:block opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+  <div class="relative z-10 min-h-[1024px] flex flex-col futuristic-grid-stage" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/85 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../portfolio-hero/PortfolioHero.html" class="flex items-center gap-gutter-sm md:gap-gutter-md group min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+            <span class="font-headline text-label-lg text-on-primary" data-design-text-token="label-lg">SE</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+            <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Software Engineer</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xs bg-background/70 p-gutter-xs rounded border border-outline-variant" aria-label="Primary">
+          <a href="../portfolio-hero/PortfolioHero.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../about-me/AboutMe.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+          <a href="../technical-expertise/TechnicalExpertise.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Expertise</a>
+          <a href="../featured-projects/FeaturedProjects.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary-light font-body text-label-lg" data-design-text-token="label-lg">Projects</a>
+          <a href="../experience-education/ExperienceEducation.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Experience</a>
+        </nav>
+
+        <div class="flex items-center shrink-0">
+          <a href="../contact/Contact.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md lg:px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-body text-label-lg hover:bg-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg">Contact Me</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="flex md:hidden items-center justify-center flex-wrap gap-gutter-xs px-gutter-md pb-gutter-sm border-t border-outline-variant/60 pt-gutter-sm" aria-label="Mobile Primary">
+        <a href="../portfolio-hero/PortfolioHero.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Home</a>
+        <a href="../about-me/AboutMe.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">About</a>
+        <a href="../technical-expertise/TechnicalExpertise.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Expertise</a>
+        <a href="../featured-projects/FeaturedProjects.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-primary-light font-body text-body-sm" data-design-text-token="body-sm">Projects</a>
+        <a href="../experience-education/ExperienceEducation.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Experience</a>
+      </nav>
+    </header>
+
+    <!-- Case Study Template -->
+    <main class="flex-1">
+      <article class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+        <a href="../featured-projects/FeaturedProjects.html" class="inline-flex items-center gap-gutter-xs self-start font-body text-label-lg text-primary-light hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Featured Projects</span>
+        </a>
+
+        <header class="flex flex-col gap-gutter-md">
+          <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">CASE STUDY // [PROJECT CATEGORY]</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">[Project Title — e.g., Enterprise Price Engine]</h1>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-label text-label-mono text-primary-light" data-design-text-token="label-mono">Java 21</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Spring Boot</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Valkey</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Elasticsearch</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">SQL Server</span>
+          </div>
+        </header>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant overflow-hidden aspect-video">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZx-k5ZIXSrnYznZrVYYNNa7VSoErs4wqUzQfV8M7swp4g_c5ycqHXYaoKQIc02dbiHXSXD2k_q4qncGET4zLxujZ4OOODMMDXwtgyp7TsN1qYYGP4kdi_rMBcwTXBXHxy8D2lSjlm4bZVAHKucFI_OPyVhOl2gVkqw7C6_MyYXv6bw1cTtfVw0izM6kOmSPpoNRIn9V2d9GscdxRKO49szmRwBgaKiVxSQrp2j1C2_7GaM4MIeXnA4co_JyN4vQ" alt="[Project Title] architecture visual" class="w-full h-full object-cover">
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-lg">
+          <!-- 01. Project Overview -->
+          <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">01. Project Overview</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: High-level summary of the project, business context, your role, and delivery timeline.]</p>
+          </section>
+
+          <!-- 02. Problem Statement -->
+          <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">02. Problem Statement</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: Core technical bottlenecks, legacy limitations, or user/system requirements that motivated the build.]</p>
+          </section>
+
+          <!-- 03. Architecture Diagram -->
+          <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">03. Architecture Diagram</h2>
+              <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">INTERACTIVE DATA FLOW</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: System topology, service boundaries, and data flow between persistence, caching, and search layers. Select any node to inspect its role.]</p>
+
+            <!-- System Topology Flow Diagram -->
+            <div class="rounded bg-surface border border-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="hidden md:block w-full" aria-hidden="true">
+                <svg class="w-full h-6" viewBox="0 0 800 24" fill="none" preserveAspectRatio="none">
+                  <line x1="100" y1="12" x2="700" y2="12" stroke="#1E293B" stroke-width="2"></line>
+                  <line x1="100" y1="12" x2="700" y2="12" stroke="#38BDF8" stroke-width="2" class="flow-packet"></line>
+                  <circle cx="100" cy="12" r="4" fill="#38BDF8"></circle>
+                  <circle cx="300" cy="12" r="4" fill="#2563EB"></circle>
+                  <circle cx="500" cy="12" r="4" fill="#7C3AED"></circle>
+                  <circle cx="700" cy="12" r="4" fill="#38BDF8"></circle>
+                </svg>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-center">
+                <button type="button" data-arch-node="API Gateway — Handles TLS termination, token verification, and rate-limited request routing." class="arch-node is-active p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs text-center">
+                  <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">INGRESS</span>
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">API Gateway</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Auth &amp; Routing</span>
+                </button>
+
+                <button type="button" data-arch-node="Core Service — Executes domain business logic, concurrency control, and downstream orchestration." class="arch-node p-gutter-md rounded bg-primary/15 border border-primary-light/50 flex flex-col gap-gutter-xs text-center">
+                  <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">COMPUTE</span>
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Core Service</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Java / Spring Boot</span>
+                </button>
+
+                <button type="button" data-arch-node="Valkey &amp; Search — Serves hot-path reads and indexed full-text queries with TTL invalidation." class="arch-node p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs text-center">
+                  <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">CACHE &amp; INDEX</span>
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Valkey &amp; Search</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Low-Latency Read</span>
+                </button>
+
+                <button type="button" data-arch-node="Primary Store — Enforces ACID transactional writes, relational integrity, and audit history." class="arch-node p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs text-center">
+                  <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">PERSISTENCE</span>
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Primary Store</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">SQL Server / ACID</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm px-gutter-md rounded-sm bg-surface-container border border-outline-variant flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-primary-light shrink-0" aria-hidden="true"></span>
+                <p id="arch-readout" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  API Gateway — Handles TLS termination, token verification, and rate-limited request routing.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04. Technical Implementation -->
+          <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">04. Technical Implementation</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: Key frameworks, API contracts, concurrency patterns, or frontend state management details.]</p>
+          </section>
+
+          <!-- 05. Challenges & Solutions -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <section class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">05a. Engineering Challenges</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: Hardest edge cases, consistency constraints, or scaling hurdles encountered.]</p>
+            </section>
+
+            <section class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">05b. Architectural Solutions</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: Concrete architectural and code-level solutions implemented to resolve each challenge.]</p>
+            </section>
+          </div>
+
+          <!-- 06. Verified Outcomes -->
+          <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">06. Verified Outcomes</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">[Editable Placeholder: Verified outcomes, operational improvements, and key engineering takeaways.]</p>
+          </section>
+
+          <!-- 07. Technologies Used -->
+          <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">07. Technologies Used</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Backend &amp; API</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">[Editable: Java 21, Spring Boot, Spring Security, REST APIs]</span>
+              </div>
+              <div class="p-gutter-md rounded bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Data &amp; Caching</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">[Editable: SQL Server, Valkey, Elasticsearch]</span>
+              </div>
+              <div class="p-gutter-md rounded bg-surface border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Infrastructure</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">[Editable: Azure, Docker, CI/CD]</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <!-- Complete Professional Footer -->
+    <footer class="border-t border-outline-variant bg-surface/85">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+              <span class="font-headline text-label-lg text-on-primary" data-design-text-token="label-lg">SE</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Software Engineer — Scalable Systems &amp; Modern Web</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="mailto:[your.email@domain.com]" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">[your.email@domain.com]</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            © 2026 [YOUR FULL NAME]. All rights reserved.
+          </span>
+          <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">
+            ENGINEERED WITH PRECISION
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = window.matchMedia('(pointer: fine)').matches;
+      const bar = document.getElementById('scroll-progress');
+      const updateScroll = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      const readout = document.getElementById('arch-readout');
+      const nodes = document.querySelectorAll('[data-arch-node]');
+      nodes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          nodes.forEach((n) => n.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          if (readout) readout.textContent = btn.getAttribute('data-arch-node') || '';
+        });
+      });
+
+      if (!reduced && fine) {
+        const spot = document.getElementById('cursor-spotlight');
+        window.addEventListener('mousemove', (e) => {
+          if (spot) {
+            spot.style.opacity = '1';
+            spot.style.background = `radial-gradient(520px circle at ${e.clientX}px ${e.clientY}px, rgba(56, 189, 248, 0.10), transparent 60%)`;
+          }
+        }, { passive: true });
+      }
+      if (!reduced) {
+        document.querySelectorAll('a[href$=".html"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            document.body.classList.add('route-exit');
+            setTimeout(() => { window.location.href = a.getAttribute('href'); }, 170);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

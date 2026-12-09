@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[YOUR FULL NAME] — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#040714',
+        'on-background': '#F8FAFC',
+        'surface': '#080E26',
+        'surface-container-low': '#0B1230',
+        'surface-container': '#0F183D',
+        'surface-elevated': '#131E4A',
+        'surface-container-high': '#162254',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'on-surface-muted': '#7B8CA6',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#38BDF8',
+        'on-primary-light': '#040714',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#271400',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'outline': '#475569',
+        'outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-accent': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-accent-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .futuristic-grid-stage {
+      background-image:
+        radial-gradient(640px circle at 76% 36%, rgba(37, 99, 235, 0.22), transparent 60%),
+        radial-gradient(520px circle at 24% 20%, rgba(124, 58, 237, 0.16), transparent 60%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+    .portrait-vignette {
+      background: linear-gradient(180deg, rgba(4, 7, 20, 0) 50%, rgba(4, 7, 20, 0.9) 100%);
+    }
+    .electric-glow {
+      box-shadow: 0 0 28px -6px rgba(37, 99, 235, 0.65);
+    }
+    .hud-glow {
+      box-shadow: 0 0 40px -14px rgba(56, 189, 248, 0.28);
+    }
+    .gradient-kinetic {
+      background: linear-gradient(90deg, #38BDF8, #2563EB, #7C3AED, #38BDF8);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 7s ease-in-out infinite;
+    }
+    .kinetic-word {
+      display: inline-block;
+      animation: kineticEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--word-index, 0) * 55ms);
+    }
+    .orbit-ring-3d {
+      transform-style: preserve-3d;
+      animation: orbitSpin3d 20s linear infinite;
+    }
+    .orbit-ring-reverse {
+      transform-style: preserve-3d;
+      animation: orbitSpinReverse 16s linear infinite;
+    }
+    .float-slow {
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .perspective-stage {
+      perspective: 1100px;
+    }
+    .tilt-surface {
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out;
+      will-change: transform;
+    }
+    .route-exit {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 180ms ease-out, transform 180ms ease-out;
+    }
+    @keyframes kineticEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes orbitSpin3d {
+      from { transform: rotateX(62deg) rotateZ(0deg); }
+      to { transform: rotateX(62deg) rotateZ(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotateY(58deg) rotateZ(360deg); }
+      to { transform: rotateY(58deg) rotateZ(0deg); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gradient-kinetic, .kinetic-word, .orbit-ring-3d, .orbit-ring-reverse, .float-slow {
+        animation: none !important;
+      }
+      .tilt-surface { transition: none !important; }
+      #hero-particles, #cursor-spotlight { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-0.5 bg-gradient-to-r from-primary-light via-primary to-secondary z-50 transition-[width] duration-75" style="width: 0%;" aria-hidden="true"></div>
+  <div id="cursor-spotlight" class="pointer-events-none fixed inset-0 z-10 hidden md:block transition-opacity duration-300 opacity-0" aria-hidden="true"></div>
+  <canvas id="hero-particles" class="pointer-events-none fixed inset-0 z-0 opacity-70" aria-hidden="true"></canvas>
+  <div class="relative z-10 min-h-[1024px] flex flex-col futuristic-grid-stage" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Professional Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/85 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Brand Identity -->
+        <a href="../portfolio-hero/PortfolioHero.html" class="flex items-center gap-gutter-sm md:gap-gutter-md group min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center electric-glow">
+            <span class="font-headline text-label-lg text-on-primary" data-design-text-token="label-lg">SE</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+            <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Software Engineer</span>
+          </div>
+        </a>
+
+        <!-- Primary Navigation Links (Desktop & Tablet) -->
+        <nav class="hidden md:flex items-center gap-gutter-xs bg-background/70 p-gutter-xs rounded border border-outline-variant" aria-label="Primary">
+          <a href="../portfolio-hero/PortfolioHero.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary-light font-body text-label-lg" data-design-text-token="label-lg">Home</a>
+          <a href="../about-me/AboutMe.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+          <a href="../technical-expertise/TechnicalExpertise.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Expertise</a>
+          <a href="../featured-projects/FeaturedProjects.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Projects</a>
+          <a href="../experience-education/ExperienceEducation.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Experience</a>
+        </nav>
+
+        <!-- Header Action -->
+        <div class="flex items-center shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../contact/Contact.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md lg:px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-body text-label-lg hover:bg-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg">Contact Me</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Strip -->
+      <nav class="flex md:hidden items-center justify-center flex-wrap gap-gutter-xs px-gutter-md pb-gutter-sm border-t border-outline-variant/60 pt-gutter-sm" aria-label="Mobile Primary">
+        <a href="../portfolio-hero/PortfolioHero.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-primary-light font-body text-body-sm" data-design-text-token="body-sm">Home</a>
+        <a href="../about-me/AboutMe.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">About</a>
+        <a href="../technical-expertise/TechnicalExpertise.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Expertise</a>
+        <a href="../featured-projects/FeaturedProjects.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Projects</a>
+        <a href="../experience-education/ExperienceEducation.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Experience</a>
+      </nav>
+    </header>
+
+    <!-- Two-Column Responsive Hero Section -->
+    <main class="flex-1 flex items-center">
+      <section class="w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Introduction, Headline, CTAs & Social Links -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Role & Name Eyebrow -->
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-primary-light"></span>
+              <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-mono" class="font-label text-label-mono uppercase text-primary-light">[YOUR FULL NAME] // Software Engineer</span>
+            </div>
+
+            <!-- Sophisticated Kinetic Hero Headline -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              <span class="kinetic-word" style="--word-index:0">Building</span>
+              <span class="kinetic-word" style="--word-index:1">Scalable,</span>
+              <span class="kinetic-word" style="--word-index:2">Reliable</span>
+              <span class="kinetic-word" style="--word-index:3">and</span>
+              <span class="kinetic-word gradient-kinetic" style="--word-index:4">Intelligent</span>
+              <span class="kinetic-word" style="--word-index:5">Software</span>
+              <span class="kinetic-word" style="--word-index:6">Solutions.</span>
+            </h1>
+
+            <!-- Introduction Description -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              I specialize in designing and developing modern software applications, scalable backend systems and efficient digital solutions.
+            </p>
+
+            <!-- Call-to-Action Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="../featured-projects/FeaturedProjects.html" data-magnetic data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-body text-label-lg electric-glow hover:opacity-95 transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Explore My Work</span>
+                <span class="material-symbols-outlined text-on-primary" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#resume" data-magnetic data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-surface border border-outline-variant text-on-surface font-body text-label-lg hover:border-primary-light transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Download Resume</span>
+                <span class="material-symbols-outlined text-primary-light" aria-hidden="true">download</span>
+              </a>
+            </div>
+
+            <!-- Social Media Links & Technical Focus -->
+            <div class="pt-gutter-lg border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" data-magnetic aria-label="GitHub Profile" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface-variant hover:text-primary-light hover:border-primary-light transition-all duration-state-change ease-state-change">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+                  </svg>
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">GitHub</span>
+                </a>
+
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-magnetic aria-label="LinkedIn Profile" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface-variant hover:text-primary-light hover:border-primary-light transition-all duration-state-change ease-state-change">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                  </svg>
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">LinkedIn</span>
+                </a>
+              </div>
+
+              <span class="font-label text-label-mono uppercase text-on-surface-variant" data-design-text-token="label-mono">
+                SYS.ARCH // BACKEND &amp; CLOUD
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Perspective Portrait & Floating Geometric Rings -->
+          <div class="lg:col-span-5 max-w-md mx-auto w-full lg:max-w-none perspective-stage relative">
+            <!-- Floating 3D Geometric Structures (Desktop & Tablet) -->
+            <div class="hidden sm:block pointer-events-none absolute -inset-6 z-0" aria-hidden="true">
+              <div data-parallax-depth="18" class="absolute inset-4 rounded-full border border-primary/25 orbit-ring-3d"></div>
+              <div data-parallax-depth="28" class="absolute inset-8 rounded-full border border-secondary/25 orbit-ring-reverse"></div>
+            </div>
+
+            <div data-tilt data-parallax-depth="10" class="relative z-10 tilt-surface rounded-lg bg-surface-container border border-outline-variant p-gutter-md hud-glow hover:border-primary-light">
+              <div class="relative overflow-hidden rounded bg-surface aspect-[4/5]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeZhKnYwKQParhVfeaiI33A_TIsXth5OXaGs-nPh7enCq4a7OGKVdlyUVzfeQ9YvW4kKMAzCVPvQTqOWGp0XF2TuI2gCVMGqrG7Jscx3ly5pq_LE-gSkWQhcmsTKAFT826nHbDbw5hwuylFCASlpr8ZH6KMMhzTEHijKuAuP-ZvAUdLHUrF18Wlwo8fAWTrTdiLbkZ8HoZSjYDJiaGcXAVW6G4NwpgKLFyutOQ_frqGe8cc-1wsHBm2APf" alt="Portrait of [YOUR FULL NAME], Software Engineer" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 portrait-vignette pointer-events-none"></div>
+
+                <!-- Minimal Technical Telemetry Caption -->
+                <div class="absolute bottom-0 inset-x-0 p-gutter-lg flex items-end justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Software Engineer</span>
+                    <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant font-label text-label-mono text-primary-light" data-design-text-token="label-mono">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+                    ONLINE
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Complete Professional Footer -->
+    <footer class="border-t border-outline-variant bg-surface/85">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+              <span class="font-headline text-label-lg text-on-primary" data-design-text-token="label-lg">SE</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Software Engineer — Scalable Systems &amp; Modern Web</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="mailto:[your.email@domain.com]" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">[your.email@domain.com]</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            © 2026 [YOUR FULL NAME]. All rights reserved.
+          </span>
+          <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">
+            ENGINEERED WITH PRECISION
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = window.matchMedia('(pointer: fine)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      const bar = document.getElementById('scroll-progress');
+      const updateScroll = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      // Subtle Ambient Particle Field (simplified on mobile, disabled on reduced-motion)
+      const canvas = document.getElementById('hero-particles');
+      if (canvas && !reduced) {
+        const ctx = canvas.getContext('2d');
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        const count = isMobile ? 16 : 38;
+        const pts = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.6,
+          c: Math.random() > 0.5 ? 'rgba(56, 189, 248, 0.38)' : 'rgba(124, 58, 237, 0.32)'
+        }));
+        const tick = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const p of pts) {
+            p.x = (p.x + p.vx + canvas.width) % canvas.width;
+            p.y = (p.y + p.vy + canvas.height) % canvas.height;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.c;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      if (!reduced && fine) {
+        const spot = document.getElementById('cursor-spotlight');
+        window.addEventListener('mousemove', (e) => {
+          if (spot) {
+            spot.style.opacity = '1';
+            spot.style.background = `radial-gradient(560px circle at ${e.clientX}px ${e.clientY}px, rgba(56, 189, 248, 0.11), transparent 60%)`;
+          }
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          document.querySelectorAll('[data-parallax-depth]').forEach((el) => {
+            if (el.hasAttribute('data-tilt')) return;
+            const d = Number(el.getAttribute('data-parallax-depth')) || 12;
+            el.style.transform = `translate3d(${nx * d}px, ${ny * d}px, 0)`;
+          });
+        }, { passive: true });
+
+        document.querySelectorAll('[data-tilt]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+            el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+
+        document.querySelectorAll('[data-magnetic]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            const dx = Math.max(-6, Math.min(6, (e.clientX - (r.left + r.width / 2)) * 0.16));
+            const dy = Math.max(-6, Math.min(6, (e.clientY - (r.top + r.height / 2)) * 0.16));
+            el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+      }
+
+      if (!reduced) {
+        document.querySelectorAll('a[href$=".html"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            document.body.classList.add('route-exit');
+            setTimeout(() => { window.location.href = a.getAttribute('href'); }, 170);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

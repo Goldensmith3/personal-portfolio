@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Projects — [YOUR FULL NAME]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#040714',
+        'on-background': '#F8FAFC',
+        'surface': '#080E26',
+        'surface-container-low': '#0B1230',
+        'surface-container': '#0F183D',
+        'surface-elevated': '#131E4A',
+        'surface-container-high': '#162254',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'on-surface-muted': '#7B8CA6',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-light': '#38BDF8',
+        'on-primary-light': '#040714',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#271400',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'outline': '#475569',
+        'outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-accent': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-accent-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .futuristic-grid-stage {
+      background-image:
+        radial-gradient(620px circle at 25% 25%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(520px circle at 80% 70%, rgba(124, 58, 237, 0.14), transparent 60%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+    .perspective-stage { perspective: 1100px; }
+    .tilt-surface { transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out; will-change: transform; }
+    .project-img-zoom { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .group:hover .project-img-zoom { transform: scale(1.04); }
+    .route-exit { opacity: 0; transform: translateY(6px); transition: opacity 180ms ease-out, transform 180ms ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-surface, .project-img-zoom { transition: none !important; transform: none !important; }
+      #cursor-spotlight { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-0.5 bg-gradient-to-r from-primary-light via-primary to-secondary z-50" style="width: 0%;" aria-hidden="true"></div>
+  <div id="cursor-spotlight" class="pointer-events-none fixed inset-0 z-10 hidden md:block opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+  <div class="relative z-10 min-h-[1024px] flex flex-col futuristic-grid-stage" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface/85 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../portfolio-hero/PortfolioHero.html" class="flex items-center gap-gutter-sm md:gap-gutter-md group min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+            <span class="font-headline text-label-lg text-on-primary" data-design-text-token="label-lg">SE</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+            <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">Software Engineer</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xs bg-background/70 p-gutter-xs rounded border border-outline-variant" aria-label="Primary">
+          <a href="../portfolio-hero/PortfolioHero.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../about-me/AboutMe.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+          <a href="../technical-expertise/TechnicalExpertise.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Expertise</a>
+          <a href="../featured-projects/FeaturedProjects.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container text-primary-light font-body text-label-lg" data-design-text-token="label-lg">Projects</a>
+          <a href="../experience-education/ExperienceEducation.html" class="px-gutter-md py-gutter-xs rounded-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Experience</a>
+        </nav>
+
+        <div class="flex items-center shrink-0">
+          <a href="../contact/Contact.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md lg:px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-body text-label-lg hover:bg-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg">Contact Me</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="flex md:hidden items-center justify-center flex-wrap gap-gutter-xs px-gutter-md pb-gutter-sm border-t border-outline-variant/60 pt-gutter-sm" aria-label="Mobile Primary">
+        <a href="../portfolio-hero/PortfolioHero.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Home</a>
+        <a href="../about-me/AboutMe.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">About</a>
+        <a href="../technical-expertise/TechnicalExpertise.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Expertise</a>
+        <a href="../featured-projects/FeaturedProjects.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-primary-light font-body text-body-sm" data-design-text-token="body-sm">Projects</a>
+        <a href="../experience-education/ExperienceEducation.html" class="px-gutter-sm py-gutter-xs rounded-sm font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Experience</a>
+      </nav>
+    </header>
+
+    <!-- Featured Projects Showcase -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl lg:py-section">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl max-w-2xl">
+          <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">04 // FEATURED PROJECTS</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Engineered systems and production web platforms.
+          </h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch perspective-stage">
+          <!-- Project 1: Enterprise Price Engine -->
+          <article data-tilt data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group tilt-surface h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between hover:border-primary-light">
+            <div>
+              <div class="aspect-video bg-surface border-b border-outline-variant overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZx-k5ZIXSrnYznZrVYYNNa7VSoErs4wqUzQfV8M7swp4g_c5ycqHXYaoKQIc02dbiHXSXD2k_q4qncGET4zLxujZ4OOODMMDXwtgyp7TsN1qYYGP4kdi_rMBcwTXBXHxy8D2lSjlm4bZVAHKucFI_OPyVhOl2gVkqw7C6_MyYXv6bw1cTtfVw0izM6kOmSPpoNRIn9V2d9GscdxRKO49szmRwBgaKiVxSQrp2j1C2_7GaM4MIeXnA4co_JyN4vQ" alt="Enterprise Price Engine architecture visualization" class="w-full h-full object-cover project-img-zoom">
+              </div>
+
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">PROJECT 01 // ENTERPRISE BACKEND</span>
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Enterprise Price Engine</h2>
+                  </div>
+                </header>
+
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  [Editable Placeholder: Summarize the Enterprise Price Engine&#39;s purpose—real-time pricing calculation, rule evaluation, and high-throughput catalog indexing.]
+                </p>
+
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-primary-light" data-design-text-token="label-mono">Java 21</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Spring Boot</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">SQL Server</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Valkey</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Elasticsearch</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div>
+                    <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">Role &amp; Contributions</span>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">[Editable Placeholder: Your role and core backend engineering contributions.]</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">Challenges &amp; Architecture</span>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">[Editable Placeholder: Key caching/search synchronization challenges and architectural highlights.]</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface/60 flex flex-wrap items-center justify-between gap-gutter-md">
+              <a href="../project-case-study/ProjectCaseStudy.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">View Case Study</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#live-project-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface border border-outline-variant font-body text-label-lg text-on-surface hover:border-primary-light transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">View Project</span>
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 2: Kalphoenix Technology Website -->
+          <article data-tilt data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group tilt-surface h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between hover:border-primary-light">
+            <div>
+              <div class="aspect-video bg-surface border-b border-outline-variant overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb2LtphHM0TblISYpWtda_LcAyqFhYFmOM1hAdKIATZohFg4KT1sdsR0X1bES-SOEVkBFFO5hXw3RIJDij5tXefiOR_uDyG9oGNCfdWObGaWkejTXU6wG3X60GP9pnfbGyCQIu1ICfqJhwfUOPOkZq__pwFnkvuiBFx6aH7iTjqdZbpnm-OkigMmZOVX5ZWesbp7jWVdZQdpHozb2goTMyNwGoe0wUG2JIJdOZe36kA9y7vMpOIb0vZozUMcM" alt="Kalphoenix Technology Website interface preview" class="w-full h-full object-cover project-img-zoom">
+              </div>
+
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-mono uppercase text-primary-light" data-design-text-token="label-mono">PROJECT 02 // WEB PLATFORM</span>
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Kalphoenix Technology Website</h2>
+                  </div>
+                </header>
+
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  [Editable Placeholder: Describe the Kalphoenix Technology Website—modern brand presence, responsive component architecture, and performance-focused frontend delivery.]
+                </p>
+
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-primary-light" data-design-text-token="label-mono">React</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Next.js</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">TypeScript</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-label text-label-mono text-on-surface" data-design-text-token="label-mono">Tailwind CSS</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div>
+                    <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">Role &amp; Contributions</span>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">[Editable Placeholder: Your frontend architecture, UI engineering, and deployment contributions.]</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">Challenges &amp; Architecture</span>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">[Editable Placeholder: Key SSR/SSG optimization challenges and reusable design-system highlights.]</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface/60 flex flex-wrap items-center justify-between gap-gutter-md">
+              <a href="../project-case-study/ProjectCaseStudy.html" data-magnetic class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">View Case Study</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#live-project-2" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface border border-outline-variant font-body text-label-lg text-on-surface hover:border-primary-light transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">View Project</span>
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Complete Professional Footer -->
+    <footer class="border-t border-outline-variant bg-surface/85">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+              <span class="font-headline text-label-lg text-on-primary" data-design-text-token="label-lg">SE</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">[YOUR FULL NAME]</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Software Engineer — Scalable Systems &amp; Modern Web</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="mailto:[your.email@domain.com]" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">[your.email@domain.com]</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            © 2026 [YOUR FULL NAME]. All rights reserved.
+          </span>
+          <span class="font-label text-label-mono uppercase text-on-surface-muted" data-design-text-token="label-mono">
+            ENGINEERED WITH PRECISION
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = window.matchMedia('(pointer: fine)').matches;
+      const bar = document.getElementById('scroll-progress');
+      const updateScroll = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+      if (!reduced && fine) {
+        const spot = document.getElementById('cursor-spotlight');
+        window.addEventListener('mousemove', (e) => {
+          if (spot) {
+            spot.style.opacity = '1';
+            spot.style.background = `radial-gradient(520px circle at ${e.clientX}px ${e.clientY}px, rgba(56, 189, 248, 0.10), transparent 60%)`;
+          }
+        }, { passive: true });
+        document.querySelectorAll('[data-tilt]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+            el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+        document.querySelectorAll('[data-magnetic]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.15));
+            const dy = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height / 2)) * 0.15));
+            el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+        });
+      }
+      if (!reduced) {
+        document.querySelectorAll('a[href$=".html"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            document.body.classList.add('route-exit');
+            setTimeout(() => { window.location.href = a.getAttribute('href'); }, 170);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
