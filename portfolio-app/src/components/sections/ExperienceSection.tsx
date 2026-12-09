@@ -25,7 +25,7 @@ export function ExperienceSection() {
           <ExperienceTimelineAnimated experiences={experienceContent.experiences} />
         </div>
 
-        {/* Right 5 Cols: Separated Education & Certifications */}
+        {/* Right 5 Cols: Education & Achievements */}
         <RevealBlock delay={0.08} className="lg:col-span-5 flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-md">
             <div className="flex items-center gap-gutter-sm">
@@ -35,50 +35,63 @@ export function ExperienceSection() {
               </h2>
             </div>
 
-            <article className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-primary-light transition-colors duration-state-change ease-state-change">
-              <div className="flex items-center justify-between gap-gutter-sm">
-                <span className="font-mono text-label-mono uppercase text-primary-light">
-                  {experienceContent.education.label}
-                </span>
-                <span className="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant font-mono text-label-mono text-primary-light">
-                  {experienceContent.education.year}
-                </span>
-              </div>
-              <h3 className="font-title text-title-lg text-on-surface">
-                {experienceContent.education.degree}
-              </h3>
-              <p className="font-body text-body-md text-on-surface-variant">
-                {experienceContent.education.institution}
-              </p>
-              <p className="font-body text-body-sm text-on-surface-muted">
-                {experienceContent.education.details}
-              </p>
-            </article>
+            <div className="flex flex-col gap-gutter-md">
+              {experienceContent.education.map((edu, idx) => (
+                <article
+                  key={edu.id}
+                  className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-primary-light transition-colors duration-state-change ease-state-change"
+                >
+                  <div className="flex items-center justify-between gap-gutter-sm">
+                    <span className="font-mono text-label-mono uppercase text-primary-light">
+                      {edu.label}
+                    </span>
+                    <span className="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant font-mono text-label-mono text-primary-light">
+                      {edu.year}
+                    </span>
+                  </div>
+                  <h3
+                    className={
+                      idx === 0
+                        ? "font-title text-title-lg text-on-surface"
+                        : "font-body text-label-lg text-on-surface"
+                    }
+                  >
+                    {edu.degree}
+                  </h3>
+                  <p className="font-body text-body-md text-on-surface-variant">
+                    {edu.institution}
+                  </p>
+                  <p className="font-body text-body-sm text-on-surface-muted">
+                    {edu.details}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-col gap-gutter-md">
             <div className="flex items-center gap-gutter-sm">
               <UiIcon name="verified" className="w-6 h-6 text-primary-light" />
               <h2 className="font-headline text-headline-md text-on-surface">
-                {experienceContent.certificationsTitle}
+                {experienceContent.achievementsTitle}
               </h2>
             </div>
 
             <div className="flex flex-col gap-gutter-sm">
-              {experienceContent.certifications.map((cert) => (
+              {experienceContent.achievements.map((item) => (
                 <div
-                  key={cert.id}
+                  key={item.id}
                   className="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md hover:border-primary-light transition-colors duration-state-change ease-state-change"
                 >
                   <div className="flex flex-col">
                     <span className="font-body text-label-lg text-on-surface">
-                      {cert.title}
+                      {item.title}
                     </span>
                     <span className="font-body text-body-sm text-on-surface-muted">
-                      {cert.issuer} — {cert.year}
+                      {item.issuer} — {item.year}
                     </span>
                   </div>
-                  <UiIcon name="verified" className="w-5 h-5 text-primary-light" />
+                  <UiIcon name="verified" className="w-5 h-5 text-primary-light shrink-0" />
                 </div>
               ))}
             </div>

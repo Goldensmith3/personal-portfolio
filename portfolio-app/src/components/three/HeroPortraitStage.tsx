@@ -11,6 +11,7 @@ interface HeroPortraitStageProps {
   role: string;
   fullName: string;
   statusLabel: string;
+  fallbackLabel?: string;
 }
 
 export function HeroPortraitStage({
@@ -19,6 +20,7 @@ export function HeroPortraitStage({
   role,
   fullName,
   statusLabel,
+  fallbackLabel = "PORTRAIT UNAVAILABLE",
 }: HeroPortraitStageProps) {
   const ring1X = useMotionValue(0);
   const ring1Y = useMotionValue(0);
@@ -79,7 +81,7 @@ export function HeroPortraitStage({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 420px"
-            fallbackLabel="PORTRAIT PLACEHOLDER"
+            fallbackLabel={fallbackLabel}
             className="object-cover object-top"
           />
           <div className="absolute inset-0 portrait-vignette pointer-events-none" />

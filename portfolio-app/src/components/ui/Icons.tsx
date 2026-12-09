@@ -259,10 +259,35 @@ export function TechIcon({
           <path d="M16 16l4 4M8.5 9h5M8.5 12h4" strokeLinecap="round" />
         </svg>
       );
+    case "distributed-cache":
+      return (
+        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <circle cx="12" cy="5.5" r="2.2" />
+          <circle cx="5.5" cy="17.5" r="2.2" />
+          <circle cx="18.5" cy="17.5" r="2.2" />
+          <path d="M10.8 7.5L6.8 15.5M13.2 7.5l4 8M7.7 17.5h8.6" strokeLinecap="round" />
+        </svg>
+      );
+    case "data-processing":
+      return (
+        <svg className={`${className} text-secondary`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <rect x="3.5" y="5" width="6" height="5" rx="1.2" />
+          <rect x="14.5" y="5" width="6" height="5" rx="1.2" />
+          <rect x="9" y="14.5" width="6" height="5" rx="1.2" />
+          <path d="M9.5 7.5h5M6.5 10v4.5h2.5M17.5 10v4.5H15" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
     case "azure":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <path d="M5 17h13.5a3.5 3.5 0 0 0 .5-6.95A5.5 5.5 0 0 0 8.2 8.6 4 4 0 0 0 5 17z" />
+        </svg>
+      );
+    case "azure-blob":
+      return (
+        <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7L12 3.5z" strokeLinejoin="round" />
+          <path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" strokeLinejoin="round" />
         </svg>
       );
     case "docker":

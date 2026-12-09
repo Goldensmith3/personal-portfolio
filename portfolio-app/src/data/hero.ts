@@ -1,20 +1,21 @@
+import { siteProfile } from "@/data/site";
 import type { HeroContent } from "@/types/portfolio";
 
 export const heroContent: HeroContent = {
-  eyebrow: "[YOUR FULL NAME] // Software Engineer",
+  eyebrow: "SOFTWARE ENGINEERING // SYSTEMS & TECHNOLOGY",
   headlineWords: [
+    { text: "Engineering" },
+    { text: "Scalable" },
+    { text: "Systems.", breakAfter: true },
     { text: "Building" },
-    { text: "Scalable," },
-    { text: "Reliable" },
-    { text: "and" },
-    { text: "Intelligent", accent: true },
-    { text: "Software" },
-    { text: "Solutions." },
+    { text: "What" },
+    { text: "Comes", accent: true },
+    { text: "Next.", accent: true },
   ],
-  description:
-    "I specialize in designing and developing modern software applications, scalable backend systems and efficient digital solutions.",
+  description: siteProfile.tagline,
   primaryCtaLabel: "Explore My Work",
   primaryCtaHref: "/projects",
-  secondaryCtaLabel: "Download Resume",
-  secondaryCtaHref: "#resume",
+  secondaryCtaLabel: "Let's Connect",
+  secondaryCtaHref: "/contact",
+  resumeCtaLabel: "Download Resume",
 };

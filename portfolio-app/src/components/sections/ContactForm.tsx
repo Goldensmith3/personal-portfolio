@@ -32,13 +32,59 @@ export function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedSubject = form.subject.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 100) {
+      setStatus({
+        kind: "error",
+        message: "Please enter a name between 2 and 100 characters.",
+      });
+      return;
+    }
+
+    if (
+      trimmedEmail.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+    ) {
+      setStatus({
+        kind: "error",
+        message: "Please provide a valid email address.",
+      });
+      return;
+    }
+
+    if (trimmedSubject.length > 160) {
+      setStatus({
+        kind: "error",
+        message: "Subject must be 160 characters or fewer.",
+      });
+      return;
+    }
+
+    if (trimmedMessage.length < 10 || trimmedMessage.length > 5000) {
+      setStatus({
+        kind: "error",
+        message: "Message must be between 10 and 5000 characters.",
+      });
+      return;
+    }
+
     setStatus({ kind: "submitting", message: "" });
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        }),
       });
 
       const payload = (await res.json()) as { ok?: boolean; message?: string };

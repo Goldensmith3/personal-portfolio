@@ -25,12 +25,28 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const defaultTitle = `${siteProfile.fullName} — ${siteProfile.role}`;
+
 export const metadata: Metadata = {
   title: {
-    default: `${siteProfile.fullName} — ${siteProfile.role}`,
+    default: defaultTitle,
     template: `%s — ${siteProfile.fullName}`,
   },
   description: siteProfile.tagline,
+  authors: [{ name: siteProfile.fullName }],
+  creator: siteProfile.fullName,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    title: defaultTitle,
+    description: siteProfile.tagline,
+    siteName: defaultTitle,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: siteProfile.tagline,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

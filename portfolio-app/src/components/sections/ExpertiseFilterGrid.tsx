@@ -14,10 +14,10 @@ import type {
 type FilterValue = "all" | TechCategoryId;
 
 const proficiencyBadgeStyles: Record<ProficiencyTier, string> = {
-  "[Advanced]": "bg-primary/15 border-primary-light/40 text-primary-light",
-  "[Proficient]": "bg-secondary/15 border-secondary/50 text-on-surface",
-  "[Intermediate]": "bg-surface-container border-outline-variant text-on-surface-variant",
-  "[Familiar]": "bg-surface border-outline-variant/70 text-on-surface-muted",
+  Advanced: "bg-primary/15 border-primary-light/40 text-primary-light",
+  Proficient: "bg-secondary/15 border-secondary/50 text-on-surface",
+  Intermediate: "bg-surface-container border-outline-variant text-on-surface-variant",
+  Familiar: "bg-surface border-outline-variant/70 text-on-surface-muted",
 };
 
 interface ExpertiseFilterGridProps {
@@ -98,19 +98,8 @@ export function ExpertiseFilterGrid({ categories }: ExpertiseFilterGridProps) {
               CORE FOCUS
             </span>
             <span className="font-body text-body-sm text-on-surface-muted">
-              Editable proficiency tiers:
+              Highlighted technologies reflect primary engineering focus.
             </span>
-            {(Object.keys(proficiencyBadgeStyles) as ProficiencyTier[]).map((tier) => (
-              <span
-                key={tier}
-                className={cn(
-                  "px-gutter-sm py-0.5 rounded-sm border font-mono text-label-mono",
-                  proficiencyBadgeStyles[tier],
-                )}
-              >
-                {tier}
-              </span>
-            ))}
           </div>
         </div>
       </div>
@@ -194,14 +183,16 @@ export function ExpertiseFilterGrid({ categories }: ExpertiseFilterGridProps) {
                                     CORE
                                   </span>
                                 ) : null}
-                                <span
-                                  className={cn(
-                                    "px-1.5 py-0.5 rounded-sm border font-mono text-[11px]",
-                                    proficiencyBadgeStyles[tech.proficiency],
-                                  )}
-                                >
-                                  {tech.proficiency}
-                                </span>
+                                {tech.proficiency ? (
+                                  <span
+                                    className={cn(
+                                      "px-1.5 py-0.5 rounded-sm border font-mono text-[11px]",
+                                      proficiencyBadgeStyles[tech.proficiency],
+                                    )}
+                                  >
+                                    {tech.proficiency}
+                                  </span>
+                                ) : null}
                               </div>
                             ) : tech.isCore ? (
                               <span className="px-1.5 py-0.5 rounded-sm bg-primary/20 border border-primary-light/60 font-mono text-[10px] tracking-wider uppercase text-primary-light shrink-0">
@@ -214,7 +205,7 @@ export function ExpertiseFilterGrid({ categories }: ExpertiseFilterGridProps) {
                             {tech.description}
                           </p>
 
-                          {!tech.fullSpan && !isVerticalList ? (
+                          {!tech.fullSpan && !isVerticalList && tech.proficiency ? (
                             <div className="pt-1 flex items-center justify-between">
                               <span
                                 className={cn(

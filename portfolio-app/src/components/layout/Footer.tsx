@@ -22,23 +22,38 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-md">
-            <a
-              href={`mailto:${siteProfile.email}`}
-              className="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change"
-            >
-              {siteProfile.email}
-            </a>
-            {siteProfile.socialLinks.map((social) => (
+            {siteProfile.email ? (
               <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${siteProfile.email}`}
                 className="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change"
               >
-                {social.label}
+                {siteProfile.email}
               </a>
-            ))}
+            ) : (
+              <span className="font-body text-body-sm text-on-surface-muted">
+                Direct email pending
+              </span>
+            )}
+            {siteProfile.socialLinks.map((social) =>
+              social.href ? (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-sm text-on-surface-variant hover:text-primary-light transition-colors duration-state-change ease-state-change"
+                >
+                  {social.label}
+                </a>
+              ) : (
+                <span
+                  key={social.label}
+                  className="font-body text-body-sm text-on-surface-muted"
+                >
+                  {social.label} (Pending)
+                </span>
+              ),
+            )}
           </div>
         </div>
 

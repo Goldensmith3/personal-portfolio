@@ -24,9 +24,16 @@ export function CaseStudySection({ project }: CaseStudySectionProps) {
       </Link>
 
       <header className="flex flex-col gap-gutter-md">
-        <span className="font-mono text-label-mono uppercase text-primary-light">
-          {caseStudy.categoryLabel}
-        </span>
+        <div className="flex flex-wrap items-center gap-gutter-sm">
+          <span className="font-mono text-label-mono uppercase text-primary-light">
+            {caseStudy.categoryLabel}
+          </span>
+          {project.badgeLabel ? (
+            <span className="px-gutter-sm py-0.5 rounded-full bg-success/15 border border-success/40 font-mono text-[11px] text-success">
+              {project.badgeLabel}
+            </span>
+          ) : null}
+        </div>
         <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
           {caseStudy.title}
         </h1>
@@ -70,16 +77,46 @@ export function CaseStudySection({ project }: CaseStudySectionProps) {
           </p>
         </section>
 
+        <div data-story-block className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <section className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-lg text-on-surface">
+              02. Business Context
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              {caseStudy.businessContext}
+            </p>
+          </section>
+
+          <section className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-lg text-on-surface">
+              03. Problem Definition
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              {caseStudy.problemDefinition}
+            </p>
+          </section>
+        </div>
+
         <section
           data-story-block
           className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
         >
           <h2 className="font-title text-title-lg text-on-surface">
-            02. Problem Statement
+            04. Engineering Objectives
           </h2>
-          <p className="font-body text-body-md text-on-surface-variant">
-            {caseStudy.problemStatement}
-          </p>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            {caseStudy.engineeringObjectives.map((objective) => (
+              <li
+                key={objective}
+                className="p-gutter-sm rounded bg-surface border border-outline-variant font-body text-body-sm text-on-surface-variant flex items-start gap-gutter-sm"
+              >
+                <span className="text-primary-light mt-0.5" aria-hidden="true">
+                  ▸
+                </span>
+                <span>{objective}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section
@@ -88,7 +125,7 @@ export function CaseStudySection({ project }: CaseStudySectionProps) {
         >
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <h2 className="font-title text-title-lg text-on-surface">
-              03. Architecture Diagram
+              05. System Architecture
             </h2>
             <span className="font-mono text-label-mono uppercase text-primary-light">
               INTERACTIVE DATA FLOW
@@ -102,54 +139,10 @@ export function CaseStudySection({ project }: CaseStudySectionProps) {
 
         <section
           data-story-block
-          className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
-        >
-          <h2 className="font-title text-title-lg text-on-surface">
-            04. Technical Implementation
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant">
-            {caseStudy.technicalImplementation}
-          </p>
-        </section>
-
-        <div data-story-block className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-          <section className="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-            <h2 className="font-title text-title-lg text-on-surface">
-              05a. Engineering Challenges
-            </h2>
-            <p className="font-body text-body-md text-on-surface-variant">
-              {caseStudy.engineeringChallenges}
-            </p>
-          </section>
-
-          <section className="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-            <h2 className="font-title text-title-lg text-on-surface">
-              05b. Architectural Solutions
-            </h2>
-            <p className="font-body text-body-md text-on-surface-variant">
-              {caseStudy.architecturalSolutions}
-            </p>
-          </section>
-        </div>
-
-        <section
-          data-story-block
-          className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
-        >
-          <h2 className="font-title text-title-lg text-on-surface">
-            06. Verified Outcomes
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant">
-            {caseStudy.verifiedOutcomes}
-          </p>
-        </section>
-
-        <section
-          data-story-block
           className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
         >
           <h2 className="font-title text-title-lg text-on-surface">
-            07. Technologies Used
+            06. Technology Stack
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
             {caseStudy.techGroups.map((group) => (
@@ -167,6 +160,106 @@ export function CaseStudySection({ project }: CaseStudySectionProps) {
             ))}
           </div>
         </section>
+
+        <section
+          data-story-block
+          className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+        >
+          <h2 className="font-title text-title-lg text-on-surface">
+            07. Core Engineering Contributions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div className="p-gutter-md rounded bg-surface border border-primary-light/30 flex flex-col gap-gutter-sm">
+              <span className="font-mono text-label-mono uppercase text-primary-light">
+                Personal Contributions
+              </span>
+              <ul className="flex flex-col gap-gutter-xs">
+                {caseStudy.personalContributions.map((item) => (
+                  <li
+                    key={item}
+                    className="font-body text-body-sm text-on-surface-variant flex items-start gap-gutter-sm"
+                  >
+                    <span className="text-primary-light mt-0.5" aria-hidden="true">
+                      •
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-gutter-md rounded bg-surface border border-outline-variant flex flex-col gap-gutter-sm">
+              <span className="font-mono text-label-mono uppercase text-on-surface-muted">
+                Team &amp; Collaborative Scope
+              </span>
+              <ul className="flex flex-col gap-gutter-xs">
+                {caseStudy.teamContributions.map((item) => (
+                  <li
+                    key={item}
+                    className="font-body text-body-sm text-on-surface-variant flex items-start gap-gutter-sm"
+                  >
+                    <span className="text-secondary mt-0.5" aria-hidden="true">
+                      •
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div data-story-block className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <section className="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-lg text-on-surface">
+              08. Technical Challenges
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              {caseStudy.technicalChallenges}
+            </p>
+          </section>
+
+          <section className="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-lg text-on-surface">
+              09. Solutions and Design Decisions
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              {caseStudy.solutionsAndDesignDecisions}
+            </p>
+          </section>
+        </div>
+
+        <section
+          data-story-block
+          className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+        >
+          <h2 className="font-title text-title-lg text-on-surface">
+            10. Performance and Reliability Considerations
+          </h2>
+          <p className="font-body text-body-md text-on-surface-variant">
+            {caseStudy.performanceAndReliability}
+          </p>
+        </section>
+
+        <div data-story-block className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <section className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-lg text-on-surface">
+              11. Verified Outcomes
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              {caseStudy.verifiedOutcomes}
+            </p>
+          </section>
+
+          <section className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-lg text-on-surface">
+              12. Key Engineering Learnings
+            </h2>
+            <p className="font-body text-body-md text-on-surface-variant">
+              {caseStudy.keyLearnings}
+            </p>
+          </section>
+        </div>
       </CaseStudyStory>
     </article>
   );

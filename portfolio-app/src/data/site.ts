@@ -1,23 +1,36 @@
 import type { NavItem, SiteProfile } from "@/types/portfolio";
 
 export const siteProfile: SiteProfile = {
-  monogram: "SE",
-  fullName: "[YOUR FULL NAME]",
+  monogram: "GS",
+  fullName: "Golden Smith",
   role: "Software Engineer",
+  location: "Tirunelveli, India",
   tagline:
-    "I specialize in designing and developing modern software applications, scalable backend systems and efficient digital solutions.",
-  footerSubtitle: "Software Engineer — Scalable Systems & Modern Web",
-  footerTagline: "ENGINEERED WITH PRECISION",
+    "I design and engineer intelligent software solutions, scalable backend architectures and modern digital experiences. Focused on transforming complex technical challenges into reliable, high-performance products through thoughtful engineering and continuous innovation.",
+  footerSubtitle: "Software Engineer — Java, Backend Architecture & Distributed Systems",
+  footerTagline: "SOFTWARE ENGINEERING // SYSTEMS & TECHNOLOGY",
   copyrightYear: 2026,
-  email: "[your.email@domain.com]",
-  statusLabel: "ONLINE",
-  techFocusLabel: "SYS.ARCH // BACKEND & CLOUD",
-  resumeHref: "#resume",
-  portraitUrl: "/images/hero-portrait-placeholder.svg",
-  portraitAlt: "Placeholder portrait visual for [YOUR FULL NAME], Software Engineer",
+  email: "smithgolden3@gmail.com",
+  statusLabel: "AVAILABLE",
+  availabilityLabel: "Open to Meaningful Opportunities",
+  techFocusLabel: "JAVA ENGINEERING / BACKEND ARCHITECTURE / DISTRIBUTED SYSTEMS",
+  resumeAvailable: false,
+  resumeHref: "/resume.pdf",
+  resumeDownloadFilename: "Golden-Smith-Resume.pdf",
+  portraitUrl: "/images/profile-photo.jpg",
+  portraitFallbackUrl: "/images/hero-portrait-placeholder.svg",
+  portraitAlt: "Portrait of Golden Smith, Software Engineer",
   socialLinks: [
-    { label: "GitHub", href: "https://github.com", kind: "github" },
-    { label: "LinkedIn", href: "https://linkedin.com", kind: "linkedin" },
+    {
+      label: "GitHub",
+      href: "https://github.com/Goldensmith3",
+      kind: "github",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/golden-smith",
+      kind: "linkedin",
+    },
   ],
 };
 

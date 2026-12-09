@@ -12,7 +12,7 @@ export function AboutSection() {
       <SectionHeader eyebrow={aboutContent.eyebrow} headline={aboutContent.headline} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        {/* Left Column: High-Readability Biography & Core Strengths */}
+        {/* Left Column: High-Readability Biography & Engineering Philosophy */}
         <RevealBlock className="lg:col-span-7 flex flex-col gap-gutter-xl">
           <article className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
             <div className="flex items-center gap-gutter-sm">
@@ -51,6 +51,11 @@ export function AboutSection() {
                       <span className="font-body text-label-lg text-on-surface">
                         {strength.title}
                       </span>
+                      {strength.subtitle ? (
+                        <span className="font-mono text-label-mono uppercase text-primary-light">
+                          {strength.subtitle}
+                        </span>
+                      ) : null}
                       <p className="font-body text-body-md text-on-surface-variant max-w-prose">
                         {strength.description}
                       </p>
@@ -62,7 +67,7 @@ export function AboutSection() {
           </article>
         </RevealBlock>
 
-        {/* Right Column: Supporting Photograph & Editable Statistics */}
+        {/* Right Column: Engineering Visual, Verified Highlights & Areas of Interest */}
         <RevealBlock delay={0.08} className="lg:col-span-5 flex flex-col gap-gutter-lg perspective-[1000px]">
           <TiltSurface
             maxTilt={7}
@@ -74,7 +79,7 @@ export function AboutSection() {
                 alt={aboutContent.workspaceImageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 420px"
-                fallbackLabel="WORKSPACE PLACEHOLDER"
+                fallbackLabel="ENGINEERING ARCHITECTURE"
                 className="object-cover"
               />
             </div>
@@ -88,7 +93,7 @@ export function AboutSection() {
               >
                 <span
                   className={cn(
-                    "font-headline text-headline-md",
+                    "font-headline text-title-lg",
                     stat.highlight ? "text-primary-light" : "text-on-surface",
                     stat.tabular && "tabular-nums",
                   )}
@@ -101,6 +106,22 @@ export function AboutSection() {
               </div>
             ))}
           </div>
+
+          <section className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 className="font-title text-title-lg text-on-surface">
+              {aboutContent.areasOfInterestTitle}
+            </h3>
+            <ul className="flex flex-wrap gap-gutter-xs">
+              {aboutContent.areasOfInterest.map((area) => (
+                <li
+                  key={area}
+                  className="px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-outline-variant font-body text-body-sm text-on-surface-variant"
+                >
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </section>
         </RevealBlock>
       </div>
     </section>

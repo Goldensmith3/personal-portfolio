@@ -13,15 +13,20 @@ export interface SiteProfile {
   monogram: string;
   fullName: string;
   role: string;
+  location: string;
   tagline: string;
   footerSubtitle: string;
   footerTagline: string;
   copyrightYear: number;
   email: string;
   statusLabel: string;
+  availabilityLabel: string;
   techFocusLabel: string;
+  resumeAvailable: boolean;
   resumeHref: string;
+  resumeDownloadFilename: string;
   portraitUrl: string;
+  portraitFallbackUrl: string;
   portraitAlt: string;
   socialLinks: SocialLink[];
 }
@@ -29,6 +34,7 @@ export interface SiteProfile {
 export interface HeadlineWord {
   text: string;
   accent?: boolean;
+  breakAfter?: boolean;
 }
 
 export interface HeroContent {
@@ -39,12 +45,14 @@ export interface HeroContent {
   primaryCtaHref: string;
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
+  resumeCtaLabel: string;
 }
 
 export interface StrengthItem {
   id: string;
   icon: "architecture" | "military_tech";
   title: string;
+  subtitle?: string;
   description: string;
 }
 
@@ -63,24 +71,28 @@ export interface AboutContent {
   paragraphs: string[];
   philosophyTitle: string;
   strengths: StrengthItem[];
+  areasOfInterestTitle: string;
+  areasOfInterest: string[];
   workspaceImageUrl: string;
   workspaceImageAlt: string;
   stats: StatMetric[];
 }
 
 export type TechCategoryId =
+  | "languages"
   | "backend"
   | "frontend"
   | "database"
   | "caching-search"
   | "cloud-devops"
-  | "dev-tools";
+  | "dev-tools"
+  | "architecture";
 
 export type ProficiencyTier =
-  | "[Advanced]"
-  | "[Proficient]"
-  | "[Intermediate]"
-  | "[Familiar]";
+  | "Advanced"
+  | "Proficient"
+  | "Intermediate"
+  | "Familiar";
 
 export type TechIconKey =
   | "java"
@@ -98,7 +110,10 @@ export type TechIconKey =
   | "valkey"
   | "redis"
   | "elasticsearch"
+  | "distributed-cache"
+  | "data-processing"
   | "azure"
+  | "azure-blob"
   | "docker"
   | "git"
   | "cicd"
@@ -112,7 +127,7 @@ export interface TechItem {
   name: string;
   description: string;
   isCore?: boolean;
-  proficiency: ProficiencyTier;
+  proficiency?: ProficiencyTier;
   iconKey: TechIconKey;
   fullSpan?: boolean;
 }
@@ -161,19 +176,25 @@ export interface ProjectCaseStudy {
   categoryLabel: string;
   title: string;
   overview: string;
-  problemStatement: string;
+  businessContext: string;
+  problemDefinition: string;
+  engineeringObjectives: string[];
   architectureDescription: string;
   architectureNodes: ArchitectureNode[];
-  technicalImplementation: string;
-  engineeringChallenges: string;
-  architecturalSolutions: string;
-  verifiedOutcomes: string;
   techGroups: CaseStudyTechGroup[];
+  personalContributions: string[];
+  teamContributions: string[];
+  technicalChallenges: string;
+  solutionsAndDesignDecisions: string;
+  performanceAndReliability: string;
+  verifiedOutcomes: string;
+  keyLearnings: string;
 }
 
 export interface ProjectItem {
   slug: string;
   codeLabel: string;
+  badgeLabel?: string;
   title: string;
   summary: string;
   imageUrl: string;
@@ -185,10 +206,22 @@ export interface ProjectItem {
   caseStudy: ProjectCaseStudy;
 }
 
+export interface AcademicProjectItem {
+  id: string;
+  title: string;
+  period: string;
+  category: string;
+  summary: string;
+  highlights: string[];
+}
+
 export interface ProjectsContent {
   eyebrow: string;
   headline: string;
+  description: string;
   projects: ProjectItem[];
+  academicSectionTitle: string;
+  academicProjects: AcademicProjectItem[];
 }
 
 export interface ExperienceItem {
@@ -202,6 +235,7 @@ export interface ExperienceItem {
 }
 
 export interface EducationItem {
+  id: string;
   label: string;
   year: string;
   degree: string;
@@ -209,7 +243,7 @@ export interface EducationItem {
   details: string;
 }
 
-export interface CertificationItem {
+export interface AchievementItem {
   id: string;
   title: string;
   issuer: string;
@@ -221,10 +255,10 @@ export interface ExperienceContent {
   headline: string;
   workTitle: string;
   educationTitle: string;
-  certificationsTitle: string;
+  achievementsTitle: string;
   experiences: ExperienceItem[];
-  education: EducationItem;
-  certifications: CertificationItem[];
+  education: EducationItem[];
+  achievements: AchievementItem[];
 }
 
 export interface ContactContent {
@@ -232,6 +266,7 @@ export interface ContactContent {
   headline: string;
   description: string;
   emailLabel: string;
+  locationLabel: string;
   submitLabel: string;
   statusReadyMessage: string;
 }
