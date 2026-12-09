@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-label="Kalphoenix Technology Website interface visualization">
+  <defs>
+    <linearGradient id="kpBg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080E26"/>
+      <stop offset="100%" stop-color="#040714"/>
+    </linearGradient>
+    <radialGradient id="kpGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 240) rotate(90) scale(260 360)">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#kpBg)"/>
+  <rect width="960" height="540" fill="url(#kpGlow)"/>
+
+  <g stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V540M240 0V540M360 0V540M480 0V540M600 0V540M720 0V540M840 0V540"/>
+  </g>
+
+  <!-- Browser Window Frame -->
+  <rect x="110" y="74" width="740" height="406" rx="16" fill="#0B1230" stroke="#1E293B" stroke-width="2"/>
+  <rect x="110" y="74" width="740" height="42" rx="16" fill="#0F183D"/>
+  <circle cx="142" cy="95" r="5" fill="#EF4444" fill-opacity="0.8"/>
+  <circle cx="162" cy="95" r="5" fill="#F59E0B" fill-opacity="0.8"/>
+  <circle cx="182" cy="95" r="5" fill="#10B981" fill-opacity="0.8"/>
+  <rect x="330" y="85" width="300" height="20" rx="10" fill="#080E26" stroke="#1E293B"/>
+  <text x="480" y="99" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10" letter-spacing="1.2">KALPHOENIX // NEXT.JS + TYPESCRIPT</text>
+
+  <!-- Hero UI Mockup inside Browser -->
+  <rect x="148" y="144" width="360" height="16" rx="8" fill="#38BDF8" fill-opacity="0.35"/>
+  <rect x="148" y="176" width="420" height="28" rx="6" fill="#F8FAFC" fill-opacity="0.85"/>
+  <rect x="148" y="216" width="320" height="16" rx="5" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="148" y="254" width="136" height="36" rx="8" fill="#2563EB"/>
+  <rect x="298" y="254" width="136" height="36" rx="8" fill="#0F183D" stroke="#1E293B"/>
+
+  <!-- Right 3D Card Mockup -->
+  <rect x="610" y="142" width="202" height="164" rx="12" fill="#131E4A" stroke="#7C3AED" stroke-opacity="0.65"/>
+  <circle cx="711" cy="224" r="46" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="711" cy="224" r="24" fill="#2563EB" fill-opacity="0.35" stroke="#38BDF8"/>
+
+  <!-- Bottom 3-Column Feature Cards -->
+  <rect x="148" y="336" width="206" height="110" rx="10" fill="#0F183D" stroke="#1E293B"/>
+  <rect x="377" y="336" width="206" height="110" rx="10" fill="#0F183D" stroke="#2563EB" stroke-opacity="0.5"/>
+  <rect x="606" y="336" width="206" height="110" rx="10" fill="#0F183D" stroke="#1E293B"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-label="Enterprise Price Engine architecture visualization">
+  <defs>
+    <linearGradient id="peBg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080E26"/>
+      <stop offset="100%" stop-color="#040714"/>
+    </linearGradient>
+    <radialGradient id="peGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(480 270) rotate(90) scale(260 380)">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#peBg)"/>
+  <rect width="960" height="540" fill="url(#peGlow)"/>
+
+  <g stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V540M240 0V540M360 0V540M480 0V540M600 0V540M720 0V540M840 0V540"/>
+  </g>
+
+  <!-- Flow connectors -->
+  <path d="M230 270H340M500 270L600 185M500 270L600 355M740 185L805 270M740 355L805 270" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2.5" stroke-dasharray="8 8"/>
+
+  <!-- Node 1: Gateway -->
+  <rect x="76" y="218" width="154" height="104" rx="12" fill="#0F183D" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="153" y="256" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.2">INGRESS</text>
+  <text x="153" y="284" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="600">API Gateway</text>
+
+  <!-- Node 2: Core Engine -->
+  <rect x="340" y="206" width="160" height="128" rx="14" fill="#131E4A" stroke="#2563EB" stroke-width="2"/>
+  <text x="420" y="248" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.2">JAVA 21 / SPRING</text>
+  <text x="420" y="276" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="700">Price Engine</text>
+  <text x="420" y="300" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="11">Rule Evaluation</text>
+
+  <!-- Node 3: Valkey -->
+  <rect x="600" y="135" width="144" height="100" rx="12" fill="#0F183D" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="672" y="172" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.2">CACHE</text>
+  <text x="672" y="200" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="600">Valkey</text>
+
+  <!-- Node 4: Elasticsearch -->
+  <rect x="600" y="305" width="144" height="100" rx="12" fill="#0F183D" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="672" y="342" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.2">SEARCH</text>
+  <text x="672" y="370" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="600">Elasticsearch</text>
+
+  <!-- Node 5: SQL Server -->
+  <rect x="804" y="218" width="108" height="104" rx="12" fill="#0F183D" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="858" y="256" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.2">ACID</text>
+  <text x="858" y="284" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="600">SQL Server</text>
+
+  <rect x="305" y="42" width="350" height="28" rx="14" fill="#0F183D" stroke="#1E293B"/>
+  <text x="480" y="60" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.4">SYSTEM SCHEMATIC // ENTERPRISE PRICE ENGINE</text>
+</svg>
