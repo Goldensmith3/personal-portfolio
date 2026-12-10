@@ -778,7 +778,8 @@ export function ArchitectureLabSection() {
 
         {/* Soft Lavender & Pearl Interactive Layered Architecture Diagram + Inspected Node Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch min-w-0">
-          <div className="lg:col-span-7 min-w-0 relative rounded-lg bg-[#F0EDF7] border border-outline-variant overflow-hidden h-[300px] sm:h-[360px] flex items-center justify-center">
+          {/* Desktop / Tablet 3D + Horizontal Swimlane Topology */}
+          <div className="hidden md:flex lg:col-span-7 min-w-0 relative rounded-lg bg-[#F0EDF7] border border-outline-variant overflow-hidden h-[360px] items-center justify-center">
             <ResilientWebGLStage
               minWidth={768}
               surfaceClassName="bg-[#F0EDF7]"
@@ -817,11 +818,128 @@ export function ArchitectureLabSection() {
               </span>
             </div>
 
-            <div className="pointer-events-none absolute bottom-2.5 right-3 z-30 hidden sm:flex items-center">
+            <div className="pointer-events-none absolute bottom-2.5 right-3 z-30 flex items-center">
               <span className="px-2.5 py-1 rounded bg-[#FAF9FC]/96 border border-outline-variant font-mono text-[10px] text-on-surface-muted">
                 Click any layer node{sceneReady ? " · Drag to orbit" : ""}
               </span>
             </div>
+          </div>
+
+          {/* Mobile Vertical Structured Architecture Flow (readable >=11px labels, zero SVG shrink) */}
+          <div
+            className="flex md:hidden flex-col gap-2 rounded-lg bg-[#F0EDF7] border border-outline-variant p-3"
+            aria-label="Mobile layered architecture flow"
+          >
+            <div className="flex items-center justify-between gap-2 pb-1">
+              <span
+                className={cn(
+                  "px-2.5 py-1 rounded bg-[#FAF9FC] border font-mono text-[10px] uppercase tracking-wider",
+                  workflow.id === "cache-miss"
+                    ? "border-warning/60 text-warning"
+                    : "border-outline text-primary-light",
+                )}
+              >
+                {workflow.badge}
+              </span>
+              <span className="font-mono text-[10px] text-on-surface-muted">
+                Tap node
+              </span>
+            </div>
+
+            {(
+              [
+                { code: "01", title: "Frontend UI", ids: ["frontend"] as ArchNodeId[] },
+                {
+                  code: "02",
+                  title: "Gateway & ERP Integration",
+                  ids: ["api", "integration"] as ArchNodeId[],
+                },
+                { code: "03", title: "Core Backend", ids: ["backend"] as ArchNodeId[] },
+                {
+                  code: "04",
+                  title: "Cache · SQL · Search",
+                  ids: ["cache", "database", "search"] as ArchNodeId[],
+                },
+                { code: "05", title: "Cloud Storage", ids: ["cloud"] as ArchNodeId[] },
+              ]
+            ).map((tier, idx, arr) => {
+              const tierActive = tier.ids.some((id) =>
+                workflow.activeNodes.includes(id),
+              );
+              return (
+                <div key={tier.code} className="flex flex-col items-stretch">
+                  <div
+                    className={cn(
+                      "rounded-md border p-2 transition-colors",
+                      tierActive
+                        ? "bg-[#FCFAFF] border-secondary/55 shadow-sm"
+                        : "bg-[#FAF9FC]/80 border-outline-variant",
+                    )}
+                  >
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-on-surface-muted mb-1.5">
+                      {tier.code} · {tier.title}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {tier.ids.map((id) => {
+                        const nodeMeta = SVG_NODES.find((n) => n.id === id);
+                        if (!nodeMeta) return null;
+                        const isSel = id === selectedNodeId;
+                        const isAct = workflow.activeNodes.includes(id);
+                        const isWarn =
+                          id === "cache" && workflow.id === "cache-miss";
+                        const subText =
+                          id === "cache"
+                            ? workflow.id === "cache-hit"
+                              ? "Cache Hit"
+                              : workflow.id === "cache-miss"
+                                ? "Cache Miss"
+                                : "Lookup"
+                            : nodeMeta.sub;
+
+                        return (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => handleSelectNode(id)}
+                            aria-pressed={isSel}
+                            className={cn(
+                              "flex-1 min-w-[110px] px-2.5 py-2 rounded border text-left transition-colors active:scale-[0.98]",
+                              isWarn
+                                ? "bg-warning/15 border-warning text-warning"
+                                : isSel
+                                  ? "bg-secondary/15 border-secondary text-on-surface shadow-sm"
+                                  : isAct
+                                    ? "bg-[#E6DDF5]/70 border-outline text-on-surface"
+                                    : "bg-surface border-outline-variant text-on-surface-variant",
+                            )}
+                          >
+                            <span className="block font-headline text-xs font-semibold leading-tight">
+                              {nodeMeta.shortName}
+                            </span>
+                            <span
+                              className={cn(
+                                "block font-mono text-[10px] mt-0.5",
+                                isWarn ? "text-warning" : "text-primary-light",
+                              )}
+                            >
+                              {subText}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  {idx < arr.length - 1 ? (
+                    <div
+                      className="flex justify-center py-0.5 text-secondary/75"
+                      aria-hidden="true"
+                    >
+                      <span className="font-mono text-[11px] leading-none">↓</span>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
 
           {/* Inspected Component Panel */}
