@@ -102,10 +102,14 @@ export function HeroPortraitStage({
 
   return (
     <div className="lg:col-span-5 max-w-md mx-auto w-full lg:max-w-none relative">
-      {/* Layered Atmospheric Blue/Cyan/Violet Halo */}
+      {/* Layered Atmospheric Blue/Cyan/Violet Halo (radial-gradient zero filter cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-2xl bg-gradient-to-tr from-primary/25 via-primary-light/15 to-secondary/25 blur-2xl opacity-75"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(124, 58, 237, 0.22), rgba(37, 99, 235, 0.12) 55%, transparent 100%)",
+        }}
+        className="pointer-events-none absolute -inset-6 rounded-2xl opacity-80"
       />
 
       {/* Floating 3D Geometric Rings (Desktop & Tablet) */}
@@ -137,7 +141,7 @@ export function HeroPortraitStage({
           rotateY,
           transformStyle: "preserve-3d",
         }}
-        className="relative z-10 rounded-lg bg-surface-container border border-outline-variant p-gutter-md hud-glow hover:border-primary-light/80 transition-colors duration-state-change ease-state-change active:scale-[0.99] will-change-transform motion-reduce:transform-none"
+        className="relative z-10 rounded-lg bg-surface-container border border-outline-variant p-gutter-md hud-glow hover:border-primary-light/80 transition-colors duration-state-change ease-state-change active:scale-[0.99] hover:will-change-transform motion-reduce:transform-none"
       >
         <div className="relative overflow-hidden rounded bg-surface aspect-[4/5]">
           {/* Independent subtle depth layer for the real portrait photo */}
@@ -164,13 +168,11 @@ export function HeroPortraitStage({
             className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           />
 
-          <div className="absolute inset-0 portrait-vignette pointer-events-none" />
-
           <div
             style={{ transform: "translateZ(20px)" }}
-            className="absolute bottom-0 inset-x-0 p-gutter-lg flex items-end justify-between gap-gutter-md"
+            className="pointer-events-none absolute bottom-0 inset-x-0 p-gutter-md sm:p-gutter-lg flex items-end justify-between gap-gutter-sm"
           >
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-0.5 px-3 py-1.5 rounded bg-surface/96 border border-outline-variant/90 shadow-sm">
               <span className="font-mono text-label-mono uppercase text-primary-light">
                 {role}
               </span>
@@ -178,7 +180,7 @@ export function HeroPortraitStage({
                 {fullName}
               </span>
             </div>
-            <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant font-mono text-label-mono text-primary-light">
+            <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface/96 border border-outline-variant/90 font-mono text-label-mono text-primary-light shadow-sm">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-primary-light animate-pulse motion-reduce:animate-none"
                 aria-hidden="true"

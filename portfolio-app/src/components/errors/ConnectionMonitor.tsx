@@ -42,7 +42,7 @@ export function ConnectionMonitor() {
       role="dialog"
       aria-modal="true"
       aria-label="Connection Interrupted"
-      className="fixed inset-0 z-[95] bg-[#040714]/94 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-[95] bg-[#F0EDF7]/95 backdrop-blur-md overflow-y-auto"
     >
       <ConnectionErrorExperience
         onRecovered={() => setOfflineActive(false)}

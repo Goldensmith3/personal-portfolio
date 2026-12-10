@@ -36,7 +36,7 @@ export default function GlobalErrorPage({
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body className="min-h-screen flex flex-col bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
         <title>500 — Something Went Wrong | Golden Smith</title>
         <main className="flex-1">

@@ -62,36 +62,40 @@ function FeaturedProjectPresentation({
     index === 0
       ? "hover:border-primary-light/80"
       : "hover:border-secondary/80";
-  const accentGlow =
+  const accentGlowStyle =
     index === 0
-      ? "from-primary/20 via-primary-light/10 to-transparent"
-      : "from-secondary/20 via-primary-light/10 to-transparent";
+      ? {
+          background:
+            "radial-gradient(closest-side, rgba(37, 99, 235, 0.18), rgba(56, 189, 248, 0.08) 55%, transparent 100%)",
+        }
+      : {
+          background:
+            "radial-gradient(closest-side, rgba(124, 58, 237, 0.18), rgba(56, 189, 248, 0.08) 55%, transparent 100%)",
+        };
 
   return (
-    <div id={`project-${project.slug}`} className="scroll-mt-24">
+    <div id={`project-${project.slug}`} className="w-full min-w-0 scroll-mt-24">
       <ScrollReveal
         variant="drop"
         className={cn(
-          "relative rounded-xl bg-surface-container/90 border overflow-hidden transition-all duration-300 ease-out",
+          "relative w-full min-w-0 rounded-xl bg-surface-container/90 border overflow-hidden transition-all duration-300 ease-out",
           isHighlighted
             ? "border-primary-light ring-2 ring-primary-light/60 shadow-[0_0_40px_-8px_rgba(56,189,248,0.65)]"
             : cn("border-outline-variant", accentBorder),
         )}
       >
-      {/* Subtle project-specific ambient accent gradient */}
+      {/* Subtle project-specific ambient radial accent */}
       <div
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute -top-24 right-0 w-80 h-80 rounded-full bg-gradient-to-br blur-3xl opacity-55",
-          accentGlow,
-        )}
+        style={accentGlowStyle}
+        className="pointer-events-none absolute -top-24 right-0 w-80 h-80 rounded-full opacity-70"
       />
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-w-0">
         {/* Dimensional Browser / Interface Preview Column */}
         <div
           className={cn(
-            "lg:col-span-6 p-gutter-md md:p-gutter-lg flex items-center",
+            "lg:col-span-6 min-w-0 p-gutter-md md:p-gutter-lg flex items-center",
             isReversed && "lg:order-2",
           )}
         >
@@ -127,6 +131,7 @@ function FeaturedProjectPresentation({
                       src={project.imageUrl}
                       alt={project.imageAlt}
                       fill
+                      loading="eager"
                       sizes="(max-width: 1024px) 100vw, 540px"
                       fallbackLabel={project.codeLabel}
                       className="object-cover transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:transform-none"
@@ -134,12 +139,11 @@ function FeaturedProjectPresentation({
                   </div>
                 </ScrollMediaReveal>
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/75 via-transparent to-transparent" />
                 <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded bg-surface/85 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-primary-light backdrop-blur-sm">
+                  <span className="px-2.5 py-1 rounded bg-surface/96 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-primary-light">
                     0{index + 1} · {project.caseStudy.architectureNodes.length} LAYERS
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface/85 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-on-surface backdrop-blur-sm group-hover:border-primary-light/70 transition-colors">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface/96 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-on-surface group-hover:border-primary-light/70 transition-colors">
                     Inspect
                     <UiIcon name="arrow_forward" className="w-3 h-3 text-primary-light" />
                   </span>
@@ -154,7 +158,7 @@ function FeaturedProjectPresentation({
           variant="drop"
           stagger={0.08}
           className={cn(
-            "lg:col-span-6 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg border-t lg:border-t-0 border-outline-variant",
+            "lg:col-span-6 min-w-0 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg border-t lg:border-t-0 border-outline-variant",
             isReversed ? "lg:order-1 lg:border-r" : "lg:border-l",
           )}
         >
@@ -380,11 +384,10 @@ function EngineeringGalleryTrack({
       );
       if (cards.length > 0) {
         gsap.from(cards, {
-          opacity: 0,
-          y: -16,
-          scale: 0.98,
-          duration: 0.34,
-          stagger: 0.04,
+          opacity: 0.25,
+          y: -14,
+          duration: 0.3,
+          stagger: 0.035,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
@@ -407,11 +410,10 @@ function EngineeringGalleryTrack({
       );
       if (cards.length > 0) {
         gsap.from(cards, {
-          opacity: 0,
+          opacity: 0.25,
           y: -12,
-          scale: 0.985,
-          duration: 0.28,
-          stagger: 0.035,
+          duration: 0.24,
+          stagger: 0.03,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
@@ -441,12 +443,21 @@ function EngineeringGalleryTrack({
     }
   };
 
+  const slideRafRef = useRef<number>(0);
+
   const handleMobileScroll = () => {
-    const container = mobileTrackRef.current;
-    if (!container) return;
-    const cardWidth = container.firstElementChild?.clientWidth ?? 1;
-    const index = Math.round(container.scrollLeft / (cardWidth + 16));
-    setActiveSlide(Math.max(0, Math.min(totalSlides - 1, index)));
+    if (slideRafRef.current) return;
+    slideRafRef.current = window.requestAnimationFrame(() => {
+      slideRafRef.current = 0;
+      const container = mobileTrackRef.current;
+      if (!container) return;
+      const cardWidth = container.firstElementChild?.clientWidth ?? 1;
+      const next = Math.max(
+        0,
+        Math.min(totalSlides - 1, Math.round(container.scrollLeft / (cardWidth + 16))),
+      );
+      setActiveSlide((prev) => (prev === next ? prev : next));
+    });
   };
 
   const galleryCards = (cardClassName: string) => (
@@ -581,7 +592,7 @@ function EngineeringGalleryTrack({
   );
 
   return (
-    <div className="pt-gutter-xl border-t border-outline-variant flex flex-col gap-gutter-lg">
+    <div className="w-full min-w-0 pt-gutter-xl border-t border-outline-variant flex flex-col gap-gutter-lg">
       <ScrollReveal variant="drop">
         <div className="flex flex-wrap items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs">
@@ -629,11 +640,11 @@ function EngineeringGalleryTrack({
       </div>
 
       {/* Mobile & Tablet Touch-Swipeable Card Deck */}
-      <div className="lg:hidden flex flex-col gap-gutter-md">
+      <div className="lg:hidden w-full min-w-0 flex flex-col gap-gutter-md">
         <div
           ref={mobileTrackRef}
           onScroll={handleMobileScroll}
-          className="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-gutter-md px-gutter-md"
+          className="w-full min-w-0 flex gap-gutter-md overflow-x-auto touch-pan-x snap-x snap-mandatory no-scrollbar pb-2"
         >
           {galleryCards("w-[84vw] sm:w-[68vw] shrink-0 snap-center")}
         </div>
@@ -759,8 +770,8 @@ export function ProjectsShowcaseInteractive({
   academicProjects,
 }: ProjectsShowcaseInteractiveProps) {
   return (
-    <div className="flex flex-col gap-gutter-xl lg:gap-14">
-      <div className="flex flex-col gap-gutter-xl lg:gap-12 perspective-[1100px]">
+    <div className="w-full min-w-0 flex flex-col gap-gutter-xl lg:gap-14">
+      <div className="w-full min-w-0 flex flex-col gap-gutter-xl lg:gap-12 perspective-[1100px]">
         {projects.map((project, idx) => (
           <FeaturedProjectPresentation
             key={project.slug}

@@ -106,10 +106,10 @@ export function AboutParallaxVisual({ alt }: AboutParallaxVisualProps) {
           />
 
           <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2">
-            <span className="px-2 py-0.5 rounded bg-surface/85 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-primary-light backdrop-blur-sm">
-              3D WORKSPACE // SYSTEMS
+            <span className="px-2 py-0.5 rounded bg-surface/96 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-primary-light">
+              3D WORKSPACE {"//"} SYSTEMS
             </span>
-            <span className="px-2 py-0.5 rounded bg-surface/85 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-on-surface-muted backdrop-blur-sm">
+            <span className="px-2 py-0.5 rounded bg-surface/96 border border-outline-variant font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">
               API · CACHE · SQL
             </span>
           </div>

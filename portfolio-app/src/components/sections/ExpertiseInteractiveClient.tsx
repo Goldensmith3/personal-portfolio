@@ -152,11 +152,11 @@ export function ExpertiseInteractiveClient({
                         src={activeContext.project.imageUrl}
                         alt={activeContext.project.imageAlt}
                         fill
+                        loading="eager"
                         sizes="(max-width: 1024px) 100vw, 340px"
                         fallbackLabel={activeContext.project.codeLabel}
                         className="object-cover transition-transform duration-200 group-hover:scale-105"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
                       <span className="pointer-events-none absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-surface/90 border border-outline-variant font-mono text-[10px] uppercase text-primary-light">
                         {activeContext.project.badgeLabel ?? "Case Study"}
                       </span>

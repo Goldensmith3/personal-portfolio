@@ -95,9 +95,26 @@ interface ArchitectureComponentInfo {
 }
 
 const ARCH_COMPONENTS: Record<ArchNodeId, ArchitectureComponentInfo> = {
+  frontend: {
+    id: "frontend",
+    layer: "01 // FRONTEND ENGINEERING",
+    title: "Frontend UI",
+    subtitle: "React · Next.js · TypeScript",
+    purpose:
+      "Delivers responsive, accessible user interfaces and typed API consumers built with Next.js App Router, React components, TypeScript, and Tailwind CSS.",
+    iconKey: "react",
+    technologies: [
+      { label: "React", iconKey: "react" },
+      { label: "Next.js", iconKey: "nextjs" },
+      { label: "TypeScript", iconKey: "typescript" },
+      { label: "Tailwind CSS", iconKey: "tailwind" },
+    ],
+    projectSlug: "kalphoenix-technology-website",
+    projectTitle: "Kalphoenix Technology",
+  },
   api: {
     id: "api",
-    layer: "01 // API GATEWAY",
+    layer: "02 // API GATEWAY",
     title: "API Gateway",
     subtitle: "Spring MVC · Request Validation",
     purpose:
@@ -215,6 +232,33 @@ interface WorkflowDefinition {
 }
 
 const SYSTEM_WORKFLOWS: WorkflowDefinition[] = [
+  {
+    id: "frontend",
+    shortLabel: "Frontend UI",
+    focusNode: "frontend",
+    activeNodes: ["frontend", "api", "backend"],
+    activeEdges: [
+      ["frontend", "api"],
+      ["api", "backend"],
+    ],
+    badge: "FRONTEND TIER · REACT / NEXT.JS / TS",
+    summary:
+      "Frontend Engineering path: Next.js App Router, React, and TypeScript interfaces structure client interactions and issue typed requests into the REST API Gateway.",
+    operations: [
+      "1. React & TypeScript UI captures structured catalog query.",
+      "2. Next.js client layer dispatches typed REST API request.",
+      "3. API Gateway validates contracts and routes cleanly.",
+      "4. Backend Services returns strongly typed response DTO.",
+    ],
+    sampleRequest: `GET /api/v1/services/overview?locale=en
+Accept: application/json`,
+    sampleResponse: `{
+  "layer": "FRONTEND_ENGINEERING",
+  "stack": ["React", "Next.js", "TypeScript"],
+  "gatewayContract": "VALIDATED",
+  "status": "RENDERED"
+}`,
+  },
   {
     id: "cache-hit",
     shortLabel: "Cache Hit",
@@ -364,6 +408,7 @@ Content-Type: application/xml
 ];
 
 const ORDERED_NODES: ArchNodeId[] = [
+  "frontend",
   "api",
   "backend",
   "cache",
@@ -373,6 +418,27 @@ const ORDERED_NODES: ArchNodeId[] = [
   "integration",
 ];
 
+const LAYER_SWIMLANES = [
+  { x: 10, w: 96, title: "01 FRONTEND", fill: "#FAF9FC" },
+  { x: 112, w: 104, title: "02 GATEWAY & ERP", fill: "#F4F0FA" },
+  { x: 222, w: 112, title: "03 BACKEND", fill: "#FAF9FC" },
+  { x: 340, w: 146, title: "04 CACHE · DB · SEARCH", fill: "#E6DDF5" },
+  { x: 492, w: 118, title: "05 CLOUD", fill: "#FAF9FC" },
+];
+
+const SVG_EDGES: Array<[ArchNodeId, ArchNodeId]> = [
+  ["frontend", "api"],
+  ["api", "backend"],
+  ["backend", "cache"],
+  ["backend", "database"],
+  ["cache", "database"],
+  ["backend", "search"],
+  ["backend", "cloud"],
+  ["database", "cloud"],
+  ["integration", "backend"],
+  ["integration", "database"],
+];
+
 const SVG_NODES: Array<{
   id: ArchNodeId;
   x: number;
@@ -380,42 +446,43 @@ const SVG_NODES: Array<{
   shortName: string;
   sub: string;
 }> = [
-  { id: "api", x: 76, y: 120, shortName: "API Gateway", sub: "REST Ingress" },
+  { id: "frontend", x: 58, y: 114, shortName: "Frontend UI", sub: "React · Next.js" },
+  { id: "api", x: 164, y: 114, shortName: "API Gateway", sub: "REST Ingress" },
+  {
+    id: "integration",
+    x: 164,
+    y: 226,
+    shortName: "SAP ERP Sync",
+    sub: "SOAP / XML",
+  },
   {
     id: "backend",
-    x: 204,
-    y: 120,
+    x: 278,
+    y: 136,
     shortName: "Backend Services",
-    sub: "Price Determ.",
+    sub: "Spring Boot",
   },
   {
     id: "cache",
-    x: 332,
-    y: 52,
+    x: 413,
+    y: 62,
     shortName: "Valkey Cache",
     sub: "Cache Lookup",
   },
   {
     id: "database",
-    x: 356,
-    y: 138,
+    x: 413,
+    y: 148,
     shortName: "SQL Server DB",
     sub: "Source Store",
   },
-  { id: "search", x: 318, y: 232, shortName: "Elasticsearch", sub: "Search Index" },
+  { id: "search", x: 413, y: 234, shortName: "Elasticsearch", sub: "Search Index" },
   {
     id: "cloud",
-    x: 468,
-    y: 174,
+    x: 551,
+    y: 148,
     shortName: "Azure Blob",
     sub: "Data Sync",
-  },
-  {
-    id: "integration",
-    x: 92,
-    y: 232,
-    shortName: "SAP ERP Sync",
-    sub: "SOAP / XML",
   },
 ];
 
@@ -447,7 +514,8 @@ export function ArchitectureLabSection() {
   const handleSelectNode = useCallback(
     (nodeId: ArchNodeId) => {
       setSelectedNodeId(nodeId);
-      if (nodeId === "cache") selectWorkflow("cache-hit");
+      if (nodeId === "frontend") selectWorkflow("frontend");
+      else if (nodeId === "cache") selectWorkflow("cache-hit");
       else if (nodeId === "database" && workflowId === "cache-hit") {
         selectWorkflow("cache-miss");
       } else if (nodeId === "search") selectWorkflow("search");
@@ -459,43 +527,111 @@ export function ArchitectureLabSection() {
 
   const svgTopologyFallback = (
     <svg
-      viewBox="0 0 540 285"
-      className="w-full h-full max-h-[310px]"
+      viewBox="0 0 620 282"
+      className="w-full h-full max-h-[340px]"
       fill="none"
       role="img"
       aria-label="Interactive labeled system architecture topology"
     >
-      {/* Base Topology Paths */}
-      <path
-        d="M76 120 L204 120 M204 120 L332 52 M204 120 L356 138 M332 52 L356 138 M204 120 L318 232 M204 120 L468 174 M356 138 L468 174 M92 232 L204 120 M92 232 L356 138"
-        stroke="#1E293B"
-        strokeWidth="2"
-      />
+      <defs>
+        <marker
+          id="arch-arrow-base"
+          markerWidth="6"
+          markerHeight="6"
+          refX="5"
+          refY="3"
+          orient="auto"
+        >
+          <path d="M0,0 L6,3 L0,6 Z" fill="#B4A2D4" />
+        </marker>
+        <marker
+          id="arch-arrow-active"
+          markerWidth="7"
+          markerHeight="7"
+          refX="5.5"
+          refY="3.5"
+          orient="auto"
+        >
+          <path
+            d="M0,0 L7,3.5 L0,7 Z"
+            fill={workflow.id === "cache-miss" ? "#B45309" : "#7651A8"}
+          />
+        </marker>
+      </defs>
 
-      {/* Active Flow Animated Paths */}
+      {/* Layered Swimlanes (Frontend -> Gateway/ERP -> Backend -> Cache/DB/Search -> Cloud) */}
+      {LAYER_SWIMLANES.map((lane) => (
+        <g key={lane.title}>
+          <rect
+            x={lane.x}
+            y={8}
+            width={lane.w}
+            height={266}
+            rx={8}
+            fill={lane.fill}
+            fillOpacity="0.82"
+            stroke="#CEC3E2"
+            strokeWidth="1"
+          />
+          <text
+            x={lane.x + lane.w / 2}
+            y={22}
+            textAnchor="middle"
+            fill="#554D74"
+            fontSize="7"
+            fontWeight="600"
+            fontFamily="monospace"
+          >
+            {lane.title}
+          </text>
+        </g>
+      ))}
+
+      {/* Base Directional Topology Connectors */}
+      {SVG_EDGES.map(([fromId, toId]) => {
+        const a = SVG_NODES.find((n) => n.id === fromId);
+        const b = SVG_NODES.find((n) => n.id === toId);
+        if (!a || !b) return null;
+        return (
+          <line
+            key={`base-${fromId}-${toId}`}
+            x1={a.x}
+            y1={a.y}
+            x2={b.x}
+            y2={b.y}
+            stroke="#C9B4E8"
+            strokeWidth="1.6"
+            markerEnd="url(#arch-arrow-base)"
+          />
+        );
+      })}
+
+      {/* Active Flow Directional Paths */}
       {workflow.activeEdges.map(([fromId, toId]) => {
         const a = SVG_NODES.find((n) => n.id === fromId);
         const b = SVG_NODES.find((n) => n.id === toId);
         if (!a || !b) return null;
         return (
           <line
-            key={`${fromId}-${toId}`}
+            key={`act-${fromId}-${toId}`}
             x1={a.x}
             y1={a.y}
             x2={b.x}
             y2={b.y}
-            stroke={workflow.id === "cache-miss" ? "#7C3AED" : "#38BDF8"}
-            strokeOpacity="0.82"
+            stroke={workflow.id === "cache-miss" ? "#B45309" : "#7651A8"}
+            strokeOpacity="0.9"
             strokeWidth="2.4"
+            markerEnd="url(#arch-arrow-active)"
             className="flow-packet"
           />
         );
       })}
 
-      {/* Labeled Tappable Nodes */}
+      {/* Labeled Tappable Layer Nodes */}
       {SVG_NODES.map((node) => {
         const isSel = node.id === selectedNodeId;
         const isAct = workflow.activeNodes.includes(node.id);
+        const isWarn = node.id === "cache" && workflow.id === "cache-miss";
         const dynamicSub =
           node.id === "cache"
             ? workflow.id === "cache-hit"
@@ -514,36 +650,43 @@ export function ArchitectureLabSection() {
             <circle
               cx={node.x}
               cy={node.y}
-              r={isSel ? 17 : 13}
-              fill={isSel ? "#2563EB" : isAct ? "#162254" : "#0F183D"}
-              stroke={
-                isSel
-                  ? "#38BDF8"
-                  : isAct
-                    ? workflow.id === "cache-miss"
-                      ? "#7C3AED"
-                      : "#38BDF8"
-                    : "#475569"
+              r={isSel ? 13 : 10}
+              fill={
+                isWarn
+                  ? "#B45309"
+                  : isSel
+                    ? "#7651A8"
+                    : isAct
+                      ? "#D8CDE9"
+                      : "#FAF9FC"
               }
-              strokeWidth={isSel ? 2.2 : 1.4}
+              stroke={
+                isWarn
+                  ? "#B45309"
+                  : isSel
+                    ? "#7651A8"
+                    : isAct
+                      ? "#7651A8"
+                      : "#9A8BB8"
+              }
+              strokeWidth={isSel ? 2.2 : 1.5}
             />
             <rect
-              x={node.x - 52}
-              y={node.y - 38}
-              width={104}
-              height={24}
-              rx={4}
-              fill="#080E26"
-              fillOpacity="0.94"
-              stroke={isSel ? "#38BDF8" : isAct ? "#2563EB" : "#1E293B"}
-              strokeWidth={1}
+              x={node.x - 46}
+              y={node.y - 34}
+              width={92}
+              height={22}
+              rx={5}
+              fill={isSel ? "#FAF9FC" : isAct ? "#F4F0FA" : "#FAF9FC"}
+              stroke={isSel ? "#7651A8" : isAct ? "#9F83CA" : "#CEC3E2"}
+              strokeWidth={isSel ? 1.4 : 1}
             />
             <text
               x={node.x}
-              y={node.y - 26}
+              y={node.y - 24}
               textAnchor="middle"
-              fill={isSel || isAct ? "#F8FAFC" : "#94A3B8"}
-              fontSize="9.5"
+              fill={isSel || isAct ? "#141126" : "#3D355C"}
+              fontSize="8.5"
               fontWeight="600"
               fontFamily="sans-serif"
             >
@@ -551,14 +694,16 @@ export function ArchitectureLabSection() {
             </text>
             <text
               x={node.x}
-              y={node.y - 17}
+              y={node.y - 15}
               textAnchor="middle"
               fill={
-                node.id === "cache" && workflow.id === "cache-miss"
-                  ? "#F59E0B"
-                  : "#38BDF8"
+                isWarn
+                  ? "#B45309"
+                  : isSel || isAct
+                    ? "#7651A8"
+                    : "#554D74"
               }
-              fontSize="7.5"
+              fontSize="7"
               fontFamily="monospace"
             >
               {dynamicSub}
@@ -577,23 +722,23 @@ export function ArchitectureLabSection() {
   return (
     <section
       id="architecture-lab"
-      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24 relative z-10"
+      className="w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24 relative z-10 overflow-x-clip"
     >
       <SectionHeader
         eyebrow="04 // ENGINEERING ARCHITECTURE"
-        headline="Interactive 3D system workflows & architecture topology."
-        description="Inspect labeled system components in 3D or switch between Cache Hit, Cache Miss, Search, Cloud Sync, and Integration workflows to trace live Price Determination, Cache Lookup, and Data Synchronization."
+        headline="Layered core technology architecture & interactive system workflows."
+        description="Explore how Frontend UI, API Gateway, Java/Spring Boot Backend Services, Valkey Caching, SQL Server, Elasticsearch, Azure Blob Storage, and SAP ERP connectors work together across projects."
         as="h2"
       />
 
       <ScrollReveal
         variant="drop"
-        className="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg"
+        className="w-full min-w-0 rounded-xl bg-surface border border-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_12px_32px_-16px_rgba(118,81,168,0.18)]"
       >
         {/* Interactive System Workflow Selector */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+        <div className="w-full min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
           <div
-            className="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar pb-1 md:pb-0 md:flex-wrap"
+            className="w-full min-w-0 flex items-center gap-gutter-xs overflow-x-auto touch-pan-x no-scrollbar pb-1 md:pb-0 md:flex-wrap"
             role="tablist"
             aria-label="Interactive system workflows"
           >
@@ -610,9 +755,9 @@ export function ArchitectureLabSection() {
                     "shrink-0 px-gutter-md py-gutter-xs rounded-sm border font-body text-label-lg transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light",
                     active
                       ? item.id === "cache-miss"
-                        ? "bg-secondary text-on-secondary border-primary-light/70 shadow-[0_0_18px_-6px_rgba(124,58,237,0.65)]"
-                        : "bg-primary text-on-primary border-primary-light/75 shadow-[0_0_18px_-6px_rgba(56,189,248,0.6)]"
-                      : "bg-surface border-outline-variant text-on-surface-variant hover:text-primary-light hover:border-primary-light/60",
+                        ? "bg-warning text-on-warning border-warning/80 shadow-[0_6px_16px_-6px_rgba(180,83,9,0.4)]"
+                        : "bg-secondary text-on-secondary border-secondary/80 shadow-[0_6px_16px_-6px_rgba(118,81,168,0.4)]"
+                      : "bg-surface-container-low border-outline-variant text-on-surface-variant hover:text-primary-light hover:border-outline",
                   )}
                 >
                   {item.shortLabel}
@@ -624,23 +769,24 @@ export function ArchitectureLabSection() {
           <button
             type="button"
             onClick={replayFlowSequence}
-            className="self-start md:self-auto inline-flex items-center gap-2 px-gutter-md py-1.5 rounded bg-surface border border-primary-light/50 font-mono text-[11px] uppercase tracking-wider text-primary-light hover:bg-primary/15 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+            className="hidden md:inline-flex self-start md:self-auto shrink-0 items-center gap-2 px-gutter-md py-1.5 rounded bg-surface-container border border-outline-variant font-mono text-[11px] uppercase tracking-wider text-primary-light hover:bg-surface-elevated active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
           >
-            <span className="w-2 h-2 rounded-full bg-primary-light animate-pulse motion-reduce:animate-none" />
+            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse motion-reduce:animate-none" />
             <span>Animate Data Flow</span>
           </button>
         </div>
 
-        {/* Interactive 3D System Scene (Desktop/Tablet) + Always-Visible Labeled SVG Fallback */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-          <div className="lg:col-span-7 relative rounded-lg bg-[#040714] border border-outline-variant overflow-hidden h-[310px] sm:h-[360px] flex items-center justify-center">
+        {/* Soft Lavender & Pearl Interactive Layered Architecture Diagram + Inspected Node Panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch min-w-0">
+          <div className="lg:col-span-7 min-w-0 relative rounded-lg bg-[#F0EDF7] border border-outline-variant overflow-hidden h-[300px] sm:h-[360px] flex items-center justify-center">
             <ResilientWebGLStage
               minWidth={768}
+              surfaceClassName="bg-[#F0EDF7]"
               loadingLabel="Loading 3D..."
               onPrewarm={prewarmArchCanvas}
               svgFallback={svgTopologyFallback}
               render3D={({ inView, onReady, onWebGLError }) => (
-                <div className="w-full h-full cursor-grab active:cursor-grabbing bg-[#040714]">
+                <div className="w-full h-full cursor-grab active:cursor-grabbing bg-[#F0EDF7]">
                   <Architecture3DCanvas
                     inView={inView}
                     workflowId={workflow.id}
@@ -661,10 +807,10 @@ export function ArchitectureLabSection() {
             <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 z-30">
               <span
                 className={cn(
-                  "px-2.5 py-1 rounded bg-surface/90 border font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm",
+                  "px-2.5 py-1 rounded bg-[#FAF9FC]/96 border font-mono text-[10px] uppercase tracking-wider",
                   workflow.id === "cache-miss"
-                    ? "border-secondary/70 text-warning"
-                    : "border-primary-light/50 text-primary-light",
+                    ? "border-warning/60 text-warning"
+                    : "border-outline text-primary-light",
                 )}
               >
                 {workflow.badge}
@@ -672,14 +818,14 @@ export function ArchitectureLabSection() {
             </div>
 
             <div className="pointer-events-none absolute bottom-2.5 right-3 z-30 hidden sm:flex items-center">
-              <span className="px-2.5 py-1 rounded bg-surface/85 border border-outline-variant font-mono text-[10px] text-on-surface-muted backdrop-blur-sm">
-                Click any labeled node{sceneReady ? " · Drag to orbit" : ""}
+              <span className="px-2.5 py-1 rounded bg-[#FAF9FC]/96 border border-outline-variant font-mono text-[10px] text-on-surface-muted">
+                Click any layer node{sceneReady ? " · Drag to orbit" : ""}
               </span>
             </div>
           </div>
 
           {/* Inspected Component Panel */}
-          <div className="lg:col-span-5 rounded-lg bg-surface border border-primary-light/35 p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div className="lg:col-span-5 min-w-0 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-primary-light">
@@ -749,8 +895,8 @@ export function ArchitectureLabSection() {
           </div>
         </div>
 
-        {/* All 7 Interactive System Nodes (Touch, Keyboard & Mouse Accessible) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+        {/* All 8 Layered System Nodes (Touch, Keyboard & Mouse Accessible) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
           {ORDERED_NODES.map((id) => {
             const comp = ARCH_COMPONENTS[id];
             const selected = id === selectedNodeId;
@@ -763,18 +909,18 @@ export function ArchitectureLabSection() {
                 aria-pressed={selected}
                 onClick={() => handleSelectNode(id)}
                 className={cn(
-                  "rounded-lg border p-2.5 text-left flex flex-col gap-1 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light active:scale-[0.98]",
+                  "min-w-0 rounded-lg border p-2.5 text-left flex flex-col gap-1 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light active:scale-[0.98]",
                   selected
-                    ? "bg-surface-elevated border-primary-light shadow-[0_0_20px_-8px_rgba(56,189,248,0.6)]"
+                    ? "bg-surface-elevated border-secondary shadow-[0_6px_16px_-8px_rgba(118,81,168,0.45)]"
                     : inActiveFlow
-                      ? "bg-surface border-primary/50 hover:border-primary-light"
-                      : "bg-surface/60 border-outline-variant hover:border-primary-light/60",
+                      ? "bg-surface-container border-outline hover:border-secondary"
+                      : "bg-surface-container-low border-outline-variant hover:border-outline",
                 )}
               >
                 <div className="flex items-center justify-between gap-1">
                   <TechIcon iconKey={comp.iconKey} className="w-4 h-4 shrink-0" />
                   {inActiveFlow ? (
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-light" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
                   ) : null}
                 </div>
                 <span className="font-headline text-xs text-on-surface truncate">
@@ -789,8 +935,8 @@ export function ArchitectureLabSection() {
         </div>
 
         {/* Workflow Summary + Sequence of Operations + Illustrative Payloads */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md pt-gutter-sm border-t border-outline-variant/60">
-          <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md pt-gutter-sm border-t border-outline-variant/60 min-w-0">
+          <div className="lg:col-span-5 min-w-0 flex flex-col gap-gutter-sm">
             <p className="font-body text-body-sm text-on-surface-variant">
               {workflow.summary}
             </p>
@@ -806,21 +952,21 @@ export function ArchitectureLabSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <div className="rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-2 overflow-hidden">
+          <div className="lg:col-span-7 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div className="min-w-0 rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-2 overflow-hidden">
               <span className="font-mono text-[10px] uppercase tracking-wider text-primary-light">
                 Sample Request
               </span>
-              <pre className="font-mono text-[11px] leading-relaxed text-on-surface-variant overflow-x-auto whitespace-pre-wrap break-words">
+              <pre className="font-mono text-[11px] leading-relaxed text-on-surface-variant overflow-x-auto whitespace-pre-wrap break-all sm:break-words">
                 {workflow.sampleRequest}
               </pre>
             </div>
 
-            <div className="rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-2 overflow-hidden">
+            <div className="min-w-0 rounded-lg bg-surface border border-outline-variant p-gutter-md flex flex-col gap-2 overflow-hidden">
               <span className="font-mono text-[10px] uppercase tracking-wider text-primary-light">
                 Simulated Response
               </span>
-              <pre className="font-mono text-[11px] leading-relaxed text-on-surface overflow-x-auto whitespace-pre-wrap break-words">
+              <pre className="font-mono text-[11px] leading-relaxed text-on-surface overflow-x-auto whitespace-pre-wrap break-all sm:break-words">
                 {workflow.sampleResponse}
               </pre>
             </div>

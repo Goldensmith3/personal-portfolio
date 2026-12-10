@@ -28,14 +28,22 @@ export function ContactSection({ headingAs = "h1" }: ContactSectionProps) {
         className="rounded-xl animated-gradient-border relative overflow-hidden"
       >
         <div className="rounded-xl bg-surface-container p-gutter-xl md:p-12 lg:p-14 relative overflow-hidden">
-          {/* Atmospheric Deep-Space Glows */}
+          {/* Ambient Soft Radial Glows (zero-blur-filter GPU-friendly) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-gradient-to-br from-[#2563EB]/25 via-[#38BDF8]/14 to-[#7C3AED]/20 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(37, 99, 235, 0.22), rgba(124, 58, 237, 0.14) 55%, transparent 100%)",
+            }}
+            className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-gradient-to-tr from-[#7C3AED]/18 via-[#2563EB]/12 to-transparent blur-3xl"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(124, 58, 237, 0.18), rgba(37, 99, 235, 0.08) 55%, transparent 100%)",
+            }}
+            className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -89,7 +97,7 @@ export function ContactSection({ headingAs = "h1" }: ContactSectionProps) {
             <ScrollStagger
               variant="drop"
               stagger={0.08}
-              className="lg:col-span-5 rounded-xl bg-surface/90 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md backdrop-blur-md"
+              className="lg:col-span-5 rounded-xl bg-surface/96 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
             >
               <div
                 data-stagger

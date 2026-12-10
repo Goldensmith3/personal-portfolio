@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/utils";
-import { canRenderInteractive3D } from "@/lib/webgl";
+import { canRenderInteractive3D, scheduleAfterScrollIdle } from "@/lib/webgl";
 
 class WebGLErrorBoundary extends Component<
   { fallback: ReactNode; onError?: () => void; children: ReactNode },
@@ -43,6 +43,7 @@ class WebGLErrorBoundary extends Component<
 interface ResilientWebGLStageProps {
   minWidth?: number;
   className?: string;
+  surfaceClassName?: string;
   svgFallback: ReactNode;
   render3D: (controls: {
     inView: boolean;
@@ -64,6 +65,7 @@ interface ResilientWebGLStageProps {
 export function ResilientWebGLStage({
   minWidth = 768,
   className,
+  surfaceClassName = "bg-[#040714]",
   svgFallback,
   render3D,
   loadingLabel = "Loading 3D...",
@@ -102,32 +104,36 @@ export function ResilientWebGLStage({
     const el = hostRef.current;
     if (!el) return;
 
-    const approachObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setHasApproached(true);
-          approachObserver.disconnect();
-        }
-      },
-      { rootMargin: "900px 0px" },
-    );
-
     const viewObserver = new IntersectionObserver(
       (entries) => {
         const visible = entries[0]?.isIntersecting ?? false;
         setInView(visible);
-        if (visible) setHasApproached(true);
       },
-      { rootMargin: "160px 0px" },
+      { rootMargin: "120px 0px" },
     );
 
-    approachObserver.observe(el);
     viewObserver.observe(el);
     return () => {
-      approachObserver.disconnect();
       viewObserver.disconnect();
     };
   }, []);
+
+  // Only initialize heavy WebGL context once section genuinely rests in viewport & scroll is idle
+  useEffect(() => {
+    if (!useWebGL || hasApproached || !inView || webglFailed) return;
+
+    let cancelIdle: (() => void) | null = null;
+    const dwellId = window.setTimeout(() => {
+      cancelIdle = scheduleAfterScrollIdle(() => {
+        setHasApproached(true);
+      }, 450);
+    }, 350);
+
+    return () => {
+      window.clearTimeout(dwellId);
+      cancelIdle?.();
+    };
+  }, [useWebGL, hasApproached, inView, webglFailed]);
 
   // Prevent infinite initialization spinner if a GPU driver blocks WebGL first frame while visible
   useEffect(() => {
@@ -164,7 +170,8 @@ export function ResilientWebGLStage({
     <div
       ref={hostRef}
       className={cn(
-        "absolute inset-0 z-0 bg-[#040714] overflow-hidden",
+        "absolute inset-0 z-0 overflow-hidden",
+        surfaceClassName,
         className,
       )}
     >
@@ -184,7 +191,8 @@ export function ResilientWebGLStage({
               }
             }}
             className={cn(
-              "absolute inset-0 z-20 bg-[#040714] transition-opacity duration-150",
+              "absolute inset-0 z-20 transition-opacity duration-150",
+              surfaceClassName,
               sceneReady
                 ? "opacity-100 pointer-events-auto"
                 : "opacity-0 pointer-events-none",

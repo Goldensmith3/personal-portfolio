@@ -1,9 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import {
   useSmoothScroll,
   type SectionId,
@@ -20,6 +19,12 @@ const ROUTE_TO_SECTION: Record<string, SectionId> = {
   "/experience": "experience",
   "/contact": "lets-build",
 };
+
+const MOBILE_NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "Expertise", href: "/expertise" },
+  { label: "Projects", href: "/projects" },
+] as const;
 
 function isRouteActive(
   pathname: string,
@@ -39,22 +44,11 @@ function isRouteActive(
 export function Navbar() {
   const pathname = usePathname();
   const { activeSection, scrollTo } = useSmoothScroll();
-  const [openPathname, setOpenPathname] = useState<string | null>(null);
-  const mobileMenuOpen = openPathname === pathname;
 
   const isHome = pathname === "/";
   const isContactActive = isHome
     ? activeSection === "lets-build"
     : pathname === "/contact";
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenPathname(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileMenuOpen]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -63,14 +57,9 @@ export function Navbar() {
     const targetSection = ROUTE_TO_SECTION[href];
     if (isHome && targetSection) {
       e.preventDefault();
-      setOpenPathname(null);
-      window.setTimeout(() => {
-        scrollTo(targetSection === "hero" ? 0 : `#${targetSection}`, {
-          offset: -84,
-        });
-      }, 40);
-    } else {
-      setOpenPathname(null);
+      scrollTo(targetSection === "hero" ? 0 : `#${targetSection}`, {
+        offset: -84,
+      });
     }
   };
 
@@ -82,8 +71,59 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-outline-variant/80 bg-surface/95 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
-      <div className="max-w-6xl mx-auto px-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] md:px-gutter-xl lg:px-page-margin py-3.5 flex items-center justify-between gap-gutter-md">
+    <header className="sticky top-0 z-40 w-full pointer-events-none pt-[max(8px,env(safe-area-inset-top))] pb-2 px-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] md:pointer-events-auto md:px-0 md:pb-0 md:pt-[env(safe-area-inset-top)] md:border-b md:border-outline-variant/80 md:bg-surface/95 md:backdrop-blur-sm">
+      {/* Mobile Floating Glass Navigation Bar (< 768px) */}
+      <div className="pointer-events-auto md:hidden mx-auto w-full max-w-lg rounded-2xl border border-[#CEC3E2]/90 bg-[#FAF9FC]/85 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(20,17,38,0.16),0_2px_6px_-2px_rgba(124,58,237,0.08)] px-2.5 min-[390px]:px-3 py-1.5 flex items-center justify-between gap-2">
+        <Link
+          href="/"
+          onClick={(e) => handleNavClick(e, "/")}
+          aria-label={`${siteProfile.fullName} — Home`}
+          className="flex items-center gap-2 shrink-0 min-w-0 rounded-xl py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+        >
+          <div className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(37,99,235,0.4)]">
+            <span className="font-headline text-xs font-bold text-on-primary">
+              {siteProfile.monogram}
+            </span>
+          </div>
+          <span className="hidden min-[375px]:block font-headline text-[12px] min-[400px]:text-[13px] font-semibold leading-tight text-on-surface whitespace-nowrap">
+            {siteProfile.fullName}
+          </span>
+        </Link>
+
+        <nav
+          aria-label="Mobile Primary"
+          className="flex items-center gap-0.5 min-[390px]:gap-1 rounded-xl bg-[#E4DDF1]/80 border border-[#D8CDE9]/90 p-0.5 shrink-0"
+        >
+          {MOBILE_NAV_ITEMS.map((item) => {
+            const active = isRouteActive(pathname, item.href, activeSection);
+            return (
+              <Link
+                key={item.href}
+                href={resolveHref(item.href)}
+                onClick={(e) => handleNavClick(e, item.href)}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative inline-flex items-center justify-center min-h-[40px] px-2 min-[390px]:px-2.5 rounded-[10px] font-body text-[12px] min-[390px]:text-[13px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light motion-reduce:transition-none",
+                  active
+                    ? "bg-[#FAF9FC] text-[#1D4ED8] font-semibold shadow-[0_1px_4px_-1px_rgba(20,17,38,0.12)]"
+                    : "text-on-surface-variant hover:text-on-surface active:bg-[#D8CDE9]/60",
+                )}
+              >
+                <span>{item.label}</span>
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-2 right-2 bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED]"
+                  />
+                ) : null}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Desktop Sticky Header Container (>= 768px — visually & functionally preserved) */}
+      <div className="hidden md:flex max-w-6xl mx-auto md:px-gutter-xl lg:px-page-margin py-3.5 items-center justify-between gap-gutter-md">
         <Link
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
@@ -106,7 +146,7 @@ export function Navbar() {
 
         {/* Desktop Pill Nav */}
         <nav
-          className="relative isolate hidden md:flex items-center gap-gutter-xs bg-background/75 p-gutter-xs rounded border border-outline-variant"
+          className="relative isolate flex items-center gap-gutter-xs bg-background/75 p-gutter-xs rounded border border-outline-variant"
           aria-label="Primary"
         >
           {primaryNavItems.map((item) => {
@@ -152,7 +192,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Controls: Contact CTA + Mobile Menu Toggle */}
+        {/* Right Controls: Contact CTA */}
         <div className="flex items-center gap-gutter-sm shrink-0">
           <Link
             href={resolveHref("/contact")}
@@ -167,79 +207,10 @@ export function Navbar() {
               name="mail"
               className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
             />
-            <span className="hidden sm:inline">Contact Me</span>
-            <span className="sm:hidden">Contact</span>
+            <span>Contact Me</span>
           </Link>
-
-          <button
-            type="button"
-            onClick={() =>
-              setOpenPathname((prev) => (prev === pathname ? null : pathname))
-            }
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="md:hidden w-10 h-10 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface hover:border-primary-light active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
-          >
-            <UiIcon
-              name={mobileMenuOpen ? "close" : "menu"}
-              className="w-5 h-5 text-primary-light"
-            />
-          </button>
         </div>
       </div>
-
-      {/* Animated Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen ? (
-          <motion.nav
-            id="mobile-nav-drawer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Mobile Primary"
-            className="md:hidden overflow-hidden border-t border-outline-variant/70 bg-surface/95 backdrop-blur-xl"
-          >
-            <div className="px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
-              {[...primaryNavItems, { label: "Contact Me", href: "/contact" }].map(
-                (item, idx) => {
-                  const active = isRouteActive(
-                    pathname,
-                    item.href,
-                    activeSection,
-                  );
-                  return (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.2, delay: idx * 0.03 }}
-                    >
-                      <Link
-                        href={resolveHref(item.href)}
-                        onClick={(e) => handleNavClick(e, item.href)}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "flex items-center justify-between px-gutter-md py-gutter-sm rounded-lg font-body text-label-lg border transition-colors active:scale-[0.99]",
-                          active
-                            ? "bg-primary/15 border-primary-light/40 text-primary-light"
-                            : "bg-surface-container/60 border-outline-variant/60 text-on-surface-variant hover:text-on-surface",
-                        )}
-                      >
-                        <span>{item.label}</span>
-                        <span className="font-mono text-label-mono text-primary-light/80">
-                          0{idx + 1}
-                        </span>
-                      </Link>
-                    </motion.div>
-                  );
-                },
-              )}
-            </div>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
     </header>
   );
 }

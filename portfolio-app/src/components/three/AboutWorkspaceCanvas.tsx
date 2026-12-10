@@ -153,7 +153,7 @@ function WorkspaceScene({
         <group ref={monitorRef} position={[0, 0.1, 0]}>
           <mesh>
             <boxGeometry args={[1.76, 1.08, 0.08]} />
-            <meshStandardMaterial color="#162254" metalness={0.38} roughness={0.34} />
+            <meshLambertMaterial color="#162254" />
           </mesh>
           <mesh position={[0, 0, 0.045]}>
             <planeGeometry args={[1.64, 0.96]} />
@@ -181,11 +181,11 @@ function WorkspaceScene({
           </mesh>
           <mesh position={[0, -0.66, -0.02]}>
             <boxGeometry args={[0.16, 0.26, 0.06]} />
-            <meshStandardMaterial color="#1E3370" metalness={0.4} roughness={0.35} />
+            <meshLambertMaterial color="#1E3370" />
           </mesh>
           <mesh position={[0, -0.8, 0.04]}>
             <boxGeometry args={[0.76, 0.05, 0.34]} />
-            <meshStandardMaterial color="#162254" metalness={0.4} roughness={0.35} />
+            <meshLambertMaterial color="#162254" />
           </mesh>
         </group>
 
@@ -193,12 +193,10 @@ function WorkspaceScene({
         <group ref={leftPanelRef} position={[-1.35, 0.38, 0.32]} rotation={[0, 0.3, 0]}>
           <mesh>
             <boxGeometry args={[0.72, 0.54, 0.04]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#162254"
               emissive="#2563EB"
               emissiveIntensity={0.22}
-              metalness={0.35}
-              roughness={0.35}
             />
           </mesh>
           <mesh position={[0, 0, 0.025]}>
@@ -211,12 +209,10 @@ function WorkspaceScene({
         <group ref={rightNodeRef} position={[1.38, 0.3, 0.26]}>
           <mesh>
             <octahedronGeometry args={[0.28, 0]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#2563EB"
               emissive="#38BDF8"
               emissiveIntensity={0.32}
-              metalness={0.35}
-              roughness={0.34}
             />
           </mesh>
           <mesh>
@@ -229,7 +225,7 @@ function WorkspaceScene({
         <group ref={dbStackRef} position={[1.15, -0.58, 0.25]}>
           <mesh position={[0, 0.14, 0]}>
             <cylinderGeometry args={[0.24, 0.24, 0.1, 18]} />
-            <meshStandardMaterial color="#2563EB" metalness={0.35} roughness={0.36} />
+            <meshLambertMaterial color="#2563EB" />
           </mesh>
           <mesh position={[0, 0, 0]}>
             <cylinderGeometry args={[0.24, 0.24, 0.1, 18]} />
@@ -237,7 +233,7 @@ function WorkspaceScene({
           </mesh>
           <mesh position={[0, -0.14, 0]}>
             <cylinderGeometry args={[0.24, 0.24, 0.1, 18]} />
-            <meshStandardMaterial color="#162254" metalness={0.35} roughness={0.36} />
+            <meshLambertMaterial color="#162254" />
           </mesh>
         </group>
 

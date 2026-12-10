@@ -274,9 +274,9 @@ export function TechIcon({
 }) {
   switch (iconKey) {
     case "java":
-      return <BrandPathIcon path={siOpenjdk.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siOpenjdk.path} color="#0369A1" className={className} />;
     case "spring-boot":
-      return <BrandPathIcon path={siSpringboot.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siSpringboot.path} color="#047857" className={className} />;
     case "spring-mvc":
       return <BrandPathIcon path={siSpring.path} color="#2563EB" className={className} />;
     case "spring-jpa":
@@ -284,9 +284,9 @@ export function TechIcon({
     case "spring-security":
       return <BrandPathIcon path={siSpringsecurity.path} color="#7C3AED" className={className} />;
     case "hibernate":
-      return <BrandPathIcon path={siHibernate.path} color="#F8FAFC" className={className} />;
+      return <BrandPathIcon path={siHibernate.path} color="currentColor" className={className} />;
     case "maven":
-      return <BrandPathIcon path={siApachemaven.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siApachemaven.path} color="#0369A1" className={className} />;
     case "rest-apis":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -297,21 +297,21 @@ export function TechIcon({
         </svg>
       );
     case "javascript":
-      return <BrandPathIcon path={siJavascript.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siJavascript.path} color="#0369A1" className={className} />;
     case "typescript":
-      return <BrandPathIcon path={siTypescript.path} color="#3178C6" className={className} />;
+      return <BrandPathIcon path={siTypescript.path} color="#1D4ED8" className={className} />;
     case "react":
-      return <BrandPathIcon path={siReact.path} color="#61DAFB" className={className} />;
+      return <BrandPathIcon path={siReact.path} color="#0284C7" className={className} />;
     case "nextjs":
-      return <BrandPathIcon path={siNextdotjs.path} color="#F8FAFC" className={className} />;
+      return <BrandPathIcon path={siNextdotjs.path} color="currentColor" className={className} />;
     case "tailwind":
-      return <BrandPathIcon path={siTailwindcss.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siTailwindcss.path} color="#0284C7" className={className} />;
     case "html5":
-      return <BrandPathIcon path={siHtml5.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siHtml5.path} color="#0369A1" className={className} />;
     case "css3":
       return <BrandPathIcon path={siCss.path} color="#7C3AED" className={className} />;
     case "gsap":
-      return <BrandPathIcon path={siGsap.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siGsap.path} color="#047857" className={className} />;
     case "sql-server":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -321,9 +321,9 @@ export function TechIcon({
         </svg>
       );
     case "postgresql":
-      return <BrandPathIcon path={siPostgresql.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siPostgresql.path} color="#1D4ED8" className={className} />;
     case "mysql":
-      return <BrandPathIcon path={siMysql.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siMysql.path} color="#0369A1" className={className} />;
     case "sql":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -332,7 +332,7 @@ export function TechIcon({
         </svg>
       );
     case "elasticsearch":
-      return <BrandPathIcon path={siElasticsearch.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siElasticsearch.path} color="#0369A1" className={className} />;
     case "valkey":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
@@ -363,7 +363,7 @@ export function TechIcon({
     case "azure":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M13.2 3L6.4 17.6h4.2l5.1-11.2L13.2 3z" fill="#38BDF8" />
+          <path d="M13.2 3L6.4 17.6h4.2l5.1-11.2L13.2 3z" fill="#0284C7" />
           <path d="M14.3 9.2l-3.4 8.4h8.6l-2.6-6.2-2.6-2.2z" fill="#2563EB" />
         </svg>
       );
@@ -375,7 +375,7 @@ export function TechIcon({
         </svg>
       );
     case "sap":
-      return <BrandPathIcon path={siSap.path} color="#0FAAFF" className={className} />;
+      return <BrandPathIcon path={siSap.path} color="#0369A1" className={className} />;
     case "soap":
       return (
         <svg className={`${className} text-secondary`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -383,11 +383,11 @@ export function TechIcon({
         </svg>
       );
     case "docker":
-      return <BrandPathIcon path={siDocker.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siDocker.path} color="#0284C7" className={className} />;
     case "git":
       return <BrandPathIcon path={siGit.path} color="#7C3AED" className={className} />;
     case "github":
-      return <BrandPathIcon path={siGithub.path} color="#F8FAFC" className={className} />;
+      return <BrandPathIcon path={siGithub.path} color="currentColor" className={className} />;
     case "cicd":
       return (
         <svg className={`${className} text-primary-light`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -396,14 +396,14 @@ export function TechIcon({
         </svg>
       );
     case "intellij":
-      return <BrandPathIcon path={siIntellijidea.path} color="#F8FAFC" className={className} />;
+      return <BrandPathIcon path={siIntellijidea.path} color="currentColor" className={className} />;
     case "vscode":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M17.5 3L21 4.7v14.6L17.5 21 8.2 13.7 4.4 16.6 3 15.5V8.5l1.4-1.1 3.8 2.9L17.5 3zm0 3.7L11 12l6.5 5.3V6.7z" fill="#38BDF8" />
+          <path d="M17.5 3L21 4.7v14.6L17.5 21 8.2 13.7 4.4 16.6 3 15.5V8.5l1.4-1.1 3.8 2.9L17.5 3zm0 3.7L11 12l6.5 5.3V6.7z" fill="#0284C7" />
         </svg>
       );
     case "postman":
-      return <BrandPathIcon path={siPostman.path} color="#38BDF8" className={className} />;
+      return <BrandPathIcon path={siPostman.path} color="#0369A1" className={className} />;
   }
 }

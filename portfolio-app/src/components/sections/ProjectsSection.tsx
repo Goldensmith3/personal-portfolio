@@ -10,7 +10,7 @@ export function ProjectsSection({ headingAs = "h1" }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 flex flex-col gap-gutter-xl scroll-mt-24"
+      className="w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 flex flex-col gap-gutter-xl scroll-mt-24 overflow-x-clip"
     >
       <SectionHeader
         eyebrow={projectsContent.eyebrow}

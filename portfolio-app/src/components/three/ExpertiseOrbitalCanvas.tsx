@@ -4,20 +4,45 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { memo, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useThreeTimer } from "@/components/three/useThreeTimer";
+import type { TechCategoryId } from "@/types/portfolio";
 
-const BG_COLOR = new THREE.Color("#040714");
+const BG_COLOR = new THREE.Color("#F0EDF7");
 
-const satellites: Array<{
-  radius: number;
-  speed: number;
-  phase: number;
-  tilt: [number, number, number];
+interface LayerPlateConfig {
+  id: TechCategoryId;
+  y: number;
+  z: number;
+  width: number;
+  depth: number;
   color: string;
-}> = [
-  { radius: 1.72, speed: 0.38, phase: 0, tilt: [0.32, 0.18, 0], color: "#38BDF8" },
-  { radius: 1.72, speed: 0.38, phase: Math.PI, tilt: [0.32, 0.18, 0], color: "#7C3AED" },
-  { radius: 1.25, speed: -0.52, phase: 1.1, tilt: [-0.4, 0.25, 0.15], color: "#2563EB" },
-  { radius: 1.25, speed: -0.52, phase: 1.1 + Math.PI, tilt: [-0.4, 0.25, 0.15], color: "#38BDF8" },
+  accent: string;
+}
+
+const LAYER_PLATES: LayerPlateConfig[] = [
+  { id: "frontend", y: 1.72, z: 0.28, width: 3.45, depth: 0.4, color: "#FCFAFF", accent: "#2563EB" },
+  { id: "backend", y: 1.04, z: 0.2, width: 3.55, depth: 0.42, color: "#E6DDF5", accent: "#7C3AED" },
+  { id: "caching-search", y: 0.36, z: 0.12, width: 3.25, depth: 0.38, color: "#D8CDE9", accent: "#4F46E5" },
+  { id: "database", y: -0.32, z: 0.04, width: 3.25, depth: 0.38, color: "#FAF9FC", accent: "#7651A8" },
+  { id: "cloud-devops", y: -1.0, z: -0.04, width: 3.55, depth: 0.42, color: "#E4DDF1", accent: "#1D4ED8" },
+  { id: "dev-tools", y: -1.68, z: -0.12, width: 3.35, depth: 0.38, color: "#F4F0FA", accent: "#6D28D9" },
+];
+
+interface ConduitConfig {
+  from: [number, number, number];
+  to: [number, number, number];
+  layers: TechCategoryId[];
+  color: string;
+  phase: number;
+}
+
+const CONDUITS: ConduitConfig[] = [
+  { from: [-0.8, 1.66, 0.28], to: [-0.8, 1.1, 0.2], layers: ["frontend", "backend"], color: "#2563EB", phase: 0.0 },
+  { from: [0.05, 1.66, 0.28], to: [0.05, 1.1, 0.2], layers: ["frontend", "backend"], color: "#7C3AED", phase: 0.65 },
+  { from: [-0.45, 0.98, 0.2], to: [-0.45, 0.42, 0.12], layers: ["backend", "caching-search"], color: "#4F46E5", phase: 1.3 },
+  { from: [-0.45, 0.3, 0.12], to: [-0.45, -0.26, 0.04], layers: ["caching-search", "database"], color: "#7651A8", phase: 2.0 },
+  { from: [0.85, 0.98, 0.2], to: [0.78, -0.26, 0.04], layers: ["backend", "database"], color: "#7C3AED", phase: 2.7 },
+  { from: [0.05, 0.98, 0.2], to: [0.05, -0.94, -0.04], layers: ["backend", "cloud-devops"], color: "#1D4ED8", phase: 3.4 },
+  { from: [-1.15, -1.62, -0.12], to: [-1.15, 0.98, 0.2], layers: ["dev-tools", "backend"], color: "#6D28D9", phase: 4.1 },
 ];
 
 function TimerSync({
@@ -40,192 +65,213 @@ function TimerSync({
   return null;
 }
 
-function OrbitingNode({
-  radius,
-  speed,
-  phase,
-  tilt,
-  color,
+function LayerPlate({
+  config,
+  active,
+  dimmed,
+}: {
+  config: LayerPlateConfig;
+  active: boolean;
+  dimmed: boolean;
+}) {
+  const { boxGeo, edgesGeo } = useMemo(() => {
+    const bGeo = new THREE.BoxGeometry(config.width, 0.09, config.depth);
+    const eGeo = new THREE.EdgesGeometry(bGeo);
+    return { boxGeo: bGeo, edgesGeo: eGeo };
+  }, [config.width, config.depth]);
+
+  useEffect(() => {
+    return () => {
+      boxGeo.dispose();
+      edgesGeo.dispose();
+    };
+  }, [boxGeo, edgesGeo]);
+
+  return (
+    <group position={[0, config.y, config.z]}>
+      <mesh geometry={boxGeo}>
+        <meshLambertMaterial
+          color={config.color}
+          emissive={active ? config.accent : "#C9B4E8"}
+          emissiveIntensity={active ? 0.28 : 0.08}
+          transparent
+          opacity={active ? 0.95 : dimmed ? 0.45 : 0.8}
+        />
+      </mesh>
+      <lineSegments geometry={edgesGeo}>
+        <lineBasicMaterial
+          color={active ? config.accent : "#9A8BB8"}
+          transparent
+          opacity={active ? 0.88 : dimmed ? 0.24 : 0.44}
+        />
+      </lineSegments>
+    </group>
+  );
+}
+
+function ConduitBeam({
+  config,
+  active,
   timer,
-}: (typeof satellites)[number] & { timer: THREE.Timer }) {
-  const ref = useRef<THREE.Mesh>(null);
+  packetGeo,
+}: {
+  config: ConduitConfig;
+  active: boolean;
+  timer: THREE.Timer;
+  packetGeo: THREE.SphereGeometry;
+}) {
+  const packetRef = useRef<THREE.Mesh>(null);
+
+  const { lineGeo, lineObj } = useMemo(() => {
+    const geo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(...config.from),
+      new THREE.Vector3(...config.to),
+    ]);
+    const mat = new THREE.LineBasicMaterial({
+      color: config.color,
+      transparent: true,
+      opacity: active ? 0.72 : 0.24,
+    });
+    return { lineGeo: geo, lineObj: new THREE.Line(geo, mat) };
+  }, [config.from, config.to, config.color, active]);
+
+  useEffect(() => {
+    return () => {
+      lineGeo.dispose();
+      (lineObj.material as THREE.Material).dispose();
+    };
+  }, [lineGeo, lineObj]);
 
   useFrame(() => {
-    const mesh = ref.current;
+    const mesh = packetRef.current;
     if (!mesh) return;
-    const t = timer.getElapsed() * speed + phase;
+    const progress = (timer.getElapsed() * (active ? 0.55 : 0.26) + config.phase) % 1;
     mesh.position.set(
-      Math.cos(t) * radius,
-      Math.sin(t) * radius * 0.45,
-      Math.sin(t) * radius * 0.6,
+      THREE.MathUtils.lerp(config.from[0], config.to[0], progress),
+      THREE.MathUtils.lerp(config.from[1], config.to[1], progress),
+      THREE.MathUtils.lerp(config.from[2], config.to[2], progress) + 0.03,
     );
   });
 
   return (
-    <group rotation={tilt}>
-      <mesh ref={ref}>
-        <sphereGeometry args={[0.072, 14, 14]} />
-        <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={0.65}
-          roughness={0.28}
-          metalness={0.35}
+    <group>
+      <primitive object={lineObj} />
+      <mesh ref={packetRef} geometry={packetGeo}>
+        <meshLambertMaterial
+          color={config.color}
+          emissive={config.color}
+          emissiveIntensity={active ? 0.68 : 0.25}
         />
       </mesh>
     </group>
   );
 }
 
-function AmbientSpaceDust({
-  count,
+function LayeredStackScene({
   timer,
+  activeCategoryId,
+  focusedLayer,
+  particleCount,
 }: {
-  count: number;
   timer: THREE.Timer;
+  activeCategoryId: TechCategoryId;
+  focusedLayer: TechCategoryId | "all";
+  particleCount: number;
 }) {
-  const ref = useRef<THREE.Points>(null);
+  const stackGroupRef = useRef<THREE.Group>(null);
+  const packetGeo = useMemo(() => new THREE.SphereGeometry(0.036, 10, 10), []);
 
-  const { geo, mat } = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    const col = new Float32Array(count * 3);
-    const cyan = new THREE.Color("#38BDF8");
-    const violet = new THREE.Color("#7C3AED");
+  const { dustGeo, dustMat } = useMemo(() => {
+    const pos = new Float32Array(particleCount * 3);
+    const col = new Float32Array(particleCount * 3);
+    const c1 = new THREE.Color("#C9B4E8");
+    const c2 = new THREE.Color("#7651A8");
 
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const r = 1.2 + ((i * 17) % 10) * 0.15;
-      pos[i * 3] = Math.cos(a) * r;
-      pos[i * 3 + 1] = (((i * 23) % 11) - 5) * 0.18;
-      pos[i * 3 + 2] = Math.sin(a) * r * 0.6;
-
-      const c = i % 3 === 0 ? violet : cyan;
+    for (let i = 0; i < particleCount; i++) {
+      const angle = (i / particleCount) * Math.PI * 2;
+      const r = 2.05 + (i % 4) * 0.24;
+      pos[i * 3] = Math.cos(angle) * r;
+      pos[i * 3 + 1] = (((i * 19) % 11) - 5) * 0.34;
+      pos[i * 3 + 2] = Math.sin(angle) * 0.75 - 0.55;
+      const c = i % 2 === 0 ? c1 : c2;
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
       col[i * 3 + 2] = c.b;
     }
 
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geometry.setAttribute("color", new THREE.BufferAttribute(col, 3));
-
-    const material = new THREE.PointsMaterial({
-      size: 0.034,
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const m = new THREE.PointsMaterial({
+      size: 0.038,
       vertexColors: true,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.4,
       depthWrite: false,
     });
-
-    return { geo: geometry, mat: material };
-  }, [count]);
+    return { dustGeo: g, dustMat: m };
+  }, [particleCount]);
 
   useEffect(() => {
     return () => {
-      geo.dispose();
-      mat.dispose();
+      packetGeo.dispose();
+      dustGeo.dispose();
+      dustMat.dispose();
     };
-  }, [geo, mat]);
+  }, [packetGeo, dustGeo, dustMat]);
 
-  useFrame((_, delta) => {
-    if (!ref.current) return;
-    const dt = Math.min(timer.getDelta() || delta, 0.1);
-    ref.current.rotation.y += dt * 0.06;
+  useFrame(() => {
+    if (!stackGroupRef.current) return;
+    const t = timer.getElapsed();
+    stackGroupRef.current.rotation.y = -0.07 + Math.sin(t * 0.34) * 0.045;
+    stackGroupRef.current.rotation.x = 0.12 + Math.cos(t * 0.26) * 0.02;
   });
 
-  return <points ref={ref} geometry={geo} material={mat} />;
-}
-
-function TopologyCore({
-  timer,
-  particleCount,
-}: {
-  timer: THREE.Timer;
-  particleCount: number;
-}) {
-  const universeGroupRef = useRef<THREE.Group>(null);
-  const coreGroupRef = useRef<THREE.Group>(null);
-  const innerRingRef = useRef<THREE.Mesh>(null);
-
-  useFrame((_, delta) => {
-    const dt = Math.min(timer.getDelta() || delta, 0.1);
-    if (universeGroupRef.current) {
-      universeGroupRef.current.rotation.y += dt * 0.075;
-    }
-    if (coreGroupRef.current) {
-      coreGroupRef.current.rotation.y += dt * 0.24;
-      coreGroupRef.current.rotation.x = Math.sin(timer.getElapsed() * 0.5) * 0.12;
-    }
-    if (innerRingRef.current) {
-      innerRingRef.current.rotation.z -= dt * 0.32;
-    }
-  });
+  const highlightTarget = focusedLayer === "all" ? activeCategoryId : focusedLayer;
 
   return (
-    <group ref={universeGroupRef}>
-      <ambientLight intensity={1.0} color="#93C5FD" />
-      <hemisphereLight args={["#38BDF8", "#0F183D", 0.8]} />
-      <directionalLight position={[2.6, 2.8, 3.2]} intensity={2.1} color="#38BDF8" />
-      <directionalLight position={[-2.4, -1.6, 2.2]} intensity={1.4} color="#7C3AED" />
-      <pointLight position={[0, 0, 1.8]} intensity={1.8} distance={5} color="#38BDF8" />
+    <>
+      <ambientLight intensity={1.15} color="#FCFAFF" />
+      <hemisphereLight args={["#FCFAFF", "#D8CDE9", 0.95]} />
+      <directionalLight position={[3, 3.5, 4]} intensity={1.3} color="#FCFAFF" />
+      <directionalLight position={[-3, -2, 2.5]} intensity={0.85} color="#7651A8" />
 
-      <group ref={coreGroupRef}>
-        <mesh>
-          <octahedronGeometry args={[0.36, 0]} />
-          <meshStandardMaterial
-            color="#1E3370"
-            emissive="#2563EB"
-            emissiveIntensity={0.3}
-            metalness={0.4}
-            roughness={0.32}
+      <group ref={stackGroupRef}>
+        {LAYER_PLATES.map((plate) => (
+          <LayerPlate
+            key={plate.id}
+            config={plate}
+            active={plate.id === highlightTarget}
+            dimmed={focusedLayer !== "all" && plate.id !== focusedLayer}
           />
-        </mesh>
-        <mesh>
-          <icosahedronGeometry args={[0.52, 1]} />
-          <meshBasicMaterial color="#38BDF8" wireframe transparent opacity={0.45} />
-        </mesh>
+        ))}
+        {CONDUITS.map((conduit, idx) => (
+          <ConduitBeam
+            key={idx}
+            config={conduit}
+            active={conduit.layers.includes(highlightTarget)}
+            timer={timer}
+            packetGeo={packetGeo}
+          />
+        ))}
+        <points geometry={dustGeo} material={dustMat} />
       </group>
-
-      <mesh ref={innerRingRef} rotation={[Math.PI / 3.2, 0.15, 0]}>
-        <torusGeometry args={[0.74, 0.018, 14, 60]} />
-        <meshStandardMaterial
-          color="#38BDF8"
-          metalness={0.4}
-          roughness={0.3}
-          emissive="#2563EB"
-          emissiveIntensity={0.4}
-        />
-      </mesh>
-
-      <mesh rotation={[Math.PI / 2.35, 0.22, 0]}>
-        <torusGeometry args={[1.72, 0.012, 10, 72]} />
-        <meshBasicMaterial color="#2563EB" transparent opacity={0.48} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2.8, 0.35, 0]}>
-        <torusGeometry args={[1.25, 0.012, 10, 72]} />
-        <meshBasicMaterial color="#7C3AED" transparent opacity={0.52} />
-      </mesh>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[2.12, 0.008, 10, 80]} />
-        <meshBasicMaterial color="#1E293B" transparent opacity={0.85} />
-      </mesh>
-
-      <AmbientSpaceDust count={particleCount} timer={timer} />
-      {satellites.map((sat, idx) => (
-        <OrbitingNode key={idx} {...sat} timer={timer} />
-      ))}
-    </group>
+    </>
   );
 }
 
 const ExpertiseOrbitalCanvas = memo(function ExpertiseOrbitalCanvas({
   inView = true,
   isTablet = false,
+  activeCategoryId = "backend",
+  focusedLayer = "all",
   onReady,
   onWebGLError,
 }: {
   inView?: boolean;
   isTablet?: boolean;
+  activeCategoryId?: TechCategoryId;
+  focusedLayer?: TechCategoryId | "all";
   onReady?: () => void;
   onWebGLError?: () => void;
 }) {
@@ -234,13 +280,13 @@ const ExpertiseOrbitalCanvas = memo(function ExpertiseOrbitalCanvas({
   return (
     <Canvas
       frameloop={inView ? "always" : "never"}
-      dpr={[1, 1.4]}
-      camera={{ position: [0, 0.55, 4.45], fov: 42 }}
+      dpr={[1, 1.35]}
+      camera={{ position: [0, 0.05, 5.25], fov: 44 }}
       style={{
         width: "100%",
         height: "100%",
         display: "block",
-        background: "#040714",
+        background: "#F0EDF7",
       }}
       gl={{ alpha: false, antialias: true, powerPreference: "default" }}
       onCreated={({ gl, scene }) => {
@@ -256,9 +302,14 @@ const ExpertiseOrbitalCanvas = memo(function ExpertiseOrbitalCanvas({
         );
       }}
     >
-      <color attach="background" args={["#040714"]} />
+      <color attach="background" args={["#F0EDF7"]} />
       <TimerSync timer={timer} onFirstFrame={onReady} />
-      <TopologyCore timer={timer} particleCount={isTablet ? 16 : 28} />
+      <LayeredStackScene
+        timer={timer}
+        activeCategoryId={activeCategoryId}
+        focusedLayer={focusedLayer}
+        particleCount={isTablet ? 12 : 18}
+      />
     </Canvas>
   );
 });
