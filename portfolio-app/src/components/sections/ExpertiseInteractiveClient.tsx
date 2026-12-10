@@ -106,10 +106,10 @@ export function ExpertiseInteractiveClient({
           />
         </div>
 
-        {/* Sticky Live Project & Technology Preview Panel (Persistent DOM nodes so clicks never drop) */}
+        {/* Sticky Live Project & Technology Preview Panel on Desktop (mobile displays inline card actions + top Architecture Inspector to avoid duplicate stacked preview cards) */}
         <aside
           aria-label="Selected technology and project preview"
-          className="lg:col-span-4 lg:sticky lg:top-24 order-first lg:order-last"
+          className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24"
         >
           {activeContext ? (
             <div className="rounded-xl bg-surface-container border border-primary-light/35 p-gutter-lg shadow-[0_0_24px_-14px_rgba(56,189,248,0.4)]">

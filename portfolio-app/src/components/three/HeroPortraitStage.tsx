@@ -170,17 +170,17 @@ export function HeroPortraitStage({
 
           <div
             style={{ transform: "translateZ(20px)" }}
-            className="pointer-events-none absolute bottom-0 inset-x-0 p-gutter-md sm:p-gutter-lg flex items-end justify-between gap-gutter-sm"
+            className="pointer-events-none absolute bottom-0 inset-x-0 p-2.5 sm:p-gutter-lg flex flex-wrap items-end justify-between gap-1.5 sm:gap-gutter-sm"
           >
-            <div className="flex flex-col gap-0.5 px-3 py-1.5 rounded bg-surface/96 border border-outline-variant/90 shadow-sm">
-              <span className="font-mono text-label-mono uppercase text-primary-light">
+            <div className="flex flex-col gap-0.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded bg-surface/96 border border-outline-variant/90 shadow-sm min-w-0">
+              <span className="font-mono text-[9px] sm:text-label-mono uppercase tracking-wider text-primary-light leading-tight">
                 {role}
               </span>
-              <span className="font-headline text-label-lg text-on-surface">
+              <span className="font-headline text-xs sm:text-label-lg text-on-surface leading-tight whitespace-nowrap">
                 {fullName}
               </span>
             </div>
-            <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface/96 border border-outline-variant/90 font-mono text-label-mono text-primary-light shadow-sm">
+            <span className="inline-flex items-center gap-1.5 px-2 py-1 sm:px-gutter-md sm:py-gutter-xs rounded bg-surface/96 border border-outline-variant/90 font-mono text-[9px] sm:text-label-mono text-primary-light shadow-sm shrink-0">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-primary-light animate-pulse motion-reduce:animate-none"
                 aria-hidden="true"
