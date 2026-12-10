@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   HOME_SECTIONS,
   useSmoothScroll,
@@ -15,15 +15,30 @@ export function SectionRail() {
   const pathname = usePathname();
   const { activeSection, scrollTo } = useSmoothScroll();
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  const scrolledPastRef = useRef(false);
   const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolledPastHero(window.scrollY > 220);
+    let rafId = 0;
+    const syncThreshold = () => {
+      rafId = 0;
+      const past = window.scrollY > 220;
+      if (past !== scrolledPastRef.current) {
+        scrolledPastRef.current = past;
+        setScrolledPastHero(past);
+      }
     };
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncThreshold);
+      }
+    };
+    syncThreshold();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   if (pathname !== "/") return null;
@@ -81,73 +96,76 @@ export function SectionRail() {
         </div>
       </aside>
 
-      {/* Mobile Floating Chapter Pill + Back to Top */}
-      <AnimatePresence>
-        {scrolledPastHero ? (
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 18 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden fixed bottom-[max(16px,env(safe-area-inset-bottom))] inset-x-4 z-30 flex flex-col items-center gap-2 pointer-events-none"
+      {/* Mobile Floating Chapter Pill + Back to Top (always mounted; toggled with GPU opacity/transform) */}
+      <div
+        aria-hidden={!scrolledPastHero}
+        className={cn(
+          "md:hidden fixed bottom-[max(16px,env(safe-area-inset-bottom))] inset-x-4 z-30 flex flex-col items-center gap-2 pointer-events-none transition-[opacity,transform] duration-200 ease-out",
+          scrolledPastHero ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
+        )}
+      >
+        <AnimatePresence>
+          {scrolledPastHero && mobilePickerOpen ? (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.96 }}
+              transition={{ duration: 0.18 }}
+              className="pointer-events-auto w-full max-w-xs rounded-xl bg-surface/96 border border-outline-variant backdrop-blur-sm p-2 shadow-xl grid grid-cols-2 gap-1.5"
+            >
+              {HOME_SECTIONS.map((section) => {
+                const active = activeSection === section.id;
+                return (
+                  <button
+                    key={section.id}
+                    type="button"
+                    onClick={() => handleJump(section.id)}
+                    className={cn(
+                      "px-3 py-2 rounded-lg text-left font-mono text-[11px] uppercase tracking-wider flex items-center gap-2 transition-colors",
+                      active
+                        ? "bg-primary/20 text-primary-light border border-primary-light/40"
+                        : "bg-surface-container/70 text-on-surface-variant border border-transparent",
+                    )}
+                  >
+                    <span className="text-primary-light/80">{section.index}</span>
+                    <span className="truncate">{section.label}</span>
+                  </button>
+                );
+              })}
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+
+        <div
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-full bg-surface/95 border border-outline-variant/90 backdrop-blur-sm px-2 py-1.5 shadow-[0_8px_24px_-8px_rgba(20,17,38,0.22)]",
+            scrolledPastHero ? "pointer-events-auto" : "pointer-events-none",
+          )}
+        >
+          <button
+            type="button"
+            tabIndex={scrolledPastHero ? 0 : -1}
+            onClick={() => setMobilePickerOpen((prev) => !prev)}
+            aria-expanded={mobilePickerOpen}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-on-surface font-mono text-[11px] uppercase tracking-wider"
           >
-            <AnimatePresence>
-              {mobilePickerOpen ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                  transition={{ duration: 0.18 }}
-                  className="pointer-events-auto w-full max-w-xs rounded-xl bg-surface/95 border border-outline-variant backdrop-blur-xl p-2 shadow-2xl grid grid-cols-2 gap-1.5"
-                >
-                  {HOME_SECTIONS.map((section) => {
-                    const active = activeSection === section.id;
-                    return (
-                      <button
-                        key={section.id}
-                        type="button"
-                        onClick={() => handleJump(section.id)}
-                        className={cn(
-                          "px-3 py-2 rounded-lg text-left font-mono text-[11px] uppercase tracking-wider flex items-center gap-2 transition-colors",
-                          active
-                            ? "bg-primary/20 text-primary-light border border-primary-light/40"
-                            : "bg-surface-container/70 text-on-surface-variant border border-transparent",
-                        )}
-                      >
-                        <span className="text-primary-light/80">{section.index}</span>
-                        <span className="truncate">{section.label}</span>
-                      </button>
-                    );
-                  })}
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-light" />
+            <span>
+              {currentMeta.index}/0{HOME_SECTIONS.length} · {currentMeta.label}
+            </span>
+          </button>
 
-            <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-surface/90 border border-outline-variant/90 backdrop-blur-xl px-2 py-1.5 shadow-[0_8px_30px_rgba(4,7,20,0.65)]">
-              <button
-                type="button"
-                onClick={() => setMobilePickerOpen((prev) => !prev)}
-                aria-expanded={mobilePickerOpen}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-on-surface font-mono text-[11px] uppercase tracking-wider"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary-light" />
-                <span>
-                  {currentMeta.index}/0{HOME_SECTIONS.length} · {currentMeta.label}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollTo(0)}
-                aria-label="Scroll back to top"
-                className="w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary-light active:scale-95 transition-transform"
-              >
-                <UiIcon name="arrow_upward" className="w-4 h-4" />
-              </button>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          <button
+            type="button"
+            tabIndex={scrolledPastHero ? 0 : -1}
+            onClick={() => scrollTo(0)}
+            aria-label="Scroll back to top"
+            className="w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary-light active:scale-95 transition-transform"
+          >
+            <UiIcon name="arrow_upward" className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
     </>
   );
 }

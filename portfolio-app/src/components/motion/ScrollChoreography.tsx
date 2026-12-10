@@ -60,9 +60,9 @@ export function ScrollReveal({
         const dist = isMobile ? 14 : 22;
 
         const fromVars: gsap.TweenVars = {
-          opacity: 0,
-          duration: isMobile ? Math.min(duration, 0.28) : Math.min(duration, 0.38),
-          delay: isMobile ? 0 : Math.min(delay, 0.08),
+          opacity: 0.25,
+          duration: isMobile ? Math.min(duration, 0.24) : Math.min(duration, 0.32),
+          delay: isMobile ? 0 : Math.min(delay, 0.06),
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
@@ -79,7 +79,6 @@ export function ScrollReveal({
           case "drop":
           case "blur":
             fromVars.y = -dist;
-            fromVars.scale = isMobile ? 0.99 : 0.98;
             break;
           case "left":
             fromVars.x = -dist;
@@ -90,7 +89,6 @@ export function ScrollReveal({
             fromVars.y = -10;
             break;
           case "scale":
-            fromVars.scale = isMobile ? 0.97 : 0.96;
             fromVars.y = -12;
             break;
           case "up":
@@ -159,11 +157,11 @@ export function ScrollStagger({
         const items = gsap.utils.toArray<HTMLElement>(selector, container);
         if (items.length === 0) return;
 
-        const dist = isMobile ? 12 : 18;
+        const dist = isMobile ? 12 : 16;
         const fromVars: gsap.TweenVars = {
-          opacity: 0,
-          duration: isMobile ? Math.min(duration, 0.26) : Math.min(duration, 0.36),
-          stagger: isMobile ? Math.min(stagger, 0.025) : Math.min(stagger, 0.045),
+          opacity: 0.25,
+          duration: isMobile ? Math.min(duration, 0.22) : Math.min(duration, 0.3),
+          stagger: isMobile ? Math.min(stagger, 0.02) : Math.min(stagger, 0.04),
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
@@ -179,7 +177,6 @@ export function ScrollStagger({
         switch (variant) {
           case "drop":
             fromVars.y = -dist;
-            fromVars.scale = isMobile ? 0.99 : 0.982;
             break;
           case "left":
             fromVars.x = -dist;
@@ -190,7 +187,6 @@ export function ScrollStagger({
             fromVars.y = -8;
             break;
           case "scale":
-            fromVars.scale = 0.965;
             fromVars.y = -10;
             break;
           case "up":

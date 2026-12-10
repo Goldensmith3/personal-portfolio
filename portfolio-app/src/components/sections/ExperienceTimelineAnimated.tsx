@@ -79,10 +79,9 @@ export function ExperienceTimelineAnimated({
         cards.forEach((card) => {
           if (card.getBoundingClientRect().top < window.innerHeight * 0.96) return;
           gsap.from(card, {
-            opacity: 0,
-            y: isMobile ? -12 : -18,
-            scale: 0.985,
-            duration: isMobile ? 0.28 : 0.36,
+            opacity: 0.25,
+            y: isMobile ? -12 : -16,
+            duration: isMobile ? 0.24 : 0.3,
             ease: "power3.out",
             clearProps: "transform,opacity",
             scrollTrigger: {

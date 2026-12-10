@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SectionRail } from "@/components/layout/SectionRail";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollContext";
+import { GlobalLavender3DBackground } from "@/components/three/GlobalLavender3DBackground";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { Preloader } from "@/components/ui/Preloader";
@@ -19,10 +20,13 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
         <ScrollProgress />
         <CustomCursor />
         <div className="relative z-10 min-h-screen flex flex-col futuristic-grid-stage overflow-x-clip">
-          <Navbar />
-          <SectionRail />
-          <PageTransition>{children}</PageTransition>
-          <Footer />
+          <GlobalLavender3DBackground />
+          <div className="relative z-10 flex-1 flex flex-col">
+            <Navbar />
+            <SectionRail />
+            <PageTransition>{children}</PageTransition>
+            <Footer />
+          </div>
         </div>
       </SmoothScrollProvider>
     </MotionProvider>

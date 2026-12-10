@@ -166,8 +166,8 @@ export function ErrorExperienceStage({
 
   const badgeTone =
     variant === "500" || variant === "503" || variant === "offline"
-      ? "border-[#F59E0B]/45 text-[#F59E0B]"
-      : "border-[#38BDF8]/45 text-[#38BDF8]";
+      ? "border-warning/45 text-warning"
+      : "border-primary-light/45 text-primary-light";
 
   return (
     <section

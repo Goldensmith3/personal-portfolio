@@ -3,11 +3,13 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   ScrollReveal,
-  ScrollStagger,
 } from "@/components/motion/ScrollChoreography";
+import { saveCaseStudyReturnContext } from "@/components/motion/SmoothScrollContext";
 import { TechIcon, UiIcon } from "@/components/ui/Icons";
 import { TiltSurface } from "@/components/ui/TiltSurface";
 import { cn } from "@/lib/utils";
@@ -17,6 +19,13 @@ import type {
 } from "@/types/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
+
+function getMobileOpenLabel(projectSlug: string, projectLabel: string): string {
+  if (projectSlug === "enterprise-price-engine") {
+    return "Open Price Engine";
+  }
+  return `Open ${projectLabel}`;
+}
 
 type FilterValue = "all" | TechCategoryId;
 
@@ -31,6 +40,7 @@ export function ExpertiseFilterGrid({
   selectedTechId,
   onSelectTech,
 }: ExpertiseFilterGridProps) {
+  const pathname = usePathname();
   const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -182,9 +192,7 @@ export function ExpertiseFilterGrid({
                         </span>
                       </header>
 
-                      <ScrollStagger
-                        variant="drop"
-                        stagger={0.03}
+                      <div
                         className={
                           isVerticalList
                             ? "flex flex-col gap-gutter-sm"
@@ -197,16 +205,11 @@ export function ExpertiseFilterGrid({
                             tech.projectSlug && tech.projectLabel,
                           );
                           return (
-                            <button
+                            <div
                               key={tech.id}
-                              type="button"
-                              data-stagger
                               onMouseEnter={() => onSelectTech(tech.id)}
-                              onFocus={() => onSelectTech(tech.id)}
-                              onClick={() => onSelectTech(tech.id)}
-                              aria-pressed={isSelected}
                               className={cn(
-                                "group/tech rounded p-gutter-sm flex flex-col gap-gutter-xs border text-left transition-all duration-state-change ease-state-change hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light active:scale-[0.99]",
+                                "group/tech rounded p-gutter-sm flex flex-col gap-gutter-xs border text-left transition-all duration-state-change ease-state-change hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
                                 isSelected
                                   ? "bg-surface-elevated border-primary-light shadow-[0_0_20px_-10px_rgba(56,189,248,0.65)]"
                                   : tech.isCore
@@ -215,41 +218,96 @@ export function ExpertiseFilterGrid({
                                 tech.fullSpan && "sm:col-span-2",
                               )}
                             >
-                              <div className="flex items-center justify-between gap-gutter-xs w-full">
-                                <div className="flex items-center gap-gutter-xs min-w-0">
-                                  <span className="transition-transform duration-200 group-hover/tech:scale-110">
-                                    <TechIcon iconKey={tech.iconKey} />
-                                  </span>
-                                  <span className="font-headline text-label-lg text-on-surface truncate">
-                                    {tech.name}
-                                  </span>
+                              <button
+                                type="button"
+                                onFocus={() => onSelectTech(tech.id)}
+                                onClick={() => onSelectTech(tech.id)}
+                                aria-pressed={isSelected}
+                                className="relative z-10 w-full flex flex-col gap-gutter-xs text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light rounded-sm active:scale-[0.99]"
+                              >
+                                <div className="flex items-center justify-between gap-gutter-xs w-full">
+                                  <div className="flex items-center gap-gutter-xs min-w-0">
+                                    <span className="transition-transform duration-200 group-hover/tech:scale-110">
+                                      <TechIcon iconKey={tech.iconKey} />
+                                    </span>
+                                    <span className="font-headline text-label-lg text-on-surface truncate">
+                                      {tech.name}
+                                    </span>
+                                  </div>
+
+                                  {tech.isCore ? (
+                                    <span className="px-1.5 py-0.5 rounded-sm bg-primary/20 border border-primary-light/60 font-mono text-[10px] tracking-wider uppercase text-primary-light shrink-0">
+                                      CORE
+                                    </span>
+                                  ) : null}
                                 </div>
 
-                                {tech.isCore ? (
-                                  <span className="px-1.5 py-0.5 rounded-sm bg-primary/20 border border-primary-light/60 font-mono text-[10px] tracking-wider uppercase text-primary-light shrink-0">
-                                    CORE
-                                  </span>
-                                ) : null}
-                              </div>
+                                <p className="font-body text-body-sm text-on-surface-variant">
+                                  {tech.description}
+                                </p>
+                              </button>
 
-                              <p className="font-body text-body-sm text-on-surface-variant">
-                                {tech.description}
-                              </p>
-
-                              {hasProject ? (
-                                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-primary-light/90 pt-0.5">
+                              {hasProject && tech.projectSlug && tech.projectLabel ? (
+                                <Link
+                                  href={`/projects/${tech.projectSlug}`}
+                                  prefetch
+                                  onClick={() => {
+                                    onSelectTech(tech.id);
+                                    saveCaseStudyReturnContext(
+                                      pathname,
+                                      window.scrollY,
+                                      tech.id,
+                                    );
+                                  }}
+                                  data-testid={`tech-project-link-${tech.id}`}
+                                  className="relative z-10 mt-auto self-start inline-flex items-center gap-1 rounded px-1.5 py-1 -ml-1.5 font-mono text-[10px] uppercase tracking-wider text-primary-light hover:bg-primary/10 hover:text-primary active:scale-[0.98] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+                                >
                                   <span>{tech.projectLabel}</span>
                                   <UiIcon name="arrow_forward" className="w-3 h-3" />
-                                </span>
+                                </Link>
                               ) : (
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted pt-0.5">
+                                <span className="mt-auto font-mono text-[10px] uppercase tracking-wider text-on-surface-muted pt-0.5">
                                   Verified Engineering Tool
                                 </span>
                               )}
-                            </button>
+
+                              {/* Mobile inline project feedback right beneath the tapped card (Live Tech Preview sits above on desktop) */}
+                              {isSelected ? (
+                                <div className="lg:hidden mt-1 pt-2 border-t border-outline-variant/60 flex items-center justify-between gap-2">
+                                  {hasProject && tech.projectSlug && tech.projectLabel ? (
+                                    <Link
+                                      href={`/projects/${tech.projectSlug}`}
+                                      prefetch
+                                      onClick={() => {
+                                        onSelectTech(tech.id);
+                                        saveCaseStudyReturnContext(
+                                          pathname,
+                                          window.scrollY,
+                                          tech.id,
+                                        );
+                                      }}
+                                      data-testid={`mobile-selected-open-${tech.id}`}
+                                      className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary font-body text-xs font-medium hover:bg-secondary active:scale-[0.98] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light"
+                                    >
+                                      <span>
+                                        {getMobileOpenLabel(
+                                          tech.projectSlug,
+                                          tech.projectLabel,
+                                        )}
+                                      </span>
+                                      <UiIcon name="arrow_forward" className="w-3.5 h-3.5" />
+                                    </Link>
+                                  ) : (
+                                    <span className="font-mono text-[10px] text-on-surface-muted">
+                                      Active selection — core workflow tool
+                                    </span>
+                                  )}
+                                </div>
+                              ) : null}
+                            </div>
                           );
                         })}
-                      </ScrollStagger>
+                      </div>
                     </article>
                   </TiltSurface>
                 </ScrollReveal>

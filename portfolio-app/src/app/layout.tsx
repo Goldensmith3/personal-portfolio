@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { PortfolioShell } from "@/components/layout/PortfolioShell";
 import { siteProfile } from "@/data/site";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -31,15 +32,19 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#040714",
+  themeColor: "#F0EDF7",
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: defaultTitle,
     template: `%s — ${siteProfile.fullName}`,
   },
   description: siteProfile.tagline,
+  alternates: {
+    canonical: "./",
+  },
   authors: [{ name: siteProfile.fullName }],
   creator: siteProfile.fullName,
   openGraph: {
@@ -48,11 +53,20 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: siteProfile.tagline,
     siteName: defaultTitle,
+    images: [
+      {
+        url: siteProfile.portraitUrl,
+        width: 420,
+        height: 525,
+        alt: siteProfile.portraitAlt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: siteProfile.tagline,
+    images: [siteProfile.portraitUrl],
   },
 };
 
@@ -61,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-full flex flex-col bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
         <PortfolioShell>{children}</PortfolioShell>

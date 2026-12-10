@@ -1,55 +1,19 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import {
-  Component,
-  useCallback,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
 import { siteProfile } from "@/data/site";
-import { canRenderInteractive3D } from "@/lib/webgl";
-
-const Preloader3DCanvas = dynamic(
-  () => import("@/components/ui/Preloader3DCanvas"),
-  { ssr: false, loading: () => null },
-);
 
 // Tracks completion within the current browser page lifecycle.
 // Full browser load / refresh resets this module variable; internal <Link> navigation keeps it true.
 let hasCompletedForPageLoad = false;
 
-class Preloader3DBoundary extends Component<
-  { onError: () => void; children: ReactNode },
-  { hasError: boolean }
-> {
-  constructor(props: { onError: () => void; children: ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError(): { hasError: boolean } {
-    return { hasError: true };
-  }
-
-  componentDidCatch() {
-    this.props.onError();
-  }
-
-  render() {
-    if (this.state.hasError) return null;
-    return this.props.children;
-  }
-}
-
 export function Preloader() {
   const [visible, setVisible] = useState(() => !hasCompletedForPageLoad);
   const [exiting, setExiting] = useState(false);
-  const [use3D, setUse3D] = useState(false);
-  const [sceneReady, setSceneReady] = useState(false);
-  const [webglFailed, setWebglFailed] = useState(false);
 
   const barRef = useRef<HTMLDivElement>(null);
   const percentRef = useRef<HTMLSpanElement>(null);
@@ -85,11 +49,9 @@ export function Preloader() {
       return () => window.clearTimeout(timerId);
     }
 
-    const webglOk = canRenderInteractive3D(640);
     let ready = document.readyState === "complete";
     let fontsLoaded = false;
     let disposed = false;
-    let didInit3DState = false;
     let lastShownPct = -1;
 
     const markWindowReady = () => {
@@ -114,9 +76,9 @@ export function Preloader() {
 
     let rafId = 0;
     const start = performance.now();
-    // Smooth settle duration without arbitrary post-100% stall
-    const minDuration = 780;
-    const hardTimeout = 1950;
+    // Crisp initial splash that avoids gating FCP/LCP behind WebGL bundle compilation
+    const minDuration = 360;
+    const hardTimeout = 850;
 
     const beginExit = () => {
       if (disposed) return;
@@ -133,13 +95,6 @@ export function Preloader() {
 
     const step = (now: number) => {
       if (disposed) return;
-
-      if (!didInit3DState) {
-        didInit3DState = true;
-        if (webglOk) {
-          setUse3D(true);
-        }
-      }
 
       const elapsed = now - start;
       const timeFraction = Math.min(1, elapsed / minDuration);
@@ -186,21 +141,11 @@ export function Preloader() {
     if (!exiting) return;
     const unmountId = window.setTimeout(() => {
       setVisible(false);
-    }, 320);
+    }, 240);
     return () => window.clearTimeout(unmountId);
   }, [exiting]);
 
-  const handle3DReady = useCallback(() => {
-    setSceneReady(true);
-  }, []);
-
-  const handle3DError = useCallback(() => {
-    setWebglFailed(true);
-  }, []);
-
   if (!visible) return null;
-
-  const showLive3D = use3D && !webglFailed;
 
   return (
     <div
@@ -215,8 +160,10 @@ export function Preloader() {
         transition: "opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
         willChange: "opacity, transform",
       }}
-      className={`pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040714] px-6 overflow-hidden select-none ${
-        exiting ? "opacity-0 scale-[1.015]" : "opacity-100 scale-100"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F0EDF7] px-6 overflow-hidden select-none ${
+        exiting
+          ? "pointer-events-none opacity-0 scale-[1.015]"
+          : "pointer-events-auto touch-none opacity-100 scale-100"
       }`}
     >
       {/* Scoped GPU-only CSS keyframes for zero main-thread / blur overhead */}
@@ -241,53 +188,33 @@ export function Preloader() {
         }
       `}</style>
 
-      {/* Lightweight radial atmospheric lighting (avoids expensive blur-3xl compositing passes) */}
+      {/* Subtle Soft Lavender & Pearl radial wash */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 44%, rgba(56, 189, 248, 0.16) 0%, rgba(37, 99, 235, 0.11) 24%, rgba(124, 58, 237, 0.08) 44%, transparent 66%)",
+            "radial-gradient(circle at 50% 44%, rgba(250, 249, 252, 0.9) 0%, rgba(228, 221, 241, 0.65) 34%, rgba(216, 205, 233, 0.45) 56%, transparent 74%)",
         }}
       />
 
       <div className="relative z-10 flex flex-col items-center gap-5">
-        <div className="relative flex items-center justify-center w-56 h-36 sm:w-64 sm:h-44">
-          {/* Metallic CSS GS Monogram stays visible cleanly until/unless 3D canvas paints frame 1 */}
-          <div
-            className={`absolute inset-0 flex items-center justify-center transition-opacity duration-150 ${
-              showLive3D && sceneReady ? "opacity-0" : "opacity-100"
-            }`}
-          >
-            <div className="gs-pre-monogram relative px-7 py-3.5 rounded-xl bg-gradient-to-br from-[#162254] via-[#080E26] to-[#0F183D] border border-[#38BDF8]/45 shadow-[0_0_24px_-8px_rgba(56,189,248,0.4)] overflow-hidden">
-              <div className="gs-pre-shimmer pointer-events-none absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-[#38BDF8]/35 to-transparent" />
-              <span className="relative font-headline text-4xl tracking-tight bg-gradient-to-r from-[#38BDF8] via-[#F8FAFC] to-[#7C3AED] bg-clip-text text-transparent">
+        <div className="relative flex items-center justify-center w-56 h-32 sm:w-64 sm:h-36">
+          {/* Lightweight GPU CSS 3D Metallic GS Monogram */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="gs-pre-monogram relative px-7 py-3.5 rounded-xl bg-gradient-to-br from-[#FAF9FC] via-[#E4DDF1] to-[#D8CDE9] border border-[#2563EB]/30 shadow-[0_12px_28px_-12px_rgba(124,58,237,0.3)] overflow-hidden">
+              <div className="gs-pre-shimmer pointer-events-none absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+              <span className="relative font-headline text-4xl tracking-tight bg-gradient-to-r from-[#1D4ED8] via-[#141126] to-[#7C3AED] bg-clip-text text-transparent">
                 {siteProfile.monogram}
               </span>
             </div>
           </div>
-
-          {showLive3D ? (
-            <Preloader3DBoundary onError={handle3DError}>
-              <div
-                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-150 ${
-                  sceneReady ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                <Preloader3DCanvas
-                  active={!exiting}
-                  onReady={handle3DReady}
-                  onWebGLError={handle3DError}
-                />
-              </div>
-            </Preloader3DBoundary>
-          ) : null}
         </div>
 
         <div className="gs-pre-text flex flex-col items-center gap-1.5 text-center">
           <span className="font-headline text-sm sm:text-base tracking-[0.28em] uppercase text-on-surface">
             {siteProfile.fullName}
           </span>
-          <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-on-surface-muted">
+          <span className="font-mono text-[10px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-on-surface-muted">
             SOFTWARE ENGINEER | FULL-STACK DEVELOPER
           </span>
 

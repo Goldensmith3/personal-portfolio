@@ -8,6 +8,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -165,9 +166,17 @@ export function useSmoothScroll() {
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<SectionId>("hero");
+  const activeSectionRef = useRef<SectionId>("hero");
   const [highlightedProjectSlug, setHighlightedProjectSlug] = useState<
     string | null
   >(null);
+
+  const commitActiveSection = useCallback((nextId: SectionId) => {
+    if (activeSectionRef.current !== nextId) {
+      activeSectionRef.current = nextId;
+      setActiveSection(nextId);
+    }
+  }, []);
 
   // Instant scroll lock release & scroll restoration on route change / Back navigation
   useEffect(() => {
@@ -175,6 +184,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       hasClientNavigationHistory = true;
     }
     releaseDocumentScrollLocks();
+    ScrollTrigger.config({ ignoreMobileResize: true });
     ScrollTrigger.clearScrollMemory();
 
     try {
@@ -212,7 +222,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  // Lightweight IntersectionObserver scroll-spy for active section indicator
+  // Coalesced rAF + IntersectionObserver scroll-spy for active section indicator (zero layout thrashing)
   useEffect(() => {
     if (pathname !== "/") return;
 
@@ -234,36 +244,49 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     if (sectionElements.length === 0) return;
 
-    const ratios = new Map<string, number>();
+    const latestEntries = new Map<string, IntersectionObserverEntry>();
+    let rafId = 0;
+
+    const evaluateActive = () => {
+      rafId = 0;
+      if (window.scrollY < 80) {
+        commitActiveSection("hero");
+        return;
+      }
+
+      let bestId: SectionId = activeSectionRef.current;
+      let bestScore = -1;
+      const viewportMid = window.innerHeight * 0.38;
+
+      for (const section of HOME_SECTIONS) {
+        const entry = latestEntries.get(section.id);
+        if (!entry || !entry.isIntersecting) continue;
+        const rect = entry.boundingClientRect;
+        const containsMid = rect.top <= viewportMid && rect.bottom >= viewportMid;
+        const score = (containsMid ? 2 : 0) + entry.intersectionRatio;
+        if (score > bestScore) {
+          bestScore = score;
+          bestId = section.id;
+        }
+      }
+
+      if (bestScore > 0) {
+        commitActiveSection(bestId);
+      }
+    };
+
+    const scheduleEvaluate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(evaluateActive);
+      }
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          ratios.set(
-            entry.target.id,
-            entry.isIntersecting ? entry.intersectionRatio : 0,
-          );
-        });
-
-        let bestId: SectionId = "hero";
-        let bestScore = -1;
-        const viewportMid = window.innerHeight * 0.38;
-
-        for (const section of HOME_SECTIONS) {
-          const el = document.getElementById(section.id);
-          if (!el) continue;
-          const rect = el.getBoundingClientRect();
-          const containsMid = rect.top <= viewportMid && rect.bottom >= viewportMid;
-          const score = (containsMid ? 2 : 0) + (ratios.get(section.id) ?? 0);
-          if (score > bestScore && (containsMid || (ratios.get(section.id) ?? 0) > 0)) {
-            bestScore = score;
-            bestId = section.id;
-          }
+        for (const entry of entries) {
+          latestEntries.set(entry.target.id, entry);
         }
-
-        if (bestScore > 0) {
-          setActiveSection(bestId);
-        }
+        scheduleEvaluate();
       },
       {
         rootMargin: "-15% 0px -35% 0px",
@@ -272,19 +295,14 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     );
 
     sectionElements.forEach((el) => observer.observe(el));
-
-    const handleTop = () => {
-      if (window.scrollY < 80) {
-        setActiveSection("hero");
-      }
-    };
-    window.addEventListener("scroll", handleTop, { passive: true });
+    window.addEventListener("scroll", scheduleEvaluate, { passive: true });
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       observer.disconnect();
-      window.removeEventListener("scroll", handleTop);
+      window.removeEventListener("scroll", scheduleEvaluate);
     };
-  }, [pathname]);
+  }, [pathname, commitActiveSection]);
 
   const scrollTo = useCallback(
     (

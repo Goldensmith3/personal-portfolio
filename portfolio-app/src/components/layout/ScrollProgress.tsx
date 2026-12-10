@@ -18,7 +18,7 @@ export function ScrollProgress() {
     >
       <motion.div
         style={{ scaleX, transformOrigin: "0% 50%" }}
-        className="h-full w-full bg-gradient-to-r from-primary-light via-primary to-secondary shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+        className="h-full w-full bg-gradient-to-r from-primary-light via-primary to-secondary"
       />
     </div>
   );

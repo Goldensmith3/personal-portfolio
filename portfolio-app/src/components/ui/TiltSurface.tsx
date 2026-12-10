@@ -51,10 +51,9 @@ export function TiltSurface({
         transformPerspective: 950,
         rotateX,
         rotateY,
-        transformStyle: "preserve-3d",
       }}
       className={cn(
-        "will-change-transform motion-reduce:transform-none",
+        "hover:will-change-transform motion-reduce:transform-none",
         className,
       )}
     >

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { useThreeTimer } from "@/components/three/useThreeTimer";
 
 export type ArchNodeId =
+  | "frontend"
   | "api"
   | "backend"
   | "cache"
@@ -15,6 +16,7 @@ export type ArchNodeId =
   | "integration";
 
 export type ArchWorkflowMode =
+  | "frontend"
   | "cache-hit"
   | "cache-miss"
   | "search"
@@ -32,80 +34,92 @@ export interface Arch3DNodeDef {
   color: string;
 }
 
+// Organized left-to-right across the 5 engineering layers
 export const ARCH_3D_NODES: Arch3DNodeDef[] = [
+  {
+    id: "frontend",
+    label: "Frontend UI",
+    baseSubLabel: "React · Next.js · TS",
+    pos: [-3.45, 0.72, 0.2],
+    fallbackLeftPct: 12,
+    fallbackTopPct: 30,
+    shape: "box",
+    color: "#7651A8",
+  },
   {
     id: "api",
     label: "API Gateway",
     baseSubLabel: "REST Validation",
-    pos: [-3.0, 0.58, 0.1],
-    fallbackLeftPct: 16,
-    fallbackTopPct: 33,
+    pos: [-1.85, 0.72, 0.12],
+    fallbackLeftPct: 31,
+    fallbackTopPct: 28,
     shape: "box",
-    color: "#38BDF8",
-  },
-  {
-    id: "backend",
-    label: "Backend Services",
-    baseSubLabel: "Price Determination",
-    pos: [-0.85, 0.28, 0.42],
-    fallbackLeftPct: 38,
-    fallbackTopPct: 38,
-    shape: "octahedron",
-    color: "#2563EB",
-  },
-  {
-    id: "cache",
-    label: "Valkey Distributed Cache",
-    baseSubLabel: "Cache Lookup",
-    pos: [1.15, 1.12, 0.15],
-    fallbackLeftPct: 62,
-    fallbackTopPct: 24,
-    shape: "cylinder",
-    color: "#38BDF8",
-  },
-  {
-    id: "database",
-    label: "SQL Server Database",
-    baseSubLabel: "Relational Store",
-    pos: [1.62, -0.1, -0.3],
-    fallbackLeftPct: 68,
-    fallbackTopPct: 50,
-    shape: "cylinder",
-    color: "#7C3AED",
-  },
-  {
-    id: "search",
-    label: "Elasticsearch",
-    baseSubLabel: "Indexed Search",
-    pos: [0.92, -1.28, 0.3],
-    fallbackLeftPct: 60,
-    fallbackTopPct: 76,
-    shape: "box",
-    color: "#38BDF8",
-  },
-  {
-    id: "cloud",
-    label: "Azure Blob Storage",
-    baseSubLabel: "Data Synchronization",
-    pos: [3.15, -0.58, -0.05],
-    fallbackLeftPct: 83,
-    fallbackTopPct: 58,
-    shape: "octahedron",
-    color: "#2563EB",
+    color: "#7651A8",
   },
   {
     id: "integration",
     label: "SAP ERP Integration",
     baseSubLabel: "SOAP / XML Sync",
-    pos: [-2.35, -1.16, -0.1],
-    fallbackLeftPct: 22,
-    fallbackTopPct: 74,
+    pos: [-2.05, -1.08, -0.05],
+    fallbackLeftPct: 28,
+    fallbackTopPct: 76,
     shape: "box",
-    color: "#7C3AED",
+    color: "#8D6EC2",
+  },
+  {
+    id: "backend",
+    label: "Backend Services",
+    baseSubLabel: "Java · Spring Boot",
+    pos: [-0.25, 0.08, 0.35],
+    fallbackLeftPct: 50,
+    fallbackTopPct: 44,
+    shape: "octahedron",
+    color: "#7651A8",
+  },
+  {
+    id: "cache",
+    label: "Valkey Distributed Cache",
+    baseSubLabel: "Cache Lookup",
+    pos: [1.55, 1.15, 0.15],
+    fallbackLeftPct: 69,
+    fallbackTopPct: 22,
+    shape: "cylinder",
+    color: "#7651A8",
+  },
+  {
+    id: "database",
+    label: "SQL Server Database",
+    baseSubLabel: "Relational Store",
+    pos: [1.75, -0.08, -0.22],
+    fallbackLeftPct: 72,
+    fallbackTopPct: 51,
+    shape: "cylinder",
+    color: "#8D6EC2",
+  },
+  {
+    id: "search",
+    label: "Elasticsearch",
+    baseSubLabel: "Indexed Search",
+    pos: [1.45, -1.25, 0.22],
+    fallbackLeftPct: 68,
+    fallbackTopPct: 78,
+    shape: "box",
+    color: "#7651A8",
+  },
+  {
+    id: "cloud",
+    label: "Azure Blob Storage",
+    baseSubLabel: "Data Synchronization",
+    pos: [3.45, -0.08, 0.0],
+    fallbackLeftPct: 89,
+    fallbackTopPct: 50,
+    shape: "octahedron",
+    color: "#7651A8",
   },
 ];
 
 export const ARCH_CONNECTIONS: Array<[ArchNodeId, ArchNodeId]> = [
+  ["frontend", "api"],
   ["api", "backend"],
   ["backend", "cache"],
   ["backend", "database"],
@@ -121,12 +135,15 @@ const NODE_POS_MAP = new Map<ArchNodeId, THREE.Vector3>(
   ARCH_3D_NODES.map((n) => [n.id, new THREE.Vector3(...n.pos)]),
 );
 
-const BG_COLOR = new THREE.Color("#040714");
+const BG_COLOR = new THREE.Color("#F0EDF7");
 
 function getWorkflowNodeSubLabel(
   node: Arch3DNodeDef,
   workflowId: ArchWorkflowMode,
 ): string {
+  if (node.id === "frontend") {
+    return workflowId === "frontend" ? "Next.js · React · TS" : "Client Layer";
+  }
   if (node.id === "cache") {
     if (workflowId === "cache-hit") return "Cache Lookup · Cache Hit";
     if (workflowId === "cache-miss") return "Cache Lookup · Cache Miss";
@@ -263,7 +280,7 @@ function ConnectionPipe({
   useFrame(() => {
     const mesh = packetRef.current;
     if (!mesh || !active) return;
-    const t = (timer.getElapsed() * 0.65 + packetPhase) % 1;
+    const t = (timer.getElapsed() * 0.6 + packetPhase) % 1;
     mesh.position.lerpVectors(startVec, endVec, t);
   });
 
@@ -271,9 +288,9 @@ function ConnectionPipe({
     <group>
       <lineSegments geometry={lineGeo}>
         <lineBasicMaterial
-          color={active ? accentColor : "#1E293B"}
+          color={active ? accentColor : "#C9B4E8"}
           transparent
-          opacity={active ? 0.9 : 0.48}
+          opacity={active ? 0.92 : 0.65}
         />
       </lineSegments>
       {active ? (
@@ -311,17 +328,17 @@ function ArchModuleMesh({
   useFrame((_, delta) => {
     const dt = Math.min(timer.getDelta() || delta, 0.1);
     if (meshRef.current) {
-      const s = selected ? 1.24 : highlighted ? 1.08 : 0.96;
+      const s = selected ? 1.2 : highlighted ? 1.06 : 0.94;
       scratchScale.set(s, s, s);
       meshRef.current.scale.lerp(scratchScale, 0.14);
       if (node.shape === "octahedron") {
-        meshRef.current.rotation.y += dt * (selected ? 0.8 : 0.35);
+        meshRef.current.rotation.y += dt * (selected ? 0.7 : 0.3);
       } else {
-        meshRef.current.rotation.y = Math.sin(timer.getElapsed() * 0.5) * 0.16;
+        meshRef.current.rotation.y = Math.sin(timer.getElapsed() * 0.45) * 0.14;
       }
     }
     if (ringRef.current && selected) {
-      ringRef.current.rotation.z += dt * 0.7;
+      ringRef.current.rotation.z += dt * 0.6;
     }
   });
 
@@ -344,28 +361,26 @@ function ArchModuleMesh({
           document.body.style.cursor = "auto";
         }}
       >
-        <meshStandardMaterial
+        <meshLambertMaterial
           color={
             isWarningTint
-              ? "#F59E0B"
+              ? "#B45309"
               : selected
-                ? "#38BDF8"
+                ? "#7651A8"
                 : highlighted
-                  ? "#2563EB"
-                  : "#162254"
+                  ? "#9F83CA"
+                  : "#D8CDE9"
           }
           emissive={
             isWarningTint
-              ? "#F59E0B"
+              ? "#B45309"
               : selected
-                ? "#2563EB"
+                ? "#7651A8"
                 : highlighted
-                  ? node.color
-                  : "#162254"
+                  ? "#C9B4E8"
+                  : "#E4DDF1"
           }
-          emissiveIntensity={selected ? 0.55 : highlighted ? 0.3 : 0.22}
-          metalness={0.35}
-          roughness={0.38}
+          emissiveIntensity={selected ? 0.25 : highlighted ? 0.14 : 0.06}
         />
       </mesh>
 
@@ -376,9 +391,9 @@ function ArchModuleMesh({
           rotation={[Math.PI / 2.2, 0, 0]}
         >
           <meshBasicMaterial
-            color={isWarningTint ? "#F59E0B" : "#38BDF8"}
+            color={isWarningTint ? "#B45309" : "#7651A8"}
             transparent
-            opacity={0.9}
+            opacity={0.78}
           />
         </mesh>
       ) : null}
@@ -413,11 +428,12 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
     () => new Set(activeEdges.map(([a, b]) => `${a}->${b}`)),
     [activeEdges],
   );
-  const focusPos = NODE_POS_MAP.get(selectedNodeId) ?? new THREE.Vector3(0, 0, 0);
   const labelRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const lastCoordsRef = useRef<
+    Record<string, { x: number; y: number; visible: boolean }>
+  >({});
   const sceneGroupRef = useRef<THREE.Group>(null);
 
-  // Pointer drag camera orbit state without Three-stdlib OrbitControls dependency
   const dragRotRef = useRef({ rx: 0, ry: 0 });
   const dragAnchorRef = useRef<{
     active: boolean;
@@ -429,11 +445,11 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
 
   const sharedGeos = useMemo(() => {
     return {
-      box: new THREE.BoxGeometry(0.46, 0.36, 0.36),
-      octahedron: new THREE.OctahedronGeometry(0.3, 0),
-      cylinder: new THREE.CylinderGeometry(0.24, 0.24, 0.42, 18),
-      ring: new THREE.TorusGeometry(0.46, 0.015, 10, 40),
-      packet: new THREE.SphereGeometry(0.065, 10, 10),
+      box: new THREE.BoxGeometry(0.44, 0.34, 0.34),
+      octahedron: new THREE.OctahedronGeometry(0.29, 0),
+      cylinder: new THREE.CylinderGeometry(0.23, 0.23, 0.4, 18),
+      ring: new THREE.TorusGeometry(0.45, 0.014, 10, 36),
+      packet: new THREE.SphereGeometry(0.06, 10, 10),
     };
   }, []);
 
@@ -447,6 +463,7 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
     };
   }, [sharedGeos]);
 
+  // Skip redundant DOM style mutations when projected coordinates are unchanged between frames
   const handleFramePositions = useCallback(
     (
       positions: Array<{
@@ -459,6 +476,20 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
       for (const p of positions) {
         const btn = labelRefs.current[p.id];
         if (!btn) continue;
+        const prev = lastCoordsRef.current[p.id];
+        if (
+          prev &&
+          prev.visible === p.visible &&
+          Math.abs(prev.x - p.x) < 0.15 &&
+          Math.abs(prev.y - p.y) < 0.15
+        ) {
+          continue;
+        }
+        lastCoordsRef.current[p.id] = {
+          x: p.x,
+          y: p.y,
+          visible: p.visible,
+        };
         btn.style.left = "0px";
         btn.style.top = "0px";
         btn.style.opacity = p.visible ? "1" : "0";
@@ -470,7 +501,7 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
 
   return (
     <div
-      className="relative w-full h-full bg-[#040714] select-none touch-pan-y"
+      className="relative w-full h-full bg-[#F0EDF7] select-none touch-pan-y"
       onPointerDown={(e) => {
         if ((e.target as HTMLElement).closest("button")) return;
         dragAnchorRef.current = {
@@ -487,13 +518,13 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
         const dy = e.clientY - dragAnchorRef.current.startY;
         dragRotRef.current.ry = THREE.MathUtils.clamp(
           dragAnchorRef.current.origRy - dx * 0.004,
-          -0.45,
-          0.45,
+          -0.4,
+          0.4,
         );
         dragRotRef.current.rx = THREE.MathUtils.clamp(
           dragAnchorRef.current.origRx + dy * 0.004,
-          -0.3,
-          0.3,
+          -0.25,
+          0.25,
         );
       }}
       onPointerUp={() => {
@@ -505,13 +536,13 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
     >
       <Canvas
         frameloop={inView ? "always" : "never"}
-        dpr={[1, 1.4]}
-        camera={{ position: [0.05, 0.28, 6.3], fov: 42 }}
+        dpr={[1, 1.35]}
+        camera={{ position: [0, 0.22, 6.7], fov: 42 }}
         style={{
           width: "100%",
           height: "100%",
           display: "block",
-          background: "#040714",
+          background: "#F0EDF7",
         }}
         gl={{ alpha: false, antialias: true, powerPreference: "default" }}
         onCreated={({ gl, scene }) => {
@@ -527,23 +558,17 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
           );
         }}
       >
-        <color attach="background" args={["#040714"]} />
+        <color attach="background" args={["#F0EDF7"]} />
         <TimerSync timer={timer} onFirstFrame={onReady} />
         <SceneRig
           dragRotRef={dragRotRef}
           sceneGroupRef={sceneGroupRef}
           onFramePositions={handleFramePositions}
         />
-        <ambientLight intensity={1.1} color="#93C5FD" />
-        <hemisphereLight args={["#38BDF8", "#0F183D", 0.9]} />
-        <directionalLight position={[3, 4, 4]} intensity={2.0} color="#38BDF8" />
-        <directionalLight position={[-3, -2, 2]} intensity={1.35} color="#7C3AED" />
-        <pointLight
-          position={[focusPos.x, focusPos.y + 0.4, focusPos.z + 1.2]}
-          intensity={2.6}
-          distance={3.8}
-          color={workflowId === "cache-miss" ? "#7C3AED" : "#38BDF8"}
-        />
+        <ambientLight intensity={1.35} color="#FCFAFF" />
+        <hemisphereLight args={["#FAF9FC", "#C9B4E8", 1.15]} />
+        <directionalLight position={[3, 4, 4]} intensity={1.15} color="#FCFAFF" />
+        <directionalLight position={[-3, -2, 2]} intensity={0.85} color="#7651A8" />
 
         <group ref={sceneGroupRef}>
           {ARCH_CONNECTIONS.map(([from, to], idx) => {
@@ -556,8 +581,8 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
                 to === "database" ||
                 from === "cache" ||
                 to === "cache")
-                ? "#7C3AED"
-                : "#38BDF8";
+                ? "#B45309"
+                : "#7651A8";
 
             return (
               <ConnectionPipe
@@ -567,7 +592,7 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
                 active={isPathActive}
                 accentColor={pipeAccent}
                 timer={timer}
-                packetPhase={idx * 0.17}
+                packetPhase={idx * 0.14}
                 packetGeo={sharedGeos.packet}
               />
             );
@@ -589,7 +614,7 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
         </group>
       </Canvas>
 
-      {/* Pure React Projected Labels — immediately legible and synced with 3D nodes */}
+      {/* Pure React Projected Labels — Soft Lavender & Pearl high-contrast cards */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {ARCH_3D_NODES.map((node) => {
           const selected = node.id === selectedNodeId;
@@ -613,10 +638,10 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
               }}
               className={
                 selected
-                  ? "pointer-events-auto absolute z-20 px-2 py-1 rounded border border-[#38BDF8] bg-[#080E26]/95 text-[#F8FAFC] shadow-[0_0_16px_-4px_rgba(56,189,248,0.65)] text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                  ? "pointer-events-auto absolute z-20 px-2 py-1 rounded-md border border-[#7651A8] bg-[#FAF9FC] text-[#141126] shadow-[0_6px_16px_-6px_rgba(118,81,168,0.42)] text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7651A8]"
                   : highlighted
-                    ? "pointer-events-auto absolute z-10 px-2 py-1 rounded border border-[#2563EB]/80 bg-[#080E26]/92 text-[#F8FAFC] hover:border-[#38BDF8] transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
-                    : "pointer-events-auto absolute z-10 px-2 py-0.5 rounded border border-[#1E293B] bg-[#040714]/90 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#38BDF8]/70 transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                    ? "pointer-events-auto absolute z-10 px-2 py-1 rounded-md border border-[#B4A2D4] bg-[#F4F0FA]/95 text-[#141126] hover:border-[#7651A8] transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7651A8]"
+                    : "pointer-events-auto absolute z-10 px-2 py-0.5 rounded-md border border-[#CEC3E2] bg-[#E4DDF1]/90 text-[#3D355C] hover:text-[#141126] hover:border-[#7651A8] transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7651A8]"
               }
             >
               <span className="block font-headline text-[10px] leading-tight font-semibold tracking-tight">
@@ -625,10 +650,10 @@ const Architecture3DCanvas = memo(function Architecture3DCanvas({
               <span
                 className={
                   isWarningTint
-                    ? "block font-mono text-[8.5px] leading-tight text-[#F59E0B]"
+                    ? "block font-mono text-[8.5px] leading-tight text-[#B45309] font-medium"
                     : selected || highlighted
-                      ? "block font-mono text-[8.5px] leading-tight text-[#38BDF8]"
-                      : "block font-mono text-[8.5px] leading-tight text-[#7B8CA6]"
+                      ? "block font-mono text-[8.5px] leading-tight text-[#7651A8] font-medium"
+                      : "block font-mono text-[8.5px] leading-tight text-[#554D74]"
                 }
               >
                 {subLabel}
