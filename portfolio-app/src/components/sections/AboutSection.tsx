@@ -77,7 +77,7 @@ export function AboutSection({ headingAs = "h1" }: AboutSectionProps) {
                 <h2 className="font-title text-title-lg text-on-surface">
                   {aboutContent.journeyTitle}
                 </h2>
-                <span className="font-mono text-[11px] text-on-surface-muted truncate">
+                <span className="font-mono text-[11px] text-on-surface-muted leading-snug sm:truncate">
                   {siteProfile.role} · {siteProfile.location}
                 </span>
               </div>

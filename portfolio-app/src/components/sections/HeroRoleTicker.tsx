@@ -32,7 +32,7 @@ export function HeroRoleTicker() {
       <span className="text-on-surface-muted uppercase text-[11px] tracking-wider shrink-0">
         Focus //
       </span>
-      <div className="relative overflow-hidden h-5 flex-1">
+      <div className="relative overflow-hidden min-h-[20px] flex-1">
         <AnimatePresence mode="wait">
           <motion.span
             key={VERIFIED_FOCUS_TOPICS[index]}
@@ -40,7 +40,7 @@ export function HeroRoleTicker() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="block truncate text-xs text-primary-light"
+            className="block text-[11px] min-[360px]:text-xs sm:truncate text-primary-light leading-5"
           >
             {VERIFIED_FOCUS_TOPICS[index]}
           </motion.span>

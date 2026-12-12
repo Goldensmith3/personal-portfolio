@@ -67,7 +67,7 @@ export function ExperienceSection({
                     <span className="font-mono text-label-mono uppercase text-primary-light">
                       {edu.label}
                     </span>
-                    <span className="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant font-mono text-label-mono text-primary-light">
+                    <span className="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant font-mono text-label-mono text-primary-light shrink-0 whitespace-nowrap">
                       {edu.year}
                     </span>
                   </div>
