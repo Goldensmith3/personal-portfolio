@@ -134,7 +134,7 @@ export function Navbar() {
               {siteProfile.monogram}
             </span>
           </div>
-          <div className="flex flex-col min-w-0">
+          <div className="sr-only lg:not-sr-only lg:flex lg:flex-col min-w-0">
             <span className="font-headline text-label-lg text-on-surface truncate transition-colors duration-200 group-hover:text-primary-light">
               {siteProfile.fullName}
             </span>

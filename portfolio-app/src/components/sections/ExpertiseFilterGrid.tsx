@@ -68,11 +68,11 @@ export function ExpertiseFilterGrid({
   return (
     <>
       {/* Interactive Category Filters */}
-      <ScrollReveal variant="drop">
-        <div className="mb-gutter-lg flex flex-col gap-gutter-md rounded-lg bg-surface-container/80 border border-outline-variant p-gutter-md md:p-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm">
+      <ScrollReveal variant="drop" className="min-w-0 w-full">
+        <div className="mb-gutter-lg w-full min-w-0 flex flex-col gap-gutter-md rounded-lg bg-surface-container/80 border border-outline-variant p-gutter-md md:p-gutter-lg">
+          <div className="flex flex-col gap-gutter-sm min-w-0">
             <div
-              className="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap"
+              className="w-full min-w-0 flex items-center gap-gutter-xs overflow-x-auto touch-pan-x no-scrollbar pb-1 sm:pb-0 sm:flex-wrap"
               role="group"
               aria-label="Filter technologies by category"
             >
@@ -196,7 +196,7 @@ export function ExpertiseFilterGrid({
                         className={
                           isVerticalList
                             ? "flex flex-col gap-gutter-sm"
-                            : "grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"
+                            : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-gutter-sm"
                         }
                       >
                         {category.items.map((tech) => {
@@ -215,7 +215,7 @@ export function ExpertiseFilterGrid({
                                   : tech.isCore
                                     ? "bg-primary/10 border-primary-light/45 hover:border-primary-light"
                                     : "bg-surface border-outline-variant hover:border-primary-light/60",
-                                tech.fullSpan && "sm:col-span-2",
+                                tech.fullSpan && "sm:col-span-2 md:col-span-1 lg:col-span-2",
                               )}
                             >
                               <button

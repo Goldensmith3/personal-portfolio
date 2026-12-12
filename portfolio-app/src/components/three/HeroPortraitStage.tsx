@@ -33,6 +33,7 @@ export function HeroPortraitStage({
   // Independent inner portrait counter-depth parallax
   const rawPhotoX = useMotionValue(0);
   const rawPhotoY = useMotionValue(0);
+  const photoScale = useMotionValue(1);
   const photoX = useSpring(rawPhotoX, { stiffness: 180, damping: 24, mass: 0.6 });
   const photoY = useSpring(rawPhotoY, { stiffness: 180, damping: 24, mass: 0.6 });
 
@@ -51,6 +52,12 @@ export function HeroPortraitStage({
       return;
     }
 
+    if (
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches
+    ) {
+      photoScale.set(1.045);
+    }
+
     const handleGlobalMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const nx = e.clientX / window.innerWidth - 0.5;
@@ -63,7 +70,7 @@ export function HeroPortraitStage({
 
     window.addEventListener("pointermove", handleGlobalMove, { passive: true });
     return () => window.removeEventListener("pointermove", handleGlobalMove);
-  }, [ring1X, ring1Y, ring2X, ring2Y]);
+  }, [ring1X, ring1Y, ring2X, ring2Y, photoScale]);
 
   const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -109,7 +116,7 @@ export function HeroPortraitStage({
           background:
             "radial-gradient(closest-side, rgba(124, 58, 237, 0.22), rgba(37, 99, 235, 0.12) 55%, transparent 100%)",
         }}
-        className="pointer-events-none absolute -inset-6 rounded-2xl opacity-80"
+        className="pointer-events-none absolute -inset-2 sm:-inset-6 rounded-2xl opacity-80"
       />
 
       {/* Floating 3D Geometric Rings (Desktop & Tablet) */}
@@ -146,7 +153,7 @@ export function HeroPortraitStage({
         <div className="relative overflow-hidden rounded bg-surface aspect-[4/5]">
           {/* Independent subtle depth layer for the real portrait photo */}
           <motion.div
-            style={{ x: photoX, y: photoY, scale: 1.045 }}
+            style={{ x: photoX, y: photoY, scale: photoScale }}
             className="absolute inset-0 will-change-transform motion-reduce:transform-none"
           >
             <PortfolioImage

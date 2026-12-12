@@ -80,7 +80,7 @@ export function ExpertiseInteractiveClient({
       {/* Interactive 3D Tech Universe / GS Core Architecture */}
       <RevealBlock
         variant="drop"
-        className="mb-gutter-xl rounded-lg animated-gradient-border"
+        className="mb-gutter-xl min-w-0 rounded-lg animated-gradient-border"
       >
         <div className="rounded-lg bg-surface-container p-gutter-lg md:p-gutter-xl overflow-hidden">
           <ExpertiseOrbitalStage
@@ -97,8 +97,8 @@ export function ExpertiseInteractiveClient({
       </RevealBlock>
 
       {/* Synchronized Category Grid + Live Right-Side Project Preview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        <div className="lg:col-span-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start min-w-0">
+        <div className="lg:col-span-8 min-w-0">
           <ExpertiseFilterGrid
             categories={content.categories}
             selectedTechId={selectedTechId}
