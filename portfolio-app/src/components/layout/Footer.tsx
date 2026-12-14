@@ -20,19 +20,20 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-outline-variant bg-surface/85 relative z-10 pb-[env(safe-area-inset-bottom)]">
+    <footer className="border-t border-outline-variant bg-[#FAF9FC] md:bg-surface/85 relative z-10 pb-24 md:pb-[env(safe-area-inset-bottom)]">
       <ScrollStagger
         variant="drop"
         stagger={0.08}
         start="top 94%"
-        className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg"
+        desktopOnlyAnimation
+        className="w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg"
       >
         <div
           data-stagger
           className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg"
         >
           <div className="flex items-center gap-gutter-md">
-            <div className="w-9 h-9 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center electric-glow">
+            <div className="w-9 h-9 shrink-0 rounded bg-gradient-to-br from-primary to-secondary flex items-center justify-center electric-glow">
               <span className="font-headline text-label-lg text-on-primary">
                 {siteProfile.monogram}
               </span>

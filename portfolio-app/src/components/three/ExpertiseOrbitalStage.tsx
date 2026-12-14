@@ -396,10 +396,10 @@ export function ExpertiseOrbitalStage({
     focusedLayer === "all" ? [] : categoryFullItems.get(focusedLayer) ?? [];
 
   return (
-    <div className="flex flex-col gap-gutter-md">
+    <div className="w-full min-w-0 flex flex-col gap-gutter-md">
       {/* Interactive Architectural Layer Explorer Bar */}
       <div
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap"
+        className="w-full min-w-0 flex flex-wrap items-center gap-1.5"
         role="tablist"
         aria-label="Explore engineering architecture layers"
       >
@@ -703,7 +703,7 @@ export function ExpertiseOrbitalStage({
                           : "bg-surface-container-low border-outline-variant",
                       )}
                     >
-                      <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mb-2">
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary-light">
                           {stratum.code} · {stratum.label}
                         </span>

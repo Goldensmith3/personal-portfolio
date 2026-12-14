@@ -37,7 +37,7 @@ export function AboutSection({ headingAs = "h1" }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
+      className="w-full min-w-0 max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
     >
       <SectionHeader
         eyebrow={aboutContent.eyebrow}
@@ -47,7 +47,7 @@ export function AboutSection({ headingAs = "h1" }: AboutSectionProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left Column: Portrait Header, Biography & Engineering Philosophy */}
-        <ScrollReveal variant="drop" className="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <ScrollReveal variant="drop" className="lg:col-span-7 flex flex-col gap-gutter-xl min-w-0">
           <article className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
             {/* Editorial Portrait & Identity Strip */}
             <div className="flex items-center gap-gutter-md pb-gutter-md border-b border-outline-variant/70">

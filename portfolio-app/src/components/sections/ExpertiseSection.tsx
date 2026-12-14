@@ -10,7 +10,7 @@ export function ExpertiseSection({ headingAs = "h1" }: ExpertiseSectionProps) {
   return (
     <section
       id="expertise"
-      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
+      className="w-full min-w-0 max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
     >
       <SectionHeader
         eyebrow={expertiseContent.eyebrow}

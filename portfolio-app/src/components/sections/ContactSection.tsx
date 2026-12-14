@@ -20,14 +20,14 @@ export function ContactSection({ headingAs = "h1" }: ContactSectionProps) {
   return (
     <section
       id="lets-build"
-      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24 relative z-10"
+      className="w-full min-w-0 max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24 relative z-10"
     >
       {/* Premium GS-Inspired Closing Card — No Form Fields */}
       <ScrollReveal
         variant="drop"
         className="rounded-xl animated-gradient-border relative overflow-hidden"
       >
-        <div className="rounded-xl bg-surface-container p-gutter-xl md:p-12 lg:p-14 relative overflow-hidden">
+        <div className="rounded-xl bg-surface-container p-5 sm:p-gutter-xl md:p-12 lg:p-14 relative overflow-hidden">
           {/* Ambient Soft Radial Glows (zero-blur-filter GPU-friendly) */}
           <div
             aria-hidden="true"
@@ -48,7 +48,7 @@ export function ContactSection({ headingAs = "h1" }: ContactSectionProps) {
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             {/* Left 7 Cols: Editorial Display Headline + LET'S TALK Mailto CTA */}
-            <div className="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <div className="lg:col-span-7 flex flex-col items-start gap-gutter-lg min-w-0">
               <div className="flex items-center gap-gutter-md">
                 <div className="w-11 h-11 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#7C3AED] flex items-center justify-center border border-[#38BDF8]/40 electric-glow shrink-0">
                   <span className="font-headline text-label-lg text-on-primary">
@@ -97,13 +97,13 @@ export function ContactSection({ headingAs = "h1" }: ContactSectionProps) {
             <ScrollStagger
               variant="drop"
               stagger={0.08}
-              className="lg:col-span-5 rounded-xl bg-surface/96 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+              className="lg:col-span-5 min-w-0 rounded-xl bg-surface/96 border border-outline-variant p-4 sm:p-gutter-lg flex flex-col gap-gutter-md"
             >
               <div
                 data-stagger
                 className="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant/70"
               >
-                <div className="flex items-center gap-gutter-md min-w-0">
+                <div className="flex items-center gap-2.5 sm:gap-gutter-md min-w-0">
                   <UiIcon
                     name="alternate_email"
                     className="w-5 h-5 text-primary-light shrink-0"
@@ -114,7 +114,7 @@ export function ContactSection({ headingAs = "h1" }: ContactSectionProps) {
                     </span>
                     <a
                       href={`mailto:${siteProfile.email}`}
-                      className="font-body text-label-lg text-on-surface hover:text-primary-light transition-colors duration-state-change ease-state-change select-all break-all"
+                      className="font-body text-[13px] min-[360px]:text-label-lg text-on-surface hover:text-primary-light transition-colors duration-state-change ease-state-change select-all break-words sm:break-normal"
                     >
                       {siteProfile.email}
                     </a>

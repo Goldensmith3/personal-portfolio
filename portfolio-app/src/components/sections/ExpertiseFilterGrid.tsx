@@ -72,7 +72,7 @@ export function ExpertiseFilterGrid({
         <div className="mb-gutter-lg w-full min-w-0 flex flex-col gap-gutter-md rounded-lg bg-surface-container/80 border border-outline-variant p-gutter-md md:p-gutter-lg">
           <div className="flex flex-col gap-gutter-sm min-w-0">
             <div
-              className="w-full min-w-0 flex items-center gap-gutter-xs overflow-x-auto touch-pan-x no-scrollbar pb-1 sm:pb-0 sm:flex-wrap"
+              className="w-full min-w-0 flex flex-wrap items-center gap-gutter-xs"
               role="group"
               aria-label="Filter technologies by category"
             >
@@ -174,7 +174,7 @@ export function ExpertiseFilterGrid({
                     maxTilt={5}
                     className="h-full rounded-lg animated-gradient-border"
                   >
-                    <article className="h-full rounded-lg bg-surface-container p-gutter-lg flex flex-col gap-gutter-lg">
+                    <article className="h-full rounded-lg bg-surface-container p-4 sm:p-gutter-lg flex flex-col gap-gutter-lg">
                       <header className="flex items-start justify-between gap-gutter-md">
                         <div className="flex flex-col gap-gutter-xs">
                           <span className="font-mono text-label-mono uppercase text-primary-light">

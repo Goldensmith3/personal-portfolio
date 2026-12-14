@@ -733,12 +733,12 @@ export function ArchitectureLabSection() {
 
       <ScrollReveal
         variant="drop"
-        className="w-full min-w-0 rounded-xl bg-surface border border-outline-variant p-gutter-md sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_12px_32px_-16px_rgba(118,81,168,0.18)]"
+        className="w-full min-w-0 rounded-xl bg-surface border border-outline-variant p-4 sm:p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_12px_32px_-16px_rgba(118,81,168,0.18)]"
       >
         {/* Interactive System Workflow Selector */}
         <div className="w-full min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
           <div
-            className="w-full min-w-0 flex items-center gap-gutter-xs overflow-x-auto touch-pan-x no-scrollbar pb-1 md:pb-0 md:flex-wrap"
+            className="w-full min-w-0 flex flex-wrap items-center gap-gutter-xs"
             role="tablist"
             aria-label="Interactive system workflows"
           >
@@ -1041,10 +1041,10 @@ export function ArchitectureLabSection() {
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
                   ) : null}
                 </div>
-                <span className="font-headline text-xs text-on-surface truncate">
+                <span className="font-headline text-xs text-on-surface leading-tight sm:truncate">
                   {comp.title}
                 </span>
-                <span className="font-mono text-[9px] text-on-surface-muted truncate">
+                <span className="font-mono text-[9px] text-on-surface-muted leading-tight sm:truncate">
                   {comp.subtitle}
                 </span>
               </button>
