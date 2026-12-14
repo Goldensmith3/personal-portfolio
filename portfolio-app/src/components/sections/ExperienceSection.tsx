@@ -17,7 +17,7 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
+      className="w-full min-w-0 max-w-6xl mx-auto px-gutter-md md:px-gutter-xl lg:px-page-margin py-20 md:py-28 lg:py-32 scroll-mt-24"
     >
       <SectionHeader
         eyebrow={experienceContent.eyebrow}
@@ -27,7 +27,7 @@ export function ExperienceSection({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left 7 Cols: Vertical Experience Timeline */}
-        <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div className="lg:col-span-7 flex flex-col gap-gutter-lg min-w-0">
           <ScrollReveal variant="drop">
             <div className="flex items-center gap-gutter-sm">
               <UiIcon name="work_history" className="w-6 h-6 text-primary-light" />

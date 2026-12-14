@@ -120,6 +120,7 @@ interface ScrollStaggerProps {
   selector?: string;
   bidirectional?: boolean;
   start?: string;
+  desktopOnlyAnimation?: boolean;
 }
 
 export function ScrollStagger({
@@ -131,6 +132,7 @@ export function ScrollStagger({
   selector = "[data-stagger]",
   bidirectional = false,
   start = "top 93%",
+  desktopOnlyAnimation = false,
 }: ScrollStaggerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -148,10 +150,12 @@ export function ScrollStagger({
     const mm = gsap.matchMedia();
 
     mm.add(
-      {
-        desktop: "(min-width: 768px)",
-        mobile: "(max-width: 767px)",
-      },
+      desktopOnlyAnimation
+        ? { desktop: "(min-width: 768px)" }
+        : {
+            desktop: "(min-width: 768px)",
+            mobile: "(max-width: 767px)",
+          },
       (context) => {
         const isMobile = Boolean(context.conditions?.mobile);
         const items = gsap.utils.toArray<HTMLElement>(selector, container);
@@ -200,7 +204,7 @@ export function ScrollStagger({
     );
 
     return () => mm.revert();
-  }, [variant, stagger, duration, selector, bidirectional, start]);
+  }, [variant, stagger, duration, selector, bidirectional, start, desktopOnlyAnimation]);
 
   return (
     <div ref={containerRef} className={cn(className)}>

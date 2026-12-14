@@ -82,7 +82,7 @@ export function ExpertiseInteractiveClient({
         variant="drop"
         className="mb-gutter-xl min-w-0 rounded-lg animated-gradient-border"
       >
-        <div className="rounded-lg bg-surface-container p-gutter-lg md:p-gutter-xl overflow-hidden">
+        <div className="rounded-lg bg-surface-container p-4 sm:p-gutter-lg md:p-gutter-xl overflow-hidden min-w-0">
           <ExpertiseOrbitalStage
             centerLabel={content.topologyBadges.center}
             categories={content.categories}
